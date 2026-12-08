@@ -65,12 +65,12 @@
 <section class="policy-section">
 <h2>3. Information driver-partners provide or generate</h2>
 <p>Partner information can include name, contact details, account and onboarding status, vehicle category and details, identity-verification documents submitted for review, reviews, support messages, and payout or settlement records. Payout information is handled through protected payout workflows; access is restricted to operational needs.</p>
-<p>When a Partner is online or carrying out a ride, the Partner app can collect and submit device location for availability, dispatch and ride operations. Location sharing depends on the device permissions and app state described in the app.</p>
+<p>When a Partner is online or carrying out an active ride, the Partner app can collect and submit device location for availability, dispatch and ride operations. Background updates may continue when the app is not open if the Partner has granted the required background-location permission. Permission, device settings, app state and ride status affect location sharing.</p>
 </section>
 <section class="policy-section">
 <h2>4. Location and journey information</h2>
-<p>Pickup and destination coordinates and route estimates are used to calculate quotes and match rides. A Partner&#39;s location is used to evaluate dispatch eligibility and, when relevant, show progress for an assigned ride. The Customer app can share ride-related location when the Customer chooses an app feature that requires it.</p>
-<p>Background location is used by the Partner app for ride and availability operations when the Partner is online and has granted the required operating-system permission. A Partner can change location permission in device settings; turning it off can make online availability or ride functions unavailable. The exact start and stop behavior should be checked in the installed app and device settings.</p>
+<p>Pickup and destination coordinates and route estimates are used to calculate quotes and support ride dispatch. A Partner&#39;s location is used for online availability, dispatch eligibility and, when relevant, progress for an assigned ride. During an assigned pickup, the Customer app may share fresh device location with the assigned Partner while the app is open and foreground location permission is available. That sharing is limited to the applicable pickup stages; it is not a general-purpose location feed. Pickup and destination can be entered manually where the app allows it.</p>
+<p>Partners can change location permission in device settings; turning it off or disabling device location can make online availability or ride functions unavailable. Customer location sharing may also be unavailable if permission is denied or the app is not active.</p>
 </section>
 <section class="policy-section">
 <h2>5. Device, notification and diagnostic information</h2>
@@ -80,12 +80,13 @@
 <section class="policy-section">
 <h2>6. How information is used</h2>
 <p>Information is used to create and secure accounts; show and update profiles; calculate and retain fare quotes; request, dispatch, accept and complete rides; support live ride progress; process payment attempts and reconcile payment, refund and settlement state; manage Partner eligibility and payouts; send selected transactional notifications; collect reviews; handle support and safety reports; prevent misuse; and meet documented legal, financial, security or audit obligations.</p>
+<p>Authorized Admin workflows use relevant information to review Partner applications and identity or vehicle documents, manage account restrictions, review refund requests, administer Partner payments and settlements, respond to reviews and support or safety cases, and handle privacy and deletion requests. Access is limited according to operational needs.</p>
 <p>The platform may use automated rules such as vehicle eligibility, location freshness, dispatch radius, fare configuration and account restrictions. These rules support operations and are not a promise that a ride or account decision will always be available.</p>
 </section>
 <section class="policy-section">
 <h2>7. When information is shared</h2>
 <p>For a requested or assigned ride, the Customer and assigned Partner receive the ride details reasonably needed to perform and track that journey. Contact and location visibility is limited to ride and support functions in the apps; do not use information obtained through a ride for unrelated contact.</p>
-<p>Configured integrations include Clerk for authentication, Supabase for database, backend and storage services, Razorpay for online payments, Expo notification services for app push notifications, Ola Maps for route-related features, and Cloudflare Pages for public website hosting. These providers may process information needed to provide their services. Their independent data handling, locations, retention, backups and deletion capabilities are not represented here as verified or guaranteed.</p>
+<p>Configured integrations include Clerk for authentication, Supabase for database, backend and storage services, Razorpay for online payments, Expo notification services for app push notifications, Ola Maps for route and direction features, and Cloudflare Pages for public website hosting. These providers may process information needed to provide their services. Their independent data handling, locations, retention, backups and deletion capabilities are not represented here as verified or guaranteed.</p>
 <p>No statement that TREVGO sells or does not sell personal information is made in this draft. The complete business and data-sharing practices must be verified before a no-sale statement is published.</p>
 <p>Information may also be disclosed where required by a valid legal process, to protect people or the service, or to investigate fraud, security incidents or disputes. Any disclosure should be limited to what is needed and legally permitted.</p>
 </section>
@@ -95,7 +96,7 @@
 </section>
 <section class="policy-section">
 <h2>9. Reviews, support and emergency contacts</h2>
-<p>Reviews are associated with the relevant completed ride and are subject to moderation and account rules. Support cases can contain information you choose to send; internal support notes are not intended to be visible to Customers or Partners. Emergency-contact details are supplied by the Customer and should be kept current. Provide another person&#39;s information only when you are permitted to do so.</p>
+<p>Customer reviews are associated with the relevant completed ride, and Partners can view ratings and feedback for completed rides in the Partner app. Support cases can contain information you choose to send; Admin-only notes may be used to handle a case and are not intended to be visible to Customers or Partners. Emergency-contact details are supplied by the Customer and should be kept current. Provide another person&#39;s information only when you are permitted to do so.</p>
 </section>
 <section class="policy-section">
 <h2>10. Security</h2>
