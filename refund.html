@@ -1,31 +1,118 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1024, initial-scale=1, minimum-scale=0.25, maximum-scale=2, user-scalable=yes">
-<script>
-(function(){
-  try {
-    var meta=document.querySelector('meta[name="viewport"]');
-    var screenWidth=(window.screen&&window.screen.width)||window.innerWidth||390;
-    var desktopWidth=1024;
-    if(meta){
-      if(screenWidth < desktopWidth){
-        var scale=Math.max(0.25,Math.min(1,screenWidth/desktopWidth));
-        meta.setAttribute('content','width='+desktopWidth+', initial-scale='+scale.toFixed(4)+', minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      } else {
-        meta.setAttribute('content','width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      }
-    }
-  } catch(e) {}
-})();
-</script>
-<script>
-(function () {
-  try {
-    var viewport = document.querySelector('meta[name="viewport"]');
-    var desktopWidth = 1024;
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || 384;
-    var scale = screenWidth >= desktopWidth ? 1 : Math.max(0.25, screenWidth / desktopWidth);
-    if (viewport) viewport.setAttribute('content',
-      'width=' + desktopWidth + ', initial-scale=' + scale.toFixed(3) +
-      ', minimum-scale=0.25, maximum-scale=2, user-scalable=yes');
-  } catch (_) {}
-})();
-</script><meta name="theme-color" content="#111510"><meta name="description" content="Draft information about cancellations and refunds for the planned TREVGO ride service."><title>Refunds & cancellations — TREVGO</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="subpage" id="top"><div class="scroll-progress"><span id="scrollProgress"></span></div><header class="site-header" id="siteHeader"><a class="wordmark" href="index.html">TREVGO<span>®</span></a><nav class="desktop-nav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a></nav><a class="header-cta" href="contact.html?subject=Launch%20updates">Launch updates <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></header><nav class="mobile-nav" id="mobileNav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a><a href="contact.html?subject=Launch%20updates">Launch updates ↗</a></nav><main><section class="subpage-hero"><p class="eyebrow"><span class="eyebrow-rule"></span> Good to know / 03</p><h1>Fair answers<br>when plans <em>change.</em></h1><p>Ride cancellations, failed payments and refunds need a clear policy when booking becomes available.</p></section><section class="subpage-content"><p class="content-lead">Last updated: 18 October 2026. TREVGO is preparing its ride-booking experience. This page is a draft disclosure, not a promise of a currently operating refund service.</p><h2>Current website status</h2><p>This website is informational and does not currently take ride bookings or ride payments. Do not submit payment details through this website. Because rides are not booked here, this page does not currently create a right to a ride refund.</p><h2>When bookings launch</h2><p>Before launching paid rides, TREVGO should publish the actual rules for passenger cancellation, driver cancellation, no-shows, duplicate or failed payments, partial trips, completed trips, fare disputes, and refund timing. Any cancellation charge must be disclosed to the customer before they confirm a booking.</p><h2>Payment reversals</h2><p>For a payment that is duplicated, failed or reversed, the final policy should explain how customers can raise a request, what evidence may be needed, expected processing timelines and how the outcome will be communicated. Actual timing may depend on the payment provider and bank.</p><h2>How to contact us</h2><p>For a pre-launch enquiry, use the contact page. Once live service support is available, this section must be updated with the correct support channel and escalation process.</p><div class="notice">Before enabling payments, insert the real cancellation/refund rules, actual fee policy, response times and responsible legal entity. Do not promise automatic or guaranteed refunds unless the operational process supports that promise.</div><p style="margin-top:40px"><a href="contact.html?subject=Refund%20policy%20enquiry">Ask a policy question ↗</a></p></section></main><footer class="site-footer"><div class="footer-main"><a class="footer-wordmark" href="index.html">TREVGO<span>®</span></a><p>Move with the city.</p><a class="footer-top" href="#top">Back to the top ↑</a></div><div class="footer-links"><div><span>Explore</span><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="safety.html">Safety</a></div><div><span>Come along</span><a href="index.html#partners">Drive with us</a><a href="contact.html">Contact</a><a href="contact.html?subject=Launch%20updates">Launch updates</a></div><div><span>Good to know</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds & cancellations</a></div><div class="footer-note"><span>Made for the way your day moves.</span><p>We’re getting TREVGO ready for launch. Bookings aren’t open through this website yet.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div></div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <title>Refund and Cancellation Policy (Draft) | TREVGO</title>
+  <meta name="description" content="Draft guidance on ride cancellations, payment issues and refund review in TREVGO.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://trevgo.in/refund">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TREVGO">
+  <meta property="og:title" content="Refund and Cancellation Policy (Draft) | TREVGO">
+  <meta property="og:description" content="Draft guidance on ride cancellations, payment issues and refund review in TREVGO.">
+  <meta property="og:url" content="https://trevgo.in/refund">
+  <meta property="og:image" content="https://trevgo.in/assets/city-auto.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Refund and Cancellation Policy (Draft) | TREVGO">
+  <meta name="twitter:description" content="Draft guidance on ride cancellations, payment issues and refund review in TREVGO.">
+  <meta name="twitter:image" content="https://trevgo.in/assets/city-auto.webp">
+</head>
+<body class="subpage" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="/">TREVGO<span>®</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/#experience">The experience</a>
+      <a href="/rides">Ride options</a>
+      <a href="/about">About TREVGO</a>
+      <a href="/#partners">Drive with us</a>
+    </nav>
+    <a class="header-cta" href="/contact?subject=Launch%20updates">Contact <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/#experience">The experience</a>
+    <a href="/rides">Ride options</a>
+    <a href="/about">About TREVGO</a>
+    <a href="/#partners">Drive with us</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main id="main-content">
+    <section class="subpage-hero">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Payments and changes</p>
+      <h1>When a ride or payment changes.</h1>
+      <p>This draft explains how Customers can request review of an eligible ride or payment and how cancellation or refund status is shown in the app. A request is not a guarantee of approval, payment or a bank-crediting time.</p>
+      <p class="content-lead">Last updated: 8 December 2026 · Draft for review</p>
+    </section>
+    <div class="subpage-content policy-content">
+      <p class="notice" role="note">DRAFT — INFORMATIONAL REFUND SUMMARY. Follow the current in-app status and instructions for each request.</p>
+      <section class="policy-section">
+<h2>1. Customer cancellations</h2>
+<p>The Customer cancellation flow accepts rides in requested, searching, assigned, arriving or arrived stages. A cancellation before Partner assignment has no cancellation fee in the currently deployed function. After assignment, the fee attached to the original fare quote is applied.</p>
+<p>Any applicable cancellation fee is based on the saved fare quote and the conditions displayed by the app before the Customer confirms cancellation. This page does not set or promise a fee amount.</p>
+</section>
+<section class="policy-section">
+<h2>2. Partner cancellation and no-shows</h2>
+<p>Use the Partner app&#39;s cancellation or support flow and provide accurate information. The inspected Customer cancellation configuration does not establish a general Partner cancellation fee or a Customer no-show fee. No such fee or guaranteed waiver is promised here; these rules require operational and legal confirmation.</p>
+</section>
+<section class="policy-section">
+<h2>3. Failed, duplicate or reversed payments</h2>
+<p>A payment attempt can fail, remain pending, be retried or be reversed. A duplicate-looking bank authorization is not proof of two successful TREVGO charges, and a reversal is not itself a refund. TREVGO reconciles payment status against available provider and transaction records. Check the in-app status and receipt, then contact support with the ride reference, amount, date and a redacted provider reference. Never send a full card number, security code, password or one-time code.</p>
+</section>
+<section class="policy-section">
+<h2>4. Payment succeeded but booking or ride did not complete</h2>
+<p>If the payment provider confirms a successful payment but the ride is not confirmed or the recorded ride state does not match, contact support. TREVGO will reconcile the ride, payment attempt, provider state and ledger before deciding whether a refund or correction is due. A pending attempt or an opened case is not itself a confirmed charge or refund.</p>
+</section>
+<section class="policy-section">
+<h2>5. How to request a refund review</h2>
+<p>In the signed-in Customer app, open Help and Support or Refund / report a payment problem, select a ride or payment the app lists as eligible, and submit the reason and requested amount. The authenticated request is checked by the service and sent for manual Admin review. Where configured, an open review case may place the associated Partner amount on hold; opening a case does not issue a refund.</p>
+<p>Provide the ride reference, a short description, the amount in question, approximate transaction date and a redacted payment-provider reference. An authorized Admin may request further evidence through an approved channel.</p>
+</section>
+<section class="policy-section">
+<h2>6. Decision, initiation and provider processing</h2>
+<p>A refund can move through distinct states: requested, reviewed, approved or declined, initiated with a provider or recorded as a verified manual transfer, and then processed or reported as credited by the provider or bank. Approval is not initiation; initiation is not proof that the Customer&#39;s bank has credited the funds. Provider and bank processing can affect when any approved amount appears.</p>
+<p>The service records provider and manual refund outcomes separately. Manual transfers must be verified before being recorded as sent. Partial refunds are handled only when an authorized reviewer approves and records the amount. No refund is guaranteed solely because a request was submitted.</p>
+</section>
+<section class="policy-section">
+<h2>7. Timing</h2>
+<p>No fixed review, provider or bank-crediting time is promised. Timing depends on case review, payment-provider processing, the receiving bank and any additional information needed. TREVGO cannot control a bank&#39;s posting date.</p>
+</section>
+<section class="policy-section">
+<h2>8. Disputed transactions and escalation</h2>
+<p>If you disagree with a decision, reply through the same support case and include the case or ride reference and the specific discrepancy. Do not open multiple cases for the same payment unless support asks you to. A provider dispute or bank complaint may follow the payment provider&#39;s own process and deadlines.</p>
+</section>
+<section class="policy-section">
+<h2>9. Support contact</h2>
+<p>Use in-app Help and Support or the Refund / report a payment problem option. You can also use the website <a href="/contact">Contact page</a>. Do not send passwords, authentication codes or full payment-card details.</p>
+</section>
+<section class="policy-section">
+<h2>10. Policy changes and approval</h2>
+<p>The applicable cancellation fee, if any, is determined from the fare quote saved for the booking. Changes to cancellation rules, fee disclosure or refund review workflow will be reflected in the app and updated policy information where appropriate.</p>
+</section>
+      <p class="notice" role="note">DRAFT — INFORMATIONAL REFUND SUMMARY. A request does not guarantee approval or a refund, and no processing or bank-crediting deadline is promised.</p>
+      <p><a href="/contact?subject=Privacy%20or%20policy%20question">Contact TREVGO about this information ↗</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="footer-wordmark" href="/">TREVGO<span>®</span></a>
+      <p>Move with the city.</p>
+      <a class="footer-top" href="#top">Back to the top ↑</a>
+    </div>
+    <div class="footer-links">
+      <div><span>Explore</span><a href="/about">About TREVGO</a><a href="/rides">Ride options</a><a href="/safety">Safety</a></div>
+      <div><span>Come along</span><a href="/#partners">Drive with us</a><a href="/contact">Contact</a></div>
+      <div><span>Good to know</span><a href="/privacy">Privacy Policy (draft)</a><a href="/terms">Terms and Conditions (draft)</a><a href="/refund">Refund and Cancellation Policy (draft)</a></div>
+      <div class="footer-note"><span>Made for the way your day moves.</span><p>Ride availability depends on the enabled service area and current operations.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

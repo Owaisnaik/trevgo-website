@@ -1,31 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1024, initial-scale=1, minimum-scale=0.25, maximum-scale=2, user-scalable=yes">
-<script>
-(function(){
-  try {
-    var meta=document.querySelector('meta[name="viewport"]');
-    var screenWidth=(window.screen&&window.screen.width)||window.innerWidth||390;
-    var desktopWidth=1024;
-    if(meta){
-      if(screenWidth < desktopWidth){
-        var scale=Math.max(0.25,Math.min(1,screenWidth/desktopWidth));
-        meta.setAttribute('content','width='+desktopWidth+', initial-scale='+scale.toFixed(4)+', minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      } else {
-        meta.setAttribute('content','width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      }
-    }
-  } catch(e) {}
-})();
-</script>
-<script>
-(function () {
-  try {
-    var viewport = document.querySelector('meta[name="viewport"]');
-    var desktopWidth = 1024;
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || 384;
-    var scale = screenWidth >= desktopWidth ? 1 : Math.max(0.25, screenWidth / desktopWidth);
-    if (viewport) viewport.setAttribute('content',
-      'width=' + desktopWidth + ', initial-scale=' + scale.toFixed(3) +
-      ', minimum-scale=0.25, maximum-scale=2, user-scalable=yes');
-  } catch (_) {}
-})();
-</script><meta name="theme-color" content="#111510"><meta name="description" content="Terms for browsing the TREVGO website and its pre-launch content."><title>Terms of use — TREVGO</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="subpage" id="top"><div class="scroll-progress"><span id="scrollProgress"></span></div><header class="site-header" id="siteHeader"><a class="wordmark" href="index.html">TREVGO<span>®</span></a><nav class="desktop-nav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a></nav><a class="header-cta" href="contact.html?subject=Launch%20updates">Launch updates <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></header><nav class="mobile-nav" id="mobileNav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a><a href="contact.html?subject=Launch%20updates">Launch updates ↗</a></nav><main><section class="subpage-hero"><p class="eyebrow"><span class="eyebrow-rule"></span> Good to know / 02</p><h1>Clear terms.<br><em>Better journeys.</em></h1><p>These draft website terms set out the limits of this pre-launch information site.</p></section><section class="subpage-content"><p class="content-lead">Last updated: 18 October 2026. These terms are a starter draft and should be reviewed by an appropriate professional before publication.</p><h2>1. Website purpose</h2><p>This website provides information about TREVGO and a planned ride-booking experience. Unless explicitly stated otherwise, the website does not allow you to book a ride, obtain a confirmed fare, or enter into a ride-service contract.</p><h2>2. Planned services</h2><p>Bike, auto and taxi are planned ride categories. Service areas, prices, availability, eligibility, partner onboarding and launch timing may change and will be confirmed only through official service communications.</p><h2>3. Website content</h2><p>We make reasonable efforts to keep the website accurate, but pre-launch descriptions may change and are provided for general information. Visuals or video may be illustrative and should not be read as a promise that a particular vehicle, route, service area or feature is available.</p><h2>4. Acceptable use</h2><p>You agree not to misuse the website, attempt to interfere with its security or availability, introduce malicious code, or use its content unlawfully.</p><h2>5. Third-party services</h2><p>The website may link to services or media operated by third parties. We do not control those services and their terms and privacy policies apply to your use of them.</p><h2>6. Limitation and updates</h2><p>To the extent permitted by applicable law, the website is provided for general information and may be changed or made unavailable without notice. Nothing in these terms limits rights that cannot lawfully be limited.</p><h2>7. Contact and governing law</h2><p>Before launch, complete this section with TREVGO’s legal business name, service address, contact details and the governing-law and dispute-resolution language approved for the operating business.</p><div class="notice">Do not treat this draft as a final service agreement. Ride bookings, payments, cancellations, refunds and driver-partner terms require service-specific terms once the product is live.</div></section></main><footer class="site-footer"><div class="footer-main"><a class="footer-wordmark" href="index.html">TREVGO<span>®</span></a><p>Move with the city.</p><a class="footer-top" href="#top">Back to the top ↑</a></div><div class="footer-links"><div><span>Explore</span><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="safety.html">Safety</a></div><div><span>Come along</span><a href="index.html#partners">Drive with us</a><a href="contact.html">Contact</a><a href="contact.html?subject=Launch%20updates">Launch updates</a></div><div><span>Good to know</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds & cancellations</a></div><div class="footer-note"><span>Made for the way your day moves.</span><p>We’re getting TREVGO ready for launch. Bookings aren’t open through this website yet.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div></div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <title>Terms and Conditions (Draft) | TREVGO</title>
+  <meta name="description" content="Draft Customer and driver-partner terms for the TREVGO ride platform.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://trevgo.in/terms">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TREVGO">
+  <meta property="og:title" content="Terms and Conditions (Draft) | TREVGO">
+  <meta property="og:description" content="Draft Customer and driver-partner terms for the TREVGO ride platform.">
+  <meta property="og:url" content="https://trevgo.in/terms">
+  <meta property="og:image" content="https://trevgo.in/assets/city-auto.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terms and Conditions (Draft) | TREVGO">
+  <meta name="twitter:description" content="Draft Customer and driver-partner terms for the TREVGO ride platform.">
+  <meta name="twitter:image" content="https://trevgo.in/assets/city-auto.webp">
+</head>
+<body class="subpage" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="/">TREVGO<span>®</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/#experience">The experience</a>
+      <a href="/rides">Ride options</a>
+      <a href="/about">About TREVGO</a>
+      <a href="/#partners">Drive with us</a>
+    </nav>
+    <a class="header-cta" href="/contact?subject=Launch%20updates">Contact <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/#experience">The experience</a>
+    <a href="/rides">Ride options</a>
+    <a href="/about">About TREVGO</a>
+    <a href="/#partners">Drive with us</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main id="main-content">
+    <section class="subpage-hero">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Using TREVGO</p>
+      <h1>Clear terms for every journey.</h1>
+      <p>These draft terms summarize the Customer and Partner app workflows. Ride requests and other features are available only where enabled and shown in the app. This page does not identify a contracting legal entity or make legal-certification claims.</p>
+      <p class="content-lead">Last updated: 8 December 2026 · Draft for review</p>
+    </section>
+    <div class="subpage-content policy-content">
+      <p class="notice" role="note">DRAFT — INFORMATIONAL TERMS SUMMARY. This page does not identify a legal entity, governing law or statutory rights.</p>
+      <section class="policy-section">
+<h2>1. Platform and contracting parties</h2>
+<p>TREVGO provides separate Customer and Partner apps. Customers can use available app features to review fare information and request a ride where the service is enabled. Partners use the Partner app for onboarding, vehicle and document information, availability and ride workflows where those features are enabled. This summary does not identify the contracting legal entity or assert that any transport licence or legal certification is held.</p>
+</section>
+<section class="policy-section">
+<h2>2. Accounts, eligibility and security</h2>
+<p>You must provide accurate account information, be eligible to use the service, protect your sign-in method and notify support if you suspect account misuse. Do not share authentication codes or let another person use your account. TREVGO may require additional verification or restrict access where needed for safety, account integrity or legal obligations.</p>
+</section>
+<section class="policy-section">
+<h2>3. Customer responsibilities</h2>
+<p>Provide accurate pickup, destination and passenger-count information; be ready at the agreed pickup point; follow reasonable safety instructions; treat the Partner and vehicle respectfully; and use the support flow for problems. Do not request unlawful, unsafe or out-of-scope journeys.</p>
+<p>The booking Customer is included in passenger count. The current platform limits are one person for Bike, five people total for Auto, and four people total for Taxi. The app may reject a request that exceeds the selected vehicle&#39;s configured capacity.</p>
+</section>
+<section class="policy-section">
+<h2>4. Partner responsibilities</h2>
+<p>Keep profile, vehicle, identity and verification information accurate; use only an approved eligible vehicle; maintain required documents and a roadworthy vehicle; comply with applicable laws and safety requirements; and accept only work you can perform safely.</p>
+<p>When online or performing a ride, use the Partner app as required for dispatch and location updates. Do not falsify location, share account access, misuse Customer data, discriminate, solicit unrelated payment, or take an unsafe action to meet a platform metric. Notify support about an incident or a change that affects eligibility.</p>
+</section>
+<section class="policy-section">
+<h2>5. Quotes, booking and acceptance</h2>
+<p>A fare quote is generated from the current server-side pricing rule, route information, ride category and passenger count. A quote may be unavailable, expire or change when the route, category, passenger count or relevant pricing version changes. Review the total shown by the app before requesting a ride.</p>
+<p>Ride requests are available only when the relevant service controls are enabled and the app offers the service area and category. A request is not an accepted ride until the app confirms Partner assignment. Partner availability, acceptance and completion depend on eligible supply, location freshness, service conditions and technical availability.</p>
+</section>
+<section class="policy-section">
+<h2>6. Fare and additional passengers</h2>
+<p>The app displays the fare information available for a selected service before a ride request is submitted. The applicable amount depends on the server-calculated quote, ride category, route and passenger information. Review the displayed quote and any itemized components; this page does not set a fare or promise that a quote or category will be available.</p>
+<p>Any passenger limit or additional charge is shown or enforced by the applicable app workflow. Do not infer a rate or fee that is not displayed in the current quote.</p>
+<p>Customer-facing charges and Partner earnings or settlement amounts may be recorded separately in the app and transaction history. The applicable amounts are those confirmed in the current quote and receipt.</p>
+</section>
+<section class="policy-section">
+<h2>7. Payments and receipts</h2>
+<p>Online payments are processed through the payment flow shown in the app. The service may also record cash-related amounts where the booking permits them. A payment is not considered successful merely because an order or payment attempt was created; rely on the verified payment status and app receipt.</p>
+<p>Do not give a Partner your payment-provider password, card security code or one-time code. Report suspected duplicate, failed or mismatched payments through in-app support.</p>
+</section>
+<section class="policy-section">
+<h2>8. Cancellations and refunds</h2>
+<p>A Customer can cancel only while the ride is in a cancellable status shown by the app. Any applicable cancellation fee is based on the saved fare quote and the conditions displayed by the app before confirmation. Partner cancellations and exceptions follow the available in-app flow and support review.</p>
+<p>Refund requests are reviewed separately. Submitting a request or opening a review case is not approval or a completed refund. See the <a href="/refund">Refund and Cancellation Policy</a> for the current review process.</p>
+</section>
+<section class="policy-section">
+<h2>9. Ride completion, reviews and conduct</h2>
+<p>Use the app&#39;s ride completion and verification steps. Reviews should be based on the ride and must not include threats, hate, private information, false claims or unrelated promotional content. TREVGO may review reports and moderate content under an approved policy.</p>
+</section>
+<section class="policy-section">
+<h2>10. Location and permissions</h2>
+<p>Location access is required for route estimates, nearby dispatch and ride progress features. The Partner app can use location while the Partner is online or conducting a ride, including background updates where permission has been granted. Changing permissions can affect eligibility or live ride functions. The Customer app requests location for features that need it; pickup and destination may also be entered manually where available.</p>
+</section>
+<section class="policy-section">
+<h2>11. Safety and prohibited use</h2>
+<p>Do not use the platform to threaten, harass, discriminate, carry prohibited items, evade a lawful restriction, interfere with another user&#39;s account or location, manipulate a fare or payment, or bypass a safety or vehicle-capacity control. In an emergency, contact the appropriate local emergency service; app support is not an emergency service.</p>
+</section>
+<section class="policy-section">
+<h2>12. Service availability and interruptions</h2>
+<p>Maps, networks, devices, location services, payment providers and push notifications may be delayed or unavailable. TREVGO may pause a service or vehicle category for operational, safety or technical reasons. Do not rely on the app as the only source of directions or emergency help.</p>
+</section>
+<section class="policy-section">
+<h2>13. Restrictions, complaints and support</h2>
+<p>TREVGO may investigate reports and restrict or suspend account access where needed for safety, security, fraud prevention or service integrity, subject to applicable requirements and available review. Use the in-app support flow for ride, fare, safety, account or Partner concerns. Do not include full payment credentials or another person&#39;s unrelated personal information.</p>
+</section>
+<section class="policy-section">
+<h2>14. Personal information</h2>
+<p>Use of personal information is described in the draft Privacy Policy at <a href="/privacy">/privacy</a>. Ride information may be shared with the assigned Customer or Partner to complete the service. Do not use another person&#39;s ride or contact information for any unrelated purpose.</p>
+</section>
+<section class="policy-section">
+<h2>15. Account deletion and retained records</h2>
+<p>Submit a deletion request from a signed-in Customer or Partner app. The request is tied to the authenticated identity and the relevant account; it is not based on a client-supplied account ID. Each request requires identity verification and manual Admin review and may be approved or rejected. The current in-app disclosure references <code>TREVGO-RETENTION-2026.5</code>. If approved, the server sets the earliest processing eligibility time to exactly seven calendar days after the recorded approval timestamp in UTC. Pending and rejected requests do not start this period. Eligibility is not a completion deadline or a promise of immediate deletion, and submission does not cancel an active ride or financial obligation.</p>
+<p>Processing is subject to applicable account, financial, legal-hold, storage, identity and other safeguards. Eligible TREVGO-held personal information is deleted or anonymised when authorized processing completes. Necessary financial, ride, payment, refund, safety, dispute, support, fraud, minimal verification and audit records may be retained only where a documented applicable obligation or exception requires it, with access restricted and identifiers minimised where permitted. External-provider follow-up is tracked separately; a deletion instruction or provider response does not itself prove deletion is complete.</p>
+</section>
+<section class="policy-section">
+<h2>16. Liability and disputes</h2>
+<p>Any limitation of liability, consumer rights, indemnity, dispute-resolution process and governing law must be drafted or approved by qualified counsel for the confirmed business and jurisdiction. No statutory right is waived by this draft. Insert the approved terms here before acceptance is required.</p>
+</section>
+<section class="policy-section">
+<h2>17. Changes, legal identity and contact</h2>
+<p>Changes to these terms will be reflected on this page and, where appropriate, in the app before they apply. For questions about an account or ride, use in-app Help and Support or the website <a href="/contact">Contact page</a>. Do not send passwords, authentication codes or full payment-card details.</p>
+</section>
+      <p class="notice" role="note">DRAFT — INFORMATIONAL TERMS SUMMARY. This page does not identify a contracting legal entity or governing law and is not a final service contract.</p>
+      <p><a href="/contact?subject=Privacy%20or%20policy%20question">Contact TREVGO about this information ↗</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="footer-wordmark" href="/">TREVGO<span>®</span></a>
+      <p>Move with the city.</p>
+      <a class="footer-top" href="#top">Back to the top ↑</a>
+    </div>
+    <div class="footer-links">
+      <div><span>Explore</span><a href="/about">About TREVGO</a><a href="/rides">Ride options</a><a href="/safety">Safety</a></div>
+      <div><span>Come along</span><a href="/#partners">Drive with us</a><a href="/contact">Contact</a></div>
+      <div><span>Good to know</span><a href="/privacy">Privacy Policy (draft)</a><a href="/terms">Terms and Conditions (draft)</a><a href="/refund">Refund and Cancellation Policy (draft)</a><a href="/delete-account">Request account deletion</a></div>
+      <div class="footer-note"><span>Made for the way your day moves.</span><p>Ride availability depends on the enabled service area and current operations.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

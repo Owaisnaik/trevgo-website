@@ -1,31 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1024, initial-scale=1, minimum-scale=0.25, maximum-scale=2, user-scalable=yes">
-<script>
-(function(){
-  try {
-    var meta=document.querySelector('meta[name="viewport"]');
-    var screenWidth=(window.screen&&window.screen.width)||window.innerWidth||390;
-    var desktopWidth=1024;
-    if(meta){
-      if(screenWidth < desktopWidth){
-        var scale=Math.max(0.25,Math.min(1,screenWidth/desktopWidth));
-        meta.setAttribute('content','width='+desktopWidth+', initial-scale='+scale.toFixed(4)+', minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      } else {
-        meta.setAttribute('content','width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=3, user-scalable=yes');
-      }
-    }
-  } catch(e) {}
-})();
-</script>
-<script>
-(function () {
-  try {
-    var viewport = document.querySelector('meta[name="viewport"]');
-    var desktopWidth = 1024;
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || 384;
-    var scale = screenWidth >= desktopWidth ? 1 : Math.max(0.25, screenWidth / desktopWidth);
-    if (viewport) viewport.setAttribute('content',
-      'width=' + desktopWidth + ', initial-scale=' + scale.toFixed(3) +
-      ', minimum-scale=0.25, maximum-scale=2, user-scalable=yes');
-  } catch (_) {}
-})();
-</script><meta name="theme-color" content="#111510"><meta name="description" content="Privacy information for visitors to the TREVGO website."><title>Privacy — TREVGO</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body class="subpage" id="top"><div class="scroll-progress"><span id="scrollProgress"></span></div><header class="site-header" id="siteHeader"><a class="wordmark" href="index.html">TREVGO<span>®</span></a><nav class="desktop-nav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a></nav><a class="header-cta" href="contact.html?subject=Launch%20updates">Launch updates <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></header><nav class="mobile-nav" id="mobileNav"><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="index.html#partners">Drive with us</a><a href="contact.html?subject=Launch%20updates">Launch updates ↗</a></nav><main><section class="subpage-hero"><p class="eyebrow"><span class="eyebrow-rule"></span> Good to know / 01</p><h1>Your privacy<br>is <em>important.</em></h1><p>This draft explains the kinds of information that may be handled when you browse this website or contact TREVGO.</p></section><section class="subpage-content"><p class="content-lead">Last updated: 18 October 2026. This is a starter policy for the pre-launch website and must be checked against the actual business, hosting, analytics and contact-form setup before publication.</p><h2>1. Who is responsible</h2><p>TREVGO (“we”, “us” or “our”) is preparing a ride-booking platform. Before launch, this page should identify the legal entity responsible for the website, its registered or business address, and a monitored privacy contact.</p><h2>2. Information you choose to provide</h2><p>If you contact us or submit an enquiry, we may handle information such as your name, email address, the subject of the enquiry and the message you provide. Avoid sending passwords, payment information or other sensitive personal information through a general enquiry form.</p><h2>3. Technical information</h2><p>Our hosting provider may process technical information needed to deliver and secure the website, such as browser requests, IP addresses, timestamps and error logs. Any analytics, advertising pixels, cookies or third-party services should be listed here if they are enabled.</p><h2>4. How information may be used</h2><p>Contact details may be used to respond to enquiries, manage launch-interest requests, maintain website security and meet applicable legal obligations. We should not use contact information for unrelated marketing without a valid legal basis and any required consent.</p><h2>5. Service providers and international transfers</h2><p>Website hosting, email, analytics and embedded media providers may process information on our behalf or under their own terms. Before launch, this section should identify relevant providers and explain any international data transfers that apply.</p><h2>6. Retention and your choices</h2><p>We intend to keep information only as long as reasonably needed for the purpose collected or as required by law. Depending on applicable law, you may have rights to access, correct, erase or object to certain uses of your information. Contact the privacy address published by the responsible legal entity to make a request.</p><h2>7. Children and changes</h2><p>This website is not intended to invite children to submit personal information. We may update this notice when the website or service changes and will revise the date above.</p><div class="notice">Before using this as a live policy, confirm the legal entity, contact details, hosting setup, cookies and analytics, retention practice and applicable jurisdiction. Do not publish unverified details.</div></section></main><footer class="site-footer"><div class="footer-main"><a class="footer-wordmark" href="index.html">TREVGO<span>®</span></a><p>Move with the city.</p><a class="footer-top" href="#top">Back to the top ↑</a></div><div class="footer-links"><div><span>Explore</span><a href="index.html#experience">The experience</a><a href="rides.html">Ride options</a><a href="about.html">Why TREVGO</a><a href="safety.html">Safety</a></div><div><span>Come along</span><a href="index.html#partners">Drive with us</a><a href="contact.html">Contact</a><a href="contact.html?subject=Launch%20updates">Launch updates</a></div><div><span>Good to know</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds & cancellations</a></div><div class="footer-note"><span>Made for the way your day moves.</span><p>We’re getting TREVGO ready for launch. Bookings aren’t open through this website yet.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div></div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <title>Privacy Policy (Draft) | TREVGO</title>
+  <meta name="description" content="Draft privacy information for Customers and driver-partners using TREVGO apps and website.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://trevgo.in/privacy">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TREVGO">
+  <meta property="og:title" content="Privacy Policy (Draft) | TREVGO">
+  <meta property="og:description" content="Draft privacy information for Customers and driver-partners using TREVGO apps and website.">
+  <meta property="og:url" content="https://trevgo.in/privacy">
+  <meta property="og:image" content="https://trevgo.in/assets/city-auto.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy (Draft) | TREVGO">
+  <meta name="twitter:description" content="Draft privacy information for Customers and driver-partners using TREVGO apps and website.">
+  <meta name="twitter:image" content="https://trevgo.in/assets/city-auto.webp">
+</head>
+<body class="subpage" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="/">TREVGO<span>®</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/#experience">The experience</a>
+      <a href="/rides">Ride options</a>
+      <a href="/about">About TREVGO</a>
+      <a href="/#partners">Drive with us</a>
+    </nav>
+    <a class="header-cta" href="/contact?subject=Launch%20updates">Contact <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="/#experience">The experience</a>
+    <a href="/rides">Ride options</a>
+    <a href="/about">About TREVGO</a>
+    <a href="/#partners">Drive with us</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main id="main-content">
+    <section class="subpage-hero">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Privacy and information</p>
+      <h1>Your information, handled with care.</h1>
+      <p>This draft summarizes information processed through the TREVGO Customer and Partner apps and public website. It describes current app workflows without making legal-certification claims or promising that every service is available.</p>
+      <p class="content-lead">Last updated: 8 December 2026 · Draft for review</p>
+    </section>
+    <div class="subpage-content policy-content">
+      <p class="notice" role="note">DRAFT — INFORMATIONAL PRIVACY SUMMARY. This page does not identify a legal entity, state statutory retention periods, or certify legal compliance.</p>
+      <section class="policy-section">
+<h2>1. Who is responsible and what this covers</h2>
+<p>TREVGO is the service name used for its Customer and Partner apps and public website. This notice summarizes information handled through those services. It does not identify or make claims about a registered legal entity or business address. App features and information processed may vary according to the service used and the choices made in the app.</p>
+</section>
+<section class="policy-section">
+<h2>2. Information Customers provide or generate</h2>
+<p>Customer account and profile information can include identity-provider account identifiers, name, contact details and profile information entered in the app. Customers can also provide saved places, emergency-contact names and phone numbers, notification preferences, support messages and ride feedback.</p>
+<p>Ride use generates pickup and destination details, selected category, passenger count, fare quotes, booking and ride-status history, assigned Partner information, payment status and refund-case information. Do not include full payment-card credentials in support messages.</p>
+</section>
+<section class="policy-section">
+<h2>3. Information driver-partners provide or generate</h2>
+<p>Partner information can include name, contact details, account and onboarding status, vehicle category and details, identity-verification documents submitted for review, reviews, support messages, and payout or settlement records. Payout information is handled through protected payout workflows; access is restricted to operational needs.</p>
+<p>When a Partner is online or carrying out a ride, the Partner app can collect and submit device location for availability, dispatch and ride operations. Location sharing depends on the device permissions and app state described in the app.</p>
+</section>
+<section class="policy-section">
+<h2>4. Location and journey information</h2>
+<p>Pickup and destination coordinates and route estimates are used to calculate quotes and match rides. A Partner&#39;s location is used to evaluate dispatch eligibility and, when relevant, show progress for an assigned ride. The Customer app can share ride-related location when the Customer chooses an app feature that requires it.</p>
+<p>Background location is used by the Partner app for ride and availability operations when the Partner is online and has granted the required operating-system permission. A Partner can change location permission in device settings; turning it off can make online availability or ride functions unavailable. The exact start and stop behavior should be checked in the installed app and device settings.</p>
+</section>
+<section class="policy-section">
+<h2>5. Device, notification and diagnostic information</h2>
+<p>The apps may process device and operating-system information, app version, push-notification routing tokens, notification receipts and technical error details needed to deliver notifications, protect accounts and diagnose failures. A push token is a routing identifier, not a message preference; notification preferences are managed separately where the app provides that control.</p>
+<p>The public website uses hosted fonts and media and may process basic request information needed to serve and secure pages. This notice does not claim that an analytics or advertising provider is used.</p>
+</section>
+<section class="policy-section">
+<h2>6. How information is used</h2>
+<p>Information is used to create and secure accounts; show and update profiles; calculate and retain fare quotes; request, dispatch, accept and complete rides; support live ride progress; process payment attempts and reconcile payment, refund and settlement state; manage Partner eligibility and payouts; send selected transactional notifications; collect reviews; handle support and safety reports; prevent misuse; and meet documented legal, financial, security or audit obligations.</p>
+<p>The platform may use automated rules such as vehicle eligibility, location freshness, dispatch radius, fare configuration and account restrictions. These rules support operations and are not a promise that a ride or account decision will always be available.</p>
+</section>
+<section class="policy-section">
+<h2>7. When information is shared</h2>
+<p>For a requested or assigned ride, the Customer and assigned Partner receive the ride details reasonably needed to perform and track that journey. Contact and location visibility is limited to ride and support functions in the apps; do not use information obtained through a ride for unrelated contact.</p>
+<p>Configured integrations include Clerk for authentication, Supabase for database, backend and storage services, Razorpay for online payments, Expo notification services for app push notifications, Ola Maps for route-related features, and Cloudflare Pages for public website hosting. These providers may process information needed to provide their services. Their independent data handling, locations, retention, backups and deletion capabilities are not represented here as verified or guaranteed.</p>
+<p>No statement that TREVGO sells or does not sell personal information is made in this draft. The complete business and data-sharing practices must be verified before a no-sale statement is published.</p>
+<p>Information may also be disclosed where required by a valid legal process, to protect people or the service, or to investigate fraud, security incidents or disputes. Any disclosure should be limited to what is needed and legally permitted.</p>
+</section>
+<section class="policy-section">
+<h2>8. Payment information</h2>
+<p>The current TREVGO integration records payment attempts, amounts, statuses, provider references, refunds and related accounting or ledger records so transactions can be reconciled. The current source integration does not send full card credentials to TREVGO&#39;s application database. Razorpay independently controls records held in Razorpay&#39;s systems; TREVGO does not attempt to delete those independent records. Provider retention and any further card-data handling must be confirmed against current settings and agreements.</p>
+</section>
+<section class="policy-section">
+<h2>9. Reviews, support and emergency contacts</h2>
+<p>Reviews are associated with the relevant completed ride and are subject to moderation and account rules. Support cases can contain information you choose to send; internal support notes are not intended to be visible to Customers or Partners. Emergency-contact details are supplied by the Customer and should be kept current. Provide another person&#39;s information only when you are permitted to do so.</p>
+</section>
+<section class="policy-section">
+<h2>10. Security</h2>
+<p>The service uses authenticated sessions, server-side authorization, database access controls, restricted administrative functions and audit records for selected privileged actions. No system can be described as completely secure. Do not share passwords, one-time codes, access tokens or payment credentials with support.</p>
+</section>
+<section class="policy-section">
+<h2>11. Retention, legal holds and account deletion</h2>
+<p>TREVGO minimises information to what is needed for service operations, account security, payment reconciliation and support, and restricts access according to role and operational need. Information may be retained where a documented applicable legal, financial, safety, fraud-prevention, dispute, security or audit obligation or exception requires it. This notice does not state fixed statutory retention periods. Where permitted, direct identifiers are minimised and access to retained records is restricted.</p>
+<p>Submit an account-deletion request from the signed-in Customer or Partner app. The request is tied to the authenticated identity and the relevant account; a device-supplied account ID is not proof of ownership. Each request requires identity verification and manual Admin review and may be approved or rejected. The current in-app disclosure references <code>TREVGO-RETENTION-2026.5</code>. After approval, the server sets the earliest processing eligibility time to exactly seven calendar days (168 hours) after the recorded approval timestamp in UTC. Pending and rejected requests do not start that period. Eligibility is not a completion deadline or a promise of immediate processing. Active rides, financial obligations, holds, other blockers, technical failures or authorization safeguards may delay or prevent processing.</p>
+<p>When authorized processing completes, eligible TREVGO-held personal information is deleted or anonymised. Necessary financial, payment, ride, settlement, legal, safety, fraud, dispute, support and audit records may be retained only where a documented applicable obligation or exception requires it. A submitted request or approval does not itself prove deletion is complete. External-provider follow-up is tracked separately; a deletion instruction or provider response does not prove that provider-side deletion is complete.</p>
+</section>
+<section class="policy-section">
+<h2>12. Access, correction and choices</h2>
+<p>Use the profile, saved-place, emergency-contact, notification-preference and device-permission controls available in the relevant app to review or change those items. For questions about information handling or a deletion request, use in-app Help and Support or the website <a href="/contact?subject=Privacy%20or%20policy%20question">Contact page</a>. Identity verification may be required. This page does not promise a particular response deadline or statutory outcome.</p>
+</section>
+<section class="policy-section">
+<h2>13. Changes to this notice</h2>
+<p>This website summary may be updated when the services or information practices change. The applicable deletion disclosure and consent version is shown in the Customer or Partner app when a request is submitted.</p>
+</section>
+<section class="policy-section">
+<h2>14. Questions</h2>
+<p>For privacy questions, use in-app Help and Support or the website <a href="/contact?subject=Privacy%20or%20policy%20question">Contact page</a>. Do not send passwords, authentication codes or full payment-card details.</p>
+</section>
+      <p class="notice" role="note">DRAFT — WEBSITE PRIVACY SUMMARY. This page describes app workflows and does not replace provider notices or make legal-certification claims.</p>
+      <p><a href="/contact?subject=Privacy%20or%20policy%20question">Contact TREVGO about this information ↗</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="footer-wordmark" href="/">TREVGO<span>®</span></a>
+      <p>Move with the city.</p>
+      <a class="footer-top" href="#top">Back to the top ↑</a>
+    </div>
+    <div class="footer-links">
+      <div><span>Explore</span><a href="/about">About TREVGO</a><a href="/rides">Ride options</a><a href="/safety">Safety</a></div>
+      <div><span>Come along</span><a href="/#partners">Drive with us</a><a href="/contact">Contact</a></div>
+      <div><span>Good to know</span><a href="/privacy">Privacy Policy (draft)</a><a href="/terms">Terms and Conditions (draft)</a><a href="/refund">Refund and Cancellation Policy (draft)</a><a href="/delete-account">Request account deletion</a></div>
+      <div class="footer-note"><span>Made for the way your day moves.</span><p>Ride availability depends on the enabled service area and current operations.</p><small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small></div>
+    </div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>
