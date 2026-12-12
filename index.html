@@ -2,29 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=1024, initial-scale=0.35, minimum-scale=0.25, maximum-scale=2, user-scalable=yes"
-    />
-    <script>
-      (function () {
-        try {
-          var viewport = document.querySelector('meta[name="viewport"]');
-          var desktopWidth = 1024;
-          var screenWidth = (window.screen && window.screen.width) || window.innerWidth || 384;
-          var scale = Math.max(0.25, Math.min(0.6, screenWidth / desktopWidth));
-          if (viewport)
-            viewport.setAttribute(
-              "content",
-              "width=" +
-                desktopWidth +
-                ", initial-scale=" +
-                scale.toFixed(3) +
-                ", minimum-scale=0.25, maximum-scale=2, user-scalable=yes",
-            );
-        } catch (_) {}
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111510" />
 
     <meta
@@ -454,12 +432,6 @@
         <p class="label">08 &nbsp; / &nbsp; Touch the letters</p>
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
-      </section>
-      <section id="updates">
-        <h2 class="reveal">Coming <em>soon.</em></h2>
-        <a class="button button-dark" href="contact.html?subject=Launch%20updates"
-          >Get launch updates <span>↗</span></a
-        >
       </section>
     </main>
     <footer class="site-footer">

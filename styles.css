@@ -285,7 +285,7 @@ svg {
   top: 0;
 }
 
-/* Art direction uses the same wide stage on desktop and scaled-down phones. */
+/* Desktop panorama */
 .hero {
   height: clamp(57vw, 100svh, 70vw);
   position: relative;
@@ -323,7 +323,7 @@ svg {
 }
 .shot.active {
   opacity: 1;
-  animation: cruise 14s ease-in-out infinite alternate;
+  animation: cruise 20s ease-in-out infinite alternate;
 }
 .taxi {
   --size: 84vw;
@@ -358,7 +358,7 @@ svg {
     transform: scale(1.01);
   }
   to {
-    transform: scale(1.072) translateX(-1%);
+    transform: scale(1.046) translateX(-1%);
   }
 }
 .spark {
@@ -421,8 +421,7 @@ svg {
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(30px);
-    filter: blur(6px);
+    transform: translateY(15px);
   }
 }
 .hero-foot {
@@ -507,12 +506,10 @@ svg {
 }
 
 /* Interactive route preview */
-.experience,
-#updates {
+.experience {
   padding: 8vw var(--page);
 }
-.experience,
-#updates {
+.experience {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -692,16 +689,16 @@ svg {
   object-fit: cover;
   object-position: center 52%;
   filter: saturate(.82) contrast(1.14);
-  animation: pullBack 12s ease-out both, shutter .8s var(--ease) both;
+  animation: pullBack 12s ease-out both, shutter .6s var(--ease) both;
   translate: var(--look, 0px) 0;
   transition: translate .5s var(--ease);
 }
 @keyframes shutter {
-  from { clip-path: inset(45% 0 45% 0); opacity: .2 }
+  from { clip-path: inset(12% 0 12% 0); opacity: .2 }
   to { clip-path: inset(0); opacity: 1 }
 }
 @keyframes pullBack {
-  from { transform: scale(1.17) }
+  from { transform: scale(1.085) }
   to { transform: scale(1.025) }
 }
 .gallery article::after {
@@ -807,12 +804,6 @@ svg {
   position: absolute;
   right: var(--page);
   bottom: 4vw;
-}
-#updates {
-  background: var(--lime);
-}
-#updates h2 {
-  font-size: 8.1vw;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pending {
@@ -1440,4 +1431,35 @@ svg {
   font: 20px/1 Arial,sans-serif;
   clip-path: none;
   background: transparent;
+}
+
+/* Optical sizing for the local variable sans and display italic. */
+body { font-kerning: normal; font-optical-sizing: auto }
+.home :is(h1,h2,h3), .subpage h1 {
+  font-weight: 515;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.home em, .subpage em { letter-spacing: -.022em }
+.home p:not(.label), .subpage p { text-wrap: pretty }
+.home .label, .eyebrow { font-weight: 660; letter-spacing: .125em }
+.home .hero-copy h2 span { animation-duration: .68s }
+.home .hero-copy h2 span + span { animation-delay: .065s }
+.mobile-nav { max-height: 100dvh; overflow: auto; visibility: hidden }
+.mobile-nav.is-open { visibility: visible }
+@media (max-width: 900px) {
+  .site-header:has(.menu-toggle[aria-expanded="true"]) { background: #090f0d !important }
+  .mobile-nav a { font-weight: 550; letter-spacing: -.03em }
+  .subpage-hero h1 { overflow-wrap: anywhere }
+  .contact-form :is(input,textarea,select) { font-size: 16px }
+}
+@media (max-width: 560px) {
+  .footer-links > div > span, .footer-top { font-size: 11px }
+  .footer-main { gap: 12px }
+  .footer-wordmark { font-size: 13vw }
+  .footer-links a { font-size: 14px; padding-block: 4px }
+  .footer-links > div { min-width: 0 }
+  .footer-note p, .footer-note small, .footer-main p { font-size: 14px; line-height: 1.6 }
+  .subpage-hero h1 { font-size: clamp(42px,12vw,64px) }
+  .subpage-hero { padding-top: 104px }
 }

@@ -701,3 +701,161 @@
     margin-top: 0.7vw;
   }
 }
+
+/* Keep chapter selection and site links separately accessible. */
+@media (max-width: 1050px) {
+  .home .desktop-nav { margin-left: auto; margin-right: 4vw }
+  .home .desktop-nav a, .home .header-cta { display: none }
+  .home .site-header, .home .site-header:not(.is-scrolled) { height: 66px }
+  .home .wordmark { font-size: 23px }
+  .home .wordmark:before { width: 24px; margin-right: 6px }
+  .home .reel-toggle { min-height: 44px; font-size: 15px }
+  #reel { top: 64px; max-height: calc(100dvh - 80px) }
+  .home .steer-hint { top: 22% }
+  .home .drive-dash { padding-bottom: 48px }
+  .ride-tabs small { font-size: 12px }
+  .home .swipe-hint { display: none }
+}
+@media (min-width: 901px) and (max-width:1050px) {
+  .home .desktop-nav { margin: 0; gap: 2vw }
+  .home .desktop-nav a { display: inline-flex; align-items: center }
+  .home .header-cta { display: inline-flex; padding-inline: 14px; gap: 10px }
+  .home .desktop-nav a,.home .reel-toggle,.home .header-cta { font-size: 13px }
+}
+@media (min-width:761px) and (max-width: 1000px) {
+  .home .street, #city, .home .rides, #partners, .home .cinema, .home .film, #postcards { min-height: 610px }
+  .home .drive-dash { padding-top: 88px }
+  .home .gallery div p:not(.label), .dispatch p:not(.label) { font-size: 16px }
+  .home .ride-tabs button { font-size: 19px }
+  .home .pickup-info { font-size: 16px }
+  .home .stops button { font-size: 14px }
+  .home .post-text p { max-width: 35vw }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 65px }
+  .home { --page: 6vw; --title: clamp(46px,13vw,76px) }
+  .home .label { font-size: 11px; gap: 10px }
+  .home .button { height: 50px; padding-inline: 18px; gap: 18px; font-size: 14px }
+  .home .line-link { font-size: 15px; gap: 14px; padding-block: 9px }
+  .home :is(h2,.hero-copy h2,.post-text h2) { font-size: var(--title); line-height: .99; margin: 20px 0 }
+  .home .street { height: clamp(640px,100svh,990px) }
+  #highway, .cinema canvas {
+    inset: 0 auto auto 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1440/900;
+  }
+  #drive .drive-title { top: max(88px,12%); padding: 0 4vw }
+  #drive .drive-title h1 { font-size: clamp(54px,15vw,84px); line-height: .94; margin-top: 18px }
+  #drive .drive-title em { display: block; font-size: 1.15em }
+  .home .drive-dash { flex-direction: column; gap: 11px; padding: 52px 0 50px; background: linear-gradient(transparent,#060a1ae0 45%) }
+  #drive .steer-hint { order: -1; position: static; transform: none; margin: 0 0 3px; font-size: 13px }
+  .home .sky-pick { padding: 4px }
+  #drive .sky-pick button, .home :is(.boost,.tunnel,.stops button,#scatter,.cinema-btn,.weather button,#replay) {
+    height: 44px; padding-inline: clamp(12px,4.2vw,22px); font-size: 14px; gap: 7px;
+  }
+  .drive-pause { height: 44px }
+  .down-drive { bottom: 4px; padding: 10px 28px }
+  #city { height: clamp(715px,96svh,920px); align-items: start; padding-top: 42px }
+  .hero-copy { width: 100% }
+  .home .hero-copy h2 { font-size: clamp(57px,15vw,80px); margin: 16px 0 20px }
+  .home .hero-copy h2 span { display: block }
+  .hero-copy .deck { font-size: 16px; line-height: 1.45; margin-bottom: 20px }
+  .home .start-drive { margin-left: 3vw; font-size: 14px; gap: 7px }
+  .start-drive span { width: 36px }
+  .hero .shot {
+    width: min(134vw,820px); top: 68%; left: 50%; translate: -50% -50%;
+    mask-image: linear-gradient(transparent,black 23%,black 80%,transparent);
+  }
+  .hero .bike { width: min(165vw,950px) }
+  .hero .auto { width: min(154vw,940px); top: 62% }
+  .hero:after { background: linear-gradient(#090f0c 16%,#090f0c99 34%,transparent 58%,transparent 76%,#090f0c 96%) }
+  .hero .wake { bottom: 12% }
+  .hero-foot { bottom: 30px }
+  .scroll-link { display: none }
+  .hero-foot .controls { width: 100%; gap: 8px }
+  .hero-foot .counter { margin-right: auto; gap: 7px; font-size: 12px }
+  .hero-foot .counter i { width: 7vw }
+  .controls button, .film button, .post-controls button { width: 46px; height: 46px; font-size: 22px }
+  .home .experience, #routes { display: flex; flex-direction: column; padding: 64px var(--page); gap: 40px; align-items: stretch }
+  .home :is(.intro,.route-intro,.film,.gallery div,.dispatch,.post-text) p:not(.label) {
+    width: auto; max-width: 33ch; font-size: 17px; line-height: 1.48; margin-bottom: 18px; letter-spacing: -.012em;
+  }
+  .demo { width: min(100%,390px); align-self: center; margin-top: 12px }
+  .demo .phone, .paused .demo .phone { width: min(94%,316px); font-size: 14px; transform: rotate(0deg) !important }
+  .demo small { margin-top: 22px }
+  #routes { gap: 24px }
+  .stops { gap: 8px; margin-top: 24px }
+  .stops button { flex: 1 }
+  .map-frame { border-radius: 20px }
+  .map-frame small { top: 12px; left: 14px; font-size: 9px }
+  .map-panel { inset: auto 8px 8px; padding: 4px 4px 4px 14px; font-size: 13px }
+  .home #replay { padding-inline: 12px; font-size: 13px }
+  .home .rides { height: clamp(710px,95svh,950px) }
+  .gallery article div { transform: none; top: 54px; right: var(--page) }
+  .gallery img { width: 100%; height: 54%; top: auto; bottom: 10%; right: 0; object-position: center }
+  .gallery article::after { background: linear-gradient(#060c13 36%,#060c13ef 46%,transparent 61%,transparent 72%,#060c13 90%) }
+  .ride-tabs { gap: 12px; bottom: 24px }
+  .ride-tabs button { flex-direction: column; font-size: 18px; gap: 4px; padding-top: 10px }
+  .ride-tabs small { margin: 0; font-size: 11px }
+  .ride-tabs img { width: 100%; height: 42px; border-radius: 5px }
+  .home .cinema { height: clamp(580px,86svh,min(195vw,870px)) }
+  .cinema canvas { aspect-ratio: 1440/840 }
+  .cinema .glass-title, .lake-title { top: 9% }
+  .home .cinema h2 { font-size: min(12vw,72px) }
+  .cinema:after { background: linear-gradient(transparent 70%,#040917e6) }
+  .cinema-bottom { bottom: 26px; flex-wrap: wrap; justify-content: center; gap: 10px; left: 2%; right: 2% }
+  .cinema-bottom p:first-child { width: 100%; margin: 0 0 4px; text-align: center; font-size: 14px }
+  .home :is(.weather button,#clear-view) { font-size: 13px; padding-inline: 2.7vw }
+  #postcards { height: auto; padding: 50px var(--page); display: flex; flex-direction: column; gap: 28px }
+  #postcards > div { position: relative; inset: auto }
+  .post-top > span { font-size: 0 }
+  .post-top > span::after { content: "Swipe ↔"; font-size: 14px }
+  #postcards:before { width: 110%; left: -5%; top: 8% }
+  .prints { transform: none; width: min(74vw,390px); height: auto; aspect-ratio: 1.12; align-self: center; margin: 22px 0 }
+  .prints figure { padding: 10px }
+  .prints img { height: calc(100% - 30px) }
+  .prints figcaption { font-size: 10px; letter-spacing: .01em }
+  .prints figcaption:after { font-size: 13px }
+  .home .post-text h2 { margin: 12px 0; font-size: min(12vw,62px) }
+  .home .post-text p { margin-bottom: 0; min-height: 4.5em }
+  .post-controls { gap: 12px }
+  .post-line { flex: 1 }
+  .home .film { height: clamp(560px,85svh,820px); padding-bottom: 80px; align-items: end }
+  .film:after { background: linear-gradient(transparent,#090f0c60 30%,#090f0ceb 85%) }
+  .film button { bottom: 24px }
+  #partners { height: auto; padding: 52px var(--page) 26px; display: flex; flex-direction: column }
+  .dispatch, .pickup-info { position: relative; inset: auto; transform: none }
+  .dispatch .line-link { margin-top: 12px }
+  #pickup { position: relative; order: 1; inset: auto; width: 180vw; height: 112.5vw; margin: -9vw 0 -19vw -81vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
+  .pickup-info { order: 2; font-size: 15px; padding: 14px; border-radius: 14px }
+  #signal { height: max(330px,72vw) }
+  #particles { height: 45vw; top: 50%; transform: translateY(-50%) }
+  #scatter { bottom: 9% }
+}
+@media (max-width: 370px) {
+  .home .button { padding-inline: 13px; gap: 10px }
+  .home .start-drive { font-size: 13px; gap: 4px; margin-left: 6px }
+  .home .stops button { padding-inline: 10px }
+  .hero-foot .counter span { display: none }
+  .home .label { font-size: 10px }
+}
+
+@media (max-width: 760px) {
+  .home .hero-copy h2 { font-size: clamp(54px,15.5vw,72px) }
+  .home .post-top .label { font-size: 10px }
+  .home .hero-copy .deck { text-wrap: auto }
+  .home .post-controls button { flex-shrink: 0 }
+  #drive .drive-title h1 { font-size: min(14vw,8svh,80px) }
+  #drive .drive-title { top: max(82px,11%) }
+  .home .street { min-height: 640px }
+}
+@media (max-width:760px) and (max-height:640px) {
+  #drive .drive-title h1 { font-size: 46px }
+}
+@media (min-width: 520px) and (max-width:760px) {
+  .home .rides { min-height: 840px }
+  .ride-tabs img { height: 60px }
+  .home .cinema { min-height: 650px }
+}

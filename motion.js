@@ -3,8 +3,8 @@
   const $ = (s) => document.querySelector(s);
   const all = (s) => [...document.querySelectorAll(s)];
   const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
-  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-  const quiet = () => document.body.classList.contains("paused") || reduced.matches;
+  const compact = matchMedia("(max-width: 760px)");
+  const quiet = () => document.body.classList.contains("paused");
   function random(seed) {
     return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   }
@@ -34,7 +34,7 @@
       if (!frame && visible) frame = requestAnimationFrame(tick);
     }
     new ResizeObserver(() => {
-      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, 1.5);
+      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, compact.matches ? 1.15 : 1.5);
       node.width = Math.round(w * scale);
       node.height = Math.round(h * scale);
       ctx.setTransform(node.width / w, 0, 0, node.height / h, 0, 0);
@@ -76,7 +76,7 @@
   // The handset tilts toward the pointer, while the film shade opens around a touch.
   const phone = $(".phone");
   phone.addEventListener("pointermove", (e) => {
-    if (quiet()) return;
+    if (quiet() || e.pointerType === "touch") return;
     const [x, y] = xy(e, phone, 2, 2);
     phone.style.transform = "perspective(950px) rotateY(" + (x - 1) * 11 + "deg) rotateX(" + (1 - y) * 11 + "deg)";
   });
@@ -223,7 +223,7 @@
     pen.fillRect(0, 0, 1600, 590);
     for (let i = 0; i < 280; i++) circle(pen, rnd() * 1600, rnd() * 422, rnd() * 1.26, "#ffffff88");
     glow(pen, 800, 441, 368, sun);
-    const radius = mood === 2 ? 82 : 138;
+    const radius = mood === 2 ? 82 : compact.matches ? 113 : 138;
     circle(pen, 800, 440, radius, sun);
     if (mood !== 2)
       for (let i = 0; i < 13; i++) {
@@ -264,6 +264,7 @@
     glow(pen, 800, 561, 225, base);
   }
   skyline();
+  compact.addEventListener("change", () => { skyline(); drive(); });
   function quad(c, x, y, w, xx, yy, ww, col) {
     c.fillStyle = col;
     c.beginPath();
@@ -282,7 +283,7 @@
     velocity += ((boost ? 3 : 1) - velocity) * dt * 4;
     distance += dt * 0.8 * velocity;
     bend += (steer - bend) * dt * 5;
-    const curve = bend * 202 + Math.sin(distance * 0.31) * 55;
+    const curve = (bend * 202 + Math.sin(distance * .31) * 55) * (compact.matches ? .68 : 1);
     if (tunnel && inside === 1) {
       tube(c, curve, dt);
       return;
@@ -431,10 +432,14 @@
   const reel = $("#reel"),
     toggle = $(".reel-toggle");
   function showReel(open) {
+    if (open && $("#mobileNav").classList.contains("is-open")) $("#menuToggle").click();
     reel.hidden = !open;
     toggle.setAttribute("aria-expanded", open);
-    if (open) reel.style.left = toggle.getBoundingClientRect().left - 16 + "px";
+    if (open) {
+      reel.style.left = Math.min(innerWidth - reel.offsetWidth - 16, toggle.getBoundingClientRect().left - 16) + "px";
+    }
   }
+  window.addEventListener("resize", () => { if (!reel.hidden) showReel(true); });
   toggle.onclick = () => {
     showReel(reel.hidden);
     if (!reel.hidden) reel.querySelector("a").focus({ preventScroll: true });
@@ -734,7 +739,7 @@
   };
   function brush(e) {
     if (!ready || !e.isPrimary || e.target.closest("button") || noFog) return;
-    const pos = xy(e, rain, 1440, 840);
+    const pos = xy(e, $("#glass"), 1440, 840);
     wipe(...pos, lastStroke);
     lastStroke = pos;
     paintGlass();
@@ -782,8 +787,9 @@
     c.fillStyle = gradient;
     c.fillRect(0, 0, 1440, 590);
     for (let i = 0; i < 630; i++) circle(c, r() * 1440, r() * 520, r() ** 4 * 1.6 + 0.3, "#ffe6c299");
-    glow(c, 1088, 299, 176, "#ffc577");
-    circle(c, 1088, 299, 50, "#fff0bc");
+    const moonX = compact.matches ? 836 : 1088;
+    glow(c, moonX, 299, 176, "#ffc577");
+    circle(c, moonX, 299, compact.matches ? 36 : 50, "#fff0bc");
     for (let k = 0; k < 4; k++) {
       c.beginPath();
       c.moveTo(0, 590);
@@ -818,8 +824,8 @@
     }
     for (const [x, y, s] of [
       [115, 455, 1.18],
-      [202, 469, 0.68],
-      [1197, 488, 0.58],
+      [compact.matches ? 565 : 202, 469, 0.68],
+      [compact.matches ? 885 : 1197, 488, 0.58],
       [1272, 456, 1],
       [1333, 482, 0.63],
     ]) {
@@ -907,7 +913,7 @@
         lights.push(newLight(x, 70 + r() * 510, 0.07 + r() ** 3 * 0.4, golds[i % 4]));
       }
       for (const [x, y, k] of [
-        [277, 389, 1.18],
+        [compact.matches ? 640 : 277, 389, 1.18],
         [1261, 253, 0.86],
         [448, 494, 0.73],
         [921, 413, 0.82],
@@ -988,6 +994,7 @@
       c.fillRect(x, y, 4 + (i % 21), 1);
     }
   });
+  compact.addEventListener("change", () => { if (painted) { lakeBackdrop(); lakePaint(); } });
   function release(x, y) {
     if (!quiet()) ripples.push({ x, y: clamp(y, 610, 800), age: 0 });
     if (ripples.length > 18) ripples.shift();
@@ -996,15 +1003,15 @@
     lakePaint();
   }
   lake.onpointerdown = (e) => {
-    if (!e.target.closest("button") && e.isPrimary) release(...xy(e, lake, 1440, 840));
+    if (!e.target.closest("button") && e.isPrimary) release(...xy(e, $("#lake"), 1440, 840));
   };
-  $("#release").onclick = () => release(380 + r() * 680, 520);
+  $("#release").onclick = () => release(720 + (r() - .5) * (compact.matches ? 345 : 680), 520);
   $("#celebrate").onclick = () => {
     if (quiet()) {
       for (let i = 0; i < 7; i++) release(r() * 1440, 260 + r() * 270);
     } else {
-      burst(247, 223);
-      burst(1162, 211);
+      burst(compact.matches ? 562 : 247, compact.matches ? 316 : 223);
+      burst(compact.matches ? 890 : 1162, compact.matches ? 375 : 211);
       burst(731, 365);
     }
     lakePaint();
@@ -1355,7 +1362,7 @@
     scatterFrame();
   });
   function repel(e) {
-    [pointer.x, pointer.y] = xy(e, signal, 1440, 648);
+    [pointer.x, pointer.y] = xy(e, $("#particles"), 1440, 648);
     pointer.life = 1;
     scatterFrame();
   }
@@ -1375,7 +1382,7 @@
 
   const gallery = $(".gallery");
   gallery.addEventListener("pointermove", e => {
-    if (!quiet()) gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
+    if (!quiet() && e.pointerType !== "touch") gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
   });
   gallery.addEventListener("pointerleave", () => gallery.style.removeProperty("--look"));
 
@@ -1437,7 +1444,7 @@
     }
     const paintPickup = stage("#pickup", 1440, 900, (c,t,dt) => {
       if (moving) {
-        progress = quiet() ? 1 : Math.min(1, progress + dt / 7);
+        progress = Math.min(1, progress + dt / 7);
         if (progress === 1) {
           moving = false;
           updateButton();
@@ -1504,7 +1511,16 @@
       c.textAlign = "center";
       c.fillText("Gate 2",px,py-42);
       c.translate(x,y);
-      c.rotate(Math.atan2(by-ay,bx-ax));
+      // Ease the heading through a bend instead of snapping at each junction.
+      const angle = k => Math.atan2(stops[k][1]-stops[k-1][1], stops[k][0]-stops[k-1][0]);
+      let heading = angle(i);
+      const near = d-lengths[i-1] < .18 ? i-1 : i;
+      if (near > 0 && near < stops.length-1 && Math.abs(d-lengths[near]) < .18) {
+        const delta = angle(near+1) - angle(near);
+        const u = .5 + (d-lengths[near]) / .36;
+        heading = angle(near) + Math.atan2(Math.sin(delta),Math.cos(delta))*u*u*(3-2*u);
+      }
+      c.rotate(heading);
       polygonLights();
       function polygonLights() {
         const glow = c.createLinearGradient(16,0,100,0);
@@ -1534,6 +1550,7 @@
     follow.onclick = () => {
       if (progress === 1) progress = 0;
       moving = !moving;
+      if (quiet()) { progress = 1; moving = false; }
       updateButton();
       paintPickup();
     };

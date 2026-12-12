@@ -4,8 +4,10 @@ Static marketing site. Run python3 -m http.server from the repository root.
 Open http://localhost:8000/ to check the homepage. No build step is needed.
 
 index.html is the homepage. Edit styles.css and script.js for shared appearance
-and interactions. The main marketing pages retain a wide desktop canvas on
-phones. The policy pages keep their existing device-width viewports.
+and interactions. All pages use device-width viewports. At widths up to
+760px the interactive scenes stack vertically. Mobile chapter navigation
+uses Scenes, while the menu button opens site links. On narrow screens the
+road and lake are framed around the center, and the pickup map around the route.
 
 The second scene uses layered SVG and three local photographs. It cycles
 every 8.5 seconds until a visitor chooses a scene. Pause stops motion and the

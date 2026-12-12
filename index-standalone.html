@@ -2,29 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=1024, initial-scale=0.35, minimum-scale=0.25, maximum-scale=2, user-scalable=yes"
-    />
-    <script>
-      (function () {
-        try {
-          var viewport = document.querySelector('meta[name="viewport"]');
-          var desktopWidth = 1024;
-          var screenWidth = (window.screen && window.screen.width) || window.innerWidth || 384;
-          var scale = Math.max(0.25, Math.min(0.6, screenWidth / desktopWidth));
-          if (viewport)
-            viewport.setAttribute(
-              "content",
-              "width=" +
-                desktopWidth +
-                ", initial-scale=" +
-                scale.toFixed(3) +
-                ", minimum-scale=0.25, maximum-scale=2, user-scalable=yes",
-            );
-        } catch (_) {}
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111510" />
 
     <meta
@@ -321,7 +299,7 @@ svg {
   top: 0;
 }
 
-/* Art direction uses the same wide stage on desktop and scaled-down phones. */
+/* Desktop panorama */
 .hero {
   height: clamp(57vw, 100svh, 70vw);
   position: relative;
@@ -359,7 +337,7 @@ svg {
 }
 .shot.active {
   opacity: 1;
-  animation: cruise 14s ease-in-out infinite alternate;
+  animation: cruise 20s ease-in-out infinite alternate;
 }
 .taxi {
   --size: 84vw;
@@ -394,7 +372,7 @@ svg {
     transform: scale(1.01);
   }
   to {
-    transform: scale(1.072) translateX(-1%);
+    transform: scale(1.046) translateX(-1%);
   }
 }
 .spark {
@@ -457,8 +435,7 @@ svg {
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(30px);
-    filter: blur(6px);
+    transform: translateY(15px);
   }
 }
 .hero-foot {
@@ -543,12 +520,10 @@ svg {
 }
 
 /* Interactive route preview */
-.experience,
-#updates {
+.experience {
   padding: 8vw var(--page);
 }
-.experience,
-#updates {
+.experience {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -728,16 +703,16 @@ svg {
   object-fit: cover;
   object-position: center 52%;
   filter: saturate(.82) contrast(1.14);
-  animation: pullBack 12s ease-out both, shutter .8s var(--ease) both;
+  animation: pullBack 12s ease-out both, shutter .6s var(--ease) both;
   translate: var(--look, 0px) 0;
   transition: translate .5s var(--ease);
 }
 @keyframes shutter {
-  from { clip-path: inset(45% 0 45% 0); opacity: .2 }
+  from { clip-path: inset(12% 0 12% 0); opacity: .2 }
   to { clip-path: inset(0); opacity: 1 }
 }
 @keyframes pullBack {
-  from { transform: scale(1.17) }
+  from { transform: scale(1.085) }
   to { transform: scale(1.025) }
 }
 .gallery article::after {
@@ -843,12 +818,6 @@ svg {
   position: absolute;
   right: var(--page);
   bottom: 4vw;
-}
-#updates {
-  background: var(--lime);
-}
-#updates h2 {
-  font-size: 8.1vw;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pending {
@@ -1476,6 +1445,37 @@ svg {
   font: 20px/1 Arial,sans-serif;
   clip-path: none;
   background: transparent;
+}
+
+/* Optical sizing for the local variable sans and display italic. */
+body { font-kerning: normal; font-optical-sizing: auto }
+.home :is(h1,h2,h3), .subpage h1 {
+  font-weight: 515;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.home em, .subpage em { letter-spacing: -.022em }
+.home p:not(.label), .subpage p { text-wrap: pretty }
+.home .label, .eyebrow { font-weight: 660; letter-spacing: .125em }
+.home .hero-copy h2 span { animation-duration: .68s }
+.home .hero-copy h2 span + span { animation-delay: .065s }
+.mobile-nav { max-height: 100dvh; overflow: auto; visibility: hidden }
+.mobile-nav.is-open { visibility: visible }
+@media (max-width: 900px) {
+  .site-header:has(.menu-toggle[aria-expanded="true"]) { background: #090f0d !important }
+  .mobile-nav a { font-weight: 550; letter-spacing: -.03em }
+  .subpage-hero h1 { overflow-wrap: anywhere }
+  .contact-form :is(input,textarea,select) { font-size: 16px }
+}
+@media (max-width: 560px) {
+  .footer-links > div > span, .footer-top { font-size: 11px }
+  .footer-main { gap: 12px }
+  .footer-wordmark { font-size: 13vw }
+  .footer-links a { font-size: 14px; padding-block: 4px }
+  .footer-links > div { min-width: 0 }
+  .footer-note p, .footer-note small, .footer-main p { font-size: 14px; line-height: 1.6 }
+  .subpage-hero h1 { font-size: clamp(42px,12vw,64px) }
+  .subpage-hero { padding-top: 104px }
 }
 </style>
     <style>/* Each interactive spread uses the same desktop artboard as the homepage. */
@@ -2181,6 +2181,164 @@ svg {
     margin-top: 0.7vw;
   }
 }
+
+/* Keep chapter selection and site links separately accessible. */
+@media (max-width: 1050px) {
+  .home .desktop-nav { margin-left: auto; margin-right: 4vw }
+  .home .desktop-nav a, .home .header-cta { display: none }
+  .home .site-header, .home .site-header:not(.is-scrolled) { height: 66px }
+  .home .wordmark { font-size: 23px }
+  .home .wordmark:before { width: 24px; margin-right: 6px }
+  .home .reel-toggle { min-height: 44px; font-size: 15px }
+  #reel { top: 64px; max-height: calc(100dvh - 80px) }
+  .home .steer-hint { top: 22% }
+  .home .drive-dash { padding-bottom: 48px }
+  .ride-tabs small { font-size: 12px }
+  .home .swipe-hint { display: none }
+}
+@media (min-width: 901px) and (max-width:1050px) {
+  .home .desktop-nav { margin: 0; gap: 2vw }
+  .home .desktop-nav a { display: inline-flex; align-items: center }
+  .home .header-cta { display: inline-flex; padding-inline: 14px; gap: 10px }
+  .home .desktop-nav a,.home .reel-toggle,.home .header-cta { font-size: 13px }
+}
+@media (min-width:761px) and (max-width: 1000px) {
+  .home .street, #city, .home .rides, #partners, .home .cinema, .home .film, #postcards { min-height: 610px }
+  .home .drive-dash { padding-top: 88px }
+  .home .gallery div p:not(.label), .dispatch p:not(.label) { font-size: 16px }
+  .home .ride-tabs button { font-size: 19px }
+  .home .pickup-info { font-size: 16px }
+  .home .stops button { font-size: 14px }
+  .home .post-text p { max-width: 35vw }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 65px }
+  .home { --page: 6vw; --title: clamp(46px,13vw,76px) }
+  .home .label { font-size: 11px; gap: 10px }
+  .home .button { height: 50px; padding-inline: 18px; gap: 18px; font-size: 14px }
+  .home .line-link { font-size: 15px; gap: 14px; padding-block: 9px }
+  .home :is(h2,.hero-copy h2,.post-text h2) { font-size: var(--title); line-height: .99; margin: 20px 0 }
+  .home .street { height: clamp(640px,100svh,990px) }
+  #highway, .cinema canvas {
+    inset: 0 auto auto 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1440/900;
+  }
+  #drive .drive-title { top: max(88px,12%); padding: 0 4vw }
+  #drive .drive-title h1 { font-size: clamp(54px,15vw,84px); line-height: .94; margin-top: 18px }
+  #drive .drive-title em { display: block; font-size: 1.15em }
+  .home .drive-dash { flex-direction: column; gap: 11px; padding: 52px 0 50px; background: linear-gradient(transparent,#060a1ae0 45%) }
+  #drive .steer-hint { order: -1; position: static; transform: none; margin: 0 0 3px; font-size: 13px }
+  .home .sky-pick { padding: 4px }
+  #drive .sky-pick button, .home :is(.boost,.tunnel,.stops button,#scatter,.cinema-btn,.weather button,#replay) {
+    height: 44px; padding-inline: clamp(12px,4.2vw,22px); font-size: 14px; gap: 7px;
+  }
+  .drive-pause { height: 44px }
+  .down-drive { bottom: 4px; padding: 10px 28px }
+  #city { height: clamp(715px,96svh,920px); align-items: start; padding-top: 42px }
+  .hero-copy { width: 100% }
+  .home .hero-copy h2 { font-size: clamp(57px,15vw,80px); margin: 16px 0 20px }
+  .home .hero-copy h2 span { display: block }
+  .hero-copy .deck { font-size: 16px; line-height: 1.45; margin-bottom: 20px }
+  .home .start-drive { margin-left: 3vw; font-size: 14px; gap: 7px }
+  .start-drive span { width: 36px }
+  .hero .shot {
+    width: min(134vw,820px); top: 68%; left: 50%; translate: -50% -50%;
+    mask-image: linear-gradient(transparent,black 23%,black 80%,transparent);
+  }
+  .hero .bike { width: min(165vw,950px) }
+  .hero .auto { width: min(154vw,940px); top: 62% }
+  .hero:after { background: linear-gradient(#090f0c 16%,#090f0c99 34%,transparent 58%,transparent 76%,#090f0c 96%) }
+  .hero .wake { bottom: 12% }
+  .hero-foot { bottom: 30px }
+  .scroll-link { display: none }
+  .hero-foot .controls { width: 100%; gap: 8px }
+  .hero-foot .counter { margin-right: auto; gap: 7px; font-size: 12px }
+  .hero-foot .counter i { width: 7vw }
+  .controls button, .film button, .post-controls button { width: 46px; height: 46px; font-size: 22px }
+  .home .experience, #routes { display: flex; flex-direction: column; padding: 64px var(--page); gap: 40px; align-items: stretch }
+  .home :is(.intro,.route-intro,.film,.gallery div,.dispatch,.post-text) p:not(.label) {
+    width: auto; max-width: 33ch; font-size: 17px; line-height: 1.48; margin-bottom: 18px; letter-spacing: -.012em;
+  }
+  .demo { width: min(100%,390px); align-self: center; margin-top: 12px }
+  .demo .phone, .paused .demo .phone { width: min(94%,316px); font-size: 14px; transform: rotate(0deg) !important }
+  .demo small { margin-top: 22px }
+  #routes { gap: 24px }
+  .stops { gap: 8px; margin-top: 24px }
+  .stops button { flex: 1 }
+  .map-frame { border-radius: 20px }
+  .map-frame small { top: 12px; left: 14px; font-size: 9px }
+  .map-panel { inset: auto 8px 8px; padding: 4px 4px 4px 14px; font-size: 13px }
+  .home #replay { padding-inline: 12px; font-size: 13px }
+  .home .rides { height: clamp(710px,95svh,950px) }
+  .gallery article div { transform: none; top: 54px; right: var(--page) }
+  .gallery img { width: 100%; height: 54%; top: auto; bottom: 10%; right: 0; object-position: center }
+  .gallery article::after { background: linear-gradient(#060c13 36%,#060c13ef 46%,transparent 61%,transparent 72%,#060c13 90%) }
+  .ride-tabs { gap: 12px; bottom: 24px }
+  .ride-tabs button { flex-direction: column; font-size: 18px; gap: 4px; padding-top: 10px }
+  .ride-tabs small { margin: 0; font-size: 11px }
+  .ride-tabs img { width: 100%; height: 42px; border-radius: 5px }
+  .home .cinema { height: clamp(580px,86svh,min(195vw,870px)) }
+  .cinema canvas { aspect-ratio: 1440/840 }
+  .cinema .glass-title, .lake-title { top: 9% }
+  .home .cinema h2 { font-size: min(12vw,72px) }
+  .cinema:after { background: linear-gradient(transparent 70%,#040917e6) }
+  .cinema-bottom { bottom: 26px; flex-wrap: wrap; justify-content: center; gap: 10px; left: 2%; right: 2% }
+  .cinema-bottom p:first-child { width: 100%; margin: 0 0 4px; text-align: center; font-size: 14px }
+  .home :is(.weather button,#clear-view) { font-size: 13px; padding-inline: 2.7vw }
+  #postcards { height: auto; padding: 50px var(--page); display: flex; flex-direction: column; gap: 28px }
+  #postcards > div { position: relative; inset: auto }
+  .post-top > span { font-size: 0 }
+  .post-top > span::after { content: "Swipe ↔"; font-size: 14px }
+  #postcards:before { width: 110%; left: -5%; top: 8% }
+  .prints { transform: none; width: min(74vw,390px); height: auto; aspect-ratio: 1.12; align-self: center; margin: 22px 0 }
+  .prints figure { padding: 10px }
+  .prints img { height: calc(100% - 30px) }
+  .prints figcaption { font-size: 10px; letter-spacing: .01em }
+  .prints figcaption:after { font-size: 13px }
+  .home .post-text h2 { margin: 12px 0; font-size: min(12vw,62px) }
+  .home .post-text p { margin-bottom: 0; min-height: 4.5em }
+  .post-controls { gap: 12px }
+  .post-line { flex: 1 }
+  .home .film { height: clamp(560px,85svh,820px); padding-bottom: 80px; align-items: end }
+  .film:after { background: linear-gradient(transparent,#090f0c60 30%,#090f0ceb 85%) }
+  .film button { bottom: 24px }
+  #partners { height: auto; padding: 52px var(--page) 26px; display: flex; flex-direction: column }
+  .dispatch, .pickup-info { position: relative; inset: auto; transform: none }
+  .dispatch .line-link { margin-top: 12px }
+  #pickup { position: relative; order: 1; inset: auto; width: 180vw; height: 112.5vw; margin: -9vw 0 -19vw -81vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
+  .pickup-info { order: 2; font-size: 15px; padding: 14px; border-radius: 14px }
+  #signal { height: max(330px,72vw) }
+  #particles { height: 45vw; top: 50%; transform: translateY(-50%) }
+  #scatter { bottom: 9% }
+}
+@media (max-width: 370px) {
+  .home .button { padding-inline: 13px; gap: 10px }
+  .home .start-drive { font-size: 13px; gap: 4px; margin-left: 6px }
+  .home .stops button { padding-inline: 10px }
+  .hero-foot .counter span { display: none }
+  .home .label { font-size: 10px }
+}
+
+@media (max-width: 760px) {
+  .home .hero-copy h2 { font-size: clamp(54px,15.5vw,72px) }
+  .home .post-top .label { font-size: 10px }
+  .home .hero-copy .deck { text-wrap: auto }
+  .home .post-controls button { flex-shrink: 0 }
+  #drive .drive-title h1 { font-size: min(14vw,8svh,80px) }
+  #drive .drive-title { top: max(82px,11%) }
+  .home .street { min-height: 640px }
+}
+@media (max-width:760px) and (max-height:640px) {
+  #drive .drive-title h1 { font-size: 46px }
+}
+@media (min-width: 520px) and (max-width:760px) {
+  .home .rides { min-height: 840px }
+  .ride-tabs img { height: 60px }
+  .home .cinema { min-height: 650px }
+}
 </style>
   </head>
   <body class="home">
@@ -2602,12 +2760,6 @@ svg {
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
       </section>
-      <section id="updates">
-        <h2 class="reveal">Coming <em>soon.</em></h2>
-        <a class="button button-dark" href="contact.html?subject=Launch%20updates"
-          >Get launch updates <span>↗</span></a
-        >
-      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-main">
@@ -2883,8 +3035,8 @@ svg {
   const $ = (s) => document.querySelector(s);
   const all = (s) => [...document.querySelectorAll(s)];
   const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
-  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-  const quiet = () => document.body.classList.contains("paused") || reduced.matches;
+  const compact = matchMedia("(max-width: 760px)");
+  const quiet = () => document.body.classList.contains("paused");
   function random(seed) {
     return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   }
@@ -2914,7 +3066,7 @@ svg {
       if (!frame && visible) frame = requestAnimationFrame(tick);
     }
     new ResizeObserver(() => {
-      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, 1.5);
+      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, compact.matches ? 1.15 : 1.5);
       node.width = Math.round(w * scale);
       node.height = Math.round(h * scale);
       ctx.setTransform(node.width / w, 0, 0, node.height / h, 0, 0);
@@ -2956,7 +3108,7 @@ svg {
   // The handset tilts toward the pointer, while the film shade opens around a touch.
   const phone = $(".phone");
   phone.addEventListener("pointermove", (e) => {
-    if (quiet()) return;
+    if (quiet() || e.pointerType === "touch") return;
     const [x, y] = xy(e, phone, 2, 2);
     phone.style.transform = "perspective(950px) rotateY(" + (x - 1) * 11 + "deg) rotateX(" + (1 - y) * 11 + "deg)";
   });
@@ -3103,7 +3255,7 @@ svg {
     pen.fillRect(0, 0, 1600, 590);
     for (let i = 0; i < 280; i++) circle(pen, rnd() * 1600, rnd() * 422, rnd() * 1.26, "#ffffff88");
     glow(pen, 800, 441, 368, sun);
-    const radius = mood === 2 ? 82 : 138;
+    const radius = mood === 2 ? 82 : compact.matches ? 113 : 138;
     circle(pen, 800, 440, radius, sun);
     if (mood !== 2)
       for (let i = 0; i < 13; i++) {
@@ -3144,6 +3296,7 @@ svg {
     glow(pen, 800, 561, 225, base);
   }
   skyline();
+  compact.addEventListener("change", () => { skyline(); drive(); });
   function quad(c, x, y, w, xx, yy, ww, col) {
     c.fillStyle = col;
     c.beginPath();
@@ -3162,7 +3315,7 @@ svg {
     velocity += ((boost ? 3 : 1) - velocity) * dt * 4;
     distance += dt * 0.8 * velocity;
     bend += (steer - bend) * dt * 5;
-    const curve = bend * 202 + Math.sin(distance * 0.31) * 55;
+    const curve = (bend * 202 + Math.sin(distance * .31) * 55) * (compact.matches ? .68 : 1);
     if (tunnel && inside === 1) {
       tube(c, curve, dt);
       return;
@@ -3311,10 +3464,14 @@ svg {
   const reel = $("#reel"),
     toggle = $(".reel-toggle");
   function showReel(open) {
+    if (open && $("#mobileNav").classList.contains("is-open")) $("#menuToggle").click();
     reel.hidden = !open;
     toggle.setAttribute("aria-expanded", open);
-    if (open) reel.style.left = toggle.getBoundingClientRect().left - 16 + "px";
+    if (open) {
+      reel.style.left = Math.min(innerWidth - reel.offsetWidth - 16, toggle.getBoundingClientRect().left - 16) + "px";
+    }
   }
+  window.addEventListener("resize", () => { if (!reel.hidden) showReel(true); });
   toggle.onclick = () => {
     showReel(reel.hidden);
     if (!reel.hidden) reel.querySelector("a").focus({ preventScroll: true });
@@ -3614,7 +3771,7 @@ svg {
   };
   function brush(e) {
     if (!ready || !e.isPrimary || e.target.closest("button") || noFog) return;
-    const pos = xy(e, rain, 1440, 840);
+    const pos = xy(e, $("#glass"), 1440, 840);
     wipe(...pos, lastStroke);
     lastStroke = pos;
     paintGlass();
@@ -3662,8 +3819,9 @@ svg {
     c.fillStyle = gradient;
     c.fillRect(0, 0, 1440, 590);
     for (let i = 0; i < 630; i++) circle(c, r() * 1440, r() * 520, r() ** 4 * 1.6 + 0.3, "#ffe6c299");
-    glow(c, 1088, 299, 176, "#ffc577");
-    circle(c, 1088, 299, 50, "#fff0bc");
+    const moonX = compact.matches ? 836 : 1088;
+    glow(c, moonX, 299, 176, "#ffc577");
+    circle(c, moonX, 299, compact.matches ? 36 : 50, "#fff0bc");
     for (let k = 0; k < 4; k++) {
       c.beginPath();
       c.moveTo(0, 590);
@@ -3698,8 +3856,8 @@ svg {
     }
     for (const [x, y, s] of [
       [115, 455, 1.18],
-      [202, 469, 0.68],
-      [1197, 488, 0.58],
+      [compact.matches ? 565 : 202, 469, 0.68],
+      [compact.matches ? 885 : 1197, 488, 0.58],
       [1272, 456, 1],
       [1333, 482, 0.63],
     ]) {
@@ -3787,7 +3945,7 @@ svg {
         lights.push(newLight(x, 70 + r() * 510, 0.07 + r() ** 3 * 0.4, golds[i % 4]));
       }
       for (const [x, y, k] of [
-        [277, 389, 1.18],
+        [compact.matches ? 640 : 277, 389, 1.18],
         [1261, 253, 0.86],
         [448, 494, 0.73],
         [921, 413, 0.82],
@@ -3868,6 +4026,7 @@ svg {
       c.fillRect(x, y, 4 + (i % 21), 1);
     }
   });
+  compact.addEventListener("change", () => { if (painted) { lakeBackdrop(); lakePaint(); } });
   function release(x, y) {
     if (!quiet()) ripples.push({ x, y: clamp(y, 610, 800), age: 0 });
     if (ripples.length > 18) ripples.shift();
@@ -3876,15 +4035,15 @@ svg {
     lakePaint();
   }
   lake.onpointerdown = (e) => {
-    if (!e.target.closest("button") && e.isPrimary) release(...xy(e, lake, 1440, 840));
+    if (!e.target.closest("button") && e.isPrimary) release(...xy(e, $("#lake"), 1440, 840));
   };
-  $("#release").onclick = () => release(380 + r() * 680, 520);
+  $("#release").onclick = () => release(720 + (r() - .5) * (compact.matches ? 345 : 680), 520);
   $("#celebrate").onclick = () => {
     if (quiet()) {
       for (let i = 0; i < 7; i++) release(r() * 1440, 260 + r() * 270);
     } else {
-      burst(247, 223);
-      burst(1162, 211);
+      burst(compact.matches ? 562 : 247, compact.matches ? 316 : 223);
+      burst(compact.matches ? 890 : 1162, compact.matches ? 375 : 211);
       burst(731, 365);
     }
     lakePaint();
@@ -4235,7 +4394,7 @@ svg {
     scatterFrame();
   });
   function repel(e) {
-    [pointer.x, pointer.y] = xy(e, signal, 1440, 648);
+    [pointer.x, pointer.y] = xy(e, $("#particles"), 1440, 648);
     pointer.life = 1;
     scatterFrame();
   }
@@ -4255,7 +4414,7 @@ svg {
 
   const gallery = $(".gallery");
   gallery.addEventListener("pointermove", e => {
-    if (!quiet()) gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
+    if (!quiet() && e.pointerType !== "touch") gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
   });
   gallery.addEventListener("pointerleave", () => gallery.style.removeProperty("--look"));
 
@@ -4317,7 +4476,7 @@ svg {
     }
     const paintPickup = stage("#pickup", 1440, 900, (c,t,dt) => {
       if (moving) {
-        progress = quiet() ? 1 : Math.min(1, progress + dt / 7);
+        progress = Math.min(1, progress + dt / 7);
         if (progress === 1) {
           moving = false;
           updateButton();
@@ -4384,7 +4543,16 @@ svg {
       c.textAlign = "center";
       c.fillText("Gate 2",px,py-42);
       c.translate(x,y);
-      c.rotate(Math.atan2(by-ay,bx-ax));
+      // Ease the heading through a bend instead of snapping at each junction.
+      const angle = k => Math.atan2(stops[k][1]-stops[k-1][1], stops[k][0]-stops[k-1][0]);
+      let heading = angle(i);
+      const near = d-lengths[i-1] < .18 ? i-1 : i;
+      if (near > 0 && near < stops.length-1 && Math.abs(d-lengths[near]) < .18) {
+        const delta = angle(near+1) - angle(near);
+        const u = .5 + (d-lengths[near]) / .36;
+        heading = angle(near) + Math.atan2(Math.sin(delta),Math.cos(delta))*u*u*(3-2*u);
+      }
+      c.rotate(heading);
       polygonLights();
       function polygonLights() {
         const glow = c.createLinearGradient(16,0,100,0);
@@ -4414,6 +4582,7 @@ svg {
     follow.onclick = () => {
       if (progress === 1) progress = 0;
       moving = !moving;
+      if (quiet()) { progress = 1; moving = false; }
       updateButton();
       paintPickup();
     };
