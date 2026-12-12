@@ -43,6 +43,7 @@
     const shots = $$(".shot");
     const films = $$(".film video");
     const motion = $("#motion");
+    const openerMotion = $(".drive-pause");
     let paused = preference.matches;
     let active = 0;
 
@@ -129,6 +130,7 @@
       scheduleScene();
       document.body.classList.toggle("paused", paused);
       setIcon(motion, !paused, "motion");
+      if (openerMotion) setIcon(openerMotion, !paused, "motion");
       films.forEach(syncVideo);
       if (paused) {
         panorama.removeAttribute("style");
@@ -136,6 +138,7 @@
       }
     }
     motion.onclick = () => setPaused(!paused);
+    if (openerMotion) openerMotion.onclick = motion.onclick;
     preference.onchange = () => setPaused(preference.matches);
     document.addEventListener("visibilitychange", () => {
       scheduleScene();
@@ -181,7 +184,10 @@
         frame = requestAnimationFrame(() => {
           frame = null;
           if (paused) return;
-          if (scrollY < hero.offsetHeight) panorama.style.setProperty("--drift", scrollY * 0.09 + "px");
+          if (heroInView) {
+            const offset = Math.max(0, -hero.getBoundingClientRect().top);
+            panorama.style.setProperty("--drift", offset * 0.09 + "px");
+          }
           visible.forEach((video) => {
             const rect = video.parentNode.getBoundingClientRect();
             const offset = (innerHeight / 2 - rect.top - rect.height / 2) / (innerHeight + rect.height);

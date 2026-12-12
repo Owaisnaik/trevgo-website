@@ -381,16 +381,16 @@ svg {
 .hero-copy {
   padding-top: 1.6vw;
 }
-.hero-copy h1 {
+.hero-copy h2 {
   font-size: 9.15vw;
   line-height: 0.91;
   margin: 2.2vw 0 2.5vw -0.055em;
 }
-.hero-copy h1 span {
+.hero-copy h2 span {
   display: block;
   animation: arrive 0.95s var(--ease) both;
 }
-.hero-copy h1 span + span {
+.hero-copy h2 span + span {
   animation-delay: 0.12s;
 }
 .hero-copy em,

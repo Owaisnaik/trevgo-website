@@ -108,7 +108,7 @@
     ["Ride like", "a ", "local."],
   ];
   const slides = all(".shot");
-  const headline = $(".hero h1");
+  const headline = $(".hero h2");
   new MutationObserver(() => {
     const [a, b, c] = titles[slides.findIndex((s) => s.classList.contains("active"))];
     headline.innerHTML = "<span>" + a + "</span> <span>" + b + "<em>" + c + "</em></span>";
@@ -190,6 +190,8 @@
   sky.width = 1600;
   sky.height = 590;
   const pen = sky.getContext("2d");
+  const previousSky = surface(sky.width, sky.height);
+  let blend = 0;
   function circle(c, x, y, r, color) {
     c.fillStyle = color;
     c.beginPath();
@@ -204,7 +206,7 @@
     c.fillStyle = g;
     c.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
-  let mood = 1,
+  let mood = 0,
     boost = false,
     distance = 0,
     steer = 0,
@@ -281,10 +283,20 @@
     distance += dt * 0.8 * velocity;
     bend += (steer - bend) * dt * 5;
     const curve = bend * 202 + Math.sin(distance * 0.31) * 55;
+    if (tunnel && inside === 1) {
+      tube(c, curve, dt);
+      return;
+    }
     const [, , base, sun, , edge] = moods[mood];
     c.fillStyle = "#070a1b";
     c.fillRect(0, 0, 1440, 900);
     c.drawImage(sky, -80 + curve * 0.28, -12);
+    if (blend > 0) {
+      blend = quiet() ? 0 : Math.max(0, blend - dt * 1.45);
+      c.globalAlpha = blend;
+      c.drawImage(previousSky.canvas, -80 + curve * 0.28, -12);
+      c.globalAlpha = 1;
+    }
     const center = (p) => 720 + curve * (0.3 + 0.8 * p - 1.6 * p * p);
     const y = (p) => 548 + 360 * p;
     const ground = c.createLinearGradient(0, 548, 0, 900);
@@ -375,10 +387,11 @@
       }
       c.globalAlpha = 1;
     }
+    if (tunnel || inside > 0) tube(c, curve, dt);
   });
   const street = $(".street");
   function steerRoad(e) {
-    if (e.target.closest("button") || !e.isPrimary) return;
+    if (e.target.closest("button,a") || !e.isPrimary) return;
     steer = clamp(xy(e, street, 2, 1)[0] - 1, -1, 1);
     drive();
   }
@@ -395,10 +408,13 @@
     steer = 0;
     drive();
   };
-  const skies = all(".sky-pick button");
+  const skies = all("#drive .sky-pick button");
   skies.forEach(
     (btn, i) =>
       (btn.onclick = () => {
+        if (mood === i) return;
+        previousSky.drawImage(sky, 0, 0);
+        blend = 1;
         mood = i;
         skies.forEach((b) => b.setAttribute("aria-pressed", b === btn));
         skyline();
@@ -409,6 +425,589 @@
     boost = !boost;
     e.currentTarget.setAttribute("aria-pressed", boost);
     drive();
+  };
+
+  // Keep the chapter index usable with the keyboard and touch.
+  const reel = $("#reel"),
+    toggle = $(".reel-toggle");
+  function showReel(open) {
+    reel.hidden = !open;
+    toggle.setAttribute("aria-expanded", open);
+    if (open) reel.style.left = toggle.getBoundingClientRect().left - 16 + "px";
+  }
+  toggle.onclick = () => {
+    showReel(reel.hidden);
+    if (!reel.hidden) reel.querySelector("a").focus({ preventScroll: true });
+  };
+  document.addEventListener("click", (e) => {
+    if (!toggle.contains(e.target)) showReel(false);
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!toggle.contains(e.target) && !reel.contains(e.target)) showReel(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !reel.hidden) {
+      showReel(false);
+      toggle.focus();
+    }
+  });
+
+  // Project luminous ribs along a curved road. Near ribs sweep past the camera.
+  let tunnel = false,
+    inside = 0;
+  $(".tunnel").onclick = (e) => {
+    tunnel = !tunnel;
+    e.currentTarget.setAttribute("aria-pressed", tunnel);
+    street.classList.toggle("in-tunnel", tunnel);
+    drive();
+  };
+  function tube(c, curve, dt) {
+    inside = quiet() ? Number(tunnel) : clamp(inside + (tunnel ? 1 : -1) * dt * 1.9);
+    if (inside === 0) return;
+    const [ice, fire] = [
+      ["#ffa04f", "#fff2b9"],
+      ["#ff45ae", "#75aaff"],
+      ["#31ffeb", "#8776ff"],
+    ][mood];
+    const x0 = 720 + curve * 0.9,
+      y0 = 475;
+    c.save();
+    if (inside < 1) {
+      c.beginPath();
+      c.arc(x0, y0, 1420 * inside * inside, 0, Math.PI * 2);
+      c.clip();
+    }
+    const bg = c.createRadialGradient(x0, y0, 0, x0, y0, 720);
+    bg.addColorStop(0, fire);
+    bg.addColorStop(0.06, "#232038");
+    bg.addColorStop(0.32, "#110e21");
+    bg.addColorStop(1, "#040611");
+    c.fillStyle = bg;
+    c.fillRect(0, 0, 1440, 900);
+    const center = (p) => x0 - curve * (0.15 * p + 0.82 * p * p);
+    const arc = (p, a) => [center(p) + 800 * p * Math.sin(a), y0 - 660 * p * Math.cos(a)];
+    const path = (a, b, color, w) => {
+      c.strokeStyle = color;
+      c.lineWidth = w;
+      c.beginPath();
+      for (let i = 0; i <= 32; i++) c.lineTo(...arc(a, b * (i / 16 - 1)));
+      c.stroke();
+    };
+    // longitudinal ceiling panels and lamps
+    for (let rail = -10; rail <= 10; rail++) {
+      const points = [];
+      for (let i = 1; i <= 33; i++) points.push(arc(i / 26, rail * 0.171));
+      line(c, points, rail % 3 ? fire + "33" : ice + "77", rail % 3 ? 1 : 3);
+    }
+    for (let i = 42; i > 0; i--) {
+      const p = 1.15 / (i - 0.1 - ((distance * 1.3) % 1)),
+        w = clamp(p, 0.03, 1.5);
+      if (p > 1.75) continue;
+      const color = i % 4 === 0 ? fire : ice;
+      path(p, 1.76, "#0a081a", 48 * w);
+      path(p, 1.76, color + "32", 21 * w);
+      path(p, 1.76, color, 4.2 * w);
+      path(p, 1.76, "#fff9ee", 1.4 * w);
+      for (const sign of [-1, 1]) {
+        const [x, y] = arc(p, sign * 1.4);
+        glow(c, x, y, 77 * w, color);
+        circle(c, x, y, w * 5, "#fffced");
+        const [u, v] = arc(p, sign * 0.46);
+        quad(c, u, v, 14 * w, center(p * 0.85) + sign * 302 * p, y0 - 505 * p, 11 * w, "#e4fcffbb");
+      }
+    }
+    const road = c.createLinearGradient(0, y0, 0, 900);
+    road.addColorStop(0, "#272238");
+    road.addColorStop(1, "#060914");
+    c.fillStyle = road;
+    c.fillRect(0, y0, 1440, 900 - y0);
+    for (let k = 0; k < 50; k++) {
+      const p = k / 50,
+        q = (k + 1) / 50;
+      const a = center(p),
+        b = center(q),
+        ya = y0 + p * 430,
+        yb = y0 + q * 430;
+      for (const s of [-1, 1]) {
+        for (const [off, w, hue] of [
+          [1300, 245, fire + "17"],
+          [1120, 20, ice + "55"],
+          [1040, 6, ice],
+          [815, 2, fire],
+          [770, 8, ice],
+          [734, 2, "#ffffff"],
+          [662, 1.6, ice],
+          [292, 24, fire + "15"],
+        ]) {
+          quad(c, a + s * p * off, ya, p * w, b + s * q * off, yb + 0.6, q * w, hue);
+        }
+      }
+    }
+    for (let i = 1; i < 25; i++) {
+      const p = clamp(1 / (i + 0.1 - ((distance * 2) % 1)), 0, 1.15),
+        q = p / (1 + p * 0.39);
+      for (const sign of [-1, 1]) {
+        quad(
+          c,
+          center(p) + sign * 252 * p,
+          y0 + p * 430,
+          7 * p,
+          center(q) + sign * 252 * q,
+          y0 + q * 430,
+          7 * q,
+          "#f8f3f4b0",
+        );
+      }
+    }
+    glow(c, x0, y0, 120, ice);
+    glow(c, x0, y0, 47, "#ffffff");
+    for (let j = 0; j < 120; j++) {
+      const a = j * 2.4,
+        p = ((distance * 0.39 + j * 0.619) % 1) ** 2;
+      const x = 1000 * Math.cos(a),
+        y = 625 * Math.sin(a),
+        q = p * (1 + velocity * 0.13);
+      line(
+        c,
+        [
+          [x0 + x * p, y0 + y * p],
+          [x0 + x * q, y0 + y * q],
+        ],
+        (j % 3 ? ice : fire) + "aa",
+        p * 2 + 0.1,
+      );
+    }
+    c.restore();
+  }
+
+  // Moisture on a second glass layer. Erasing the mask reveals the sharp photo beneath.
+  const rain = $("#monsoon"),
+    photo = $(".rain-photo");
+  function surface(w, h) {
+    const node = document.createElement("canvas");
+    node.width = w;
+    node.height = h;
+    return node.getContext("2d");
+  }
+  let fog, wet, mask;
+  const rand = random(7241),
+    drips = [];
+  let heavy = true,
+    noFog = false,
+    sweep = 0,
+    ready = false,
+    lastStroke = null;
+  function bead(c, x, y, r) {
+    c.fillStyle = "#03182d55";
+    c.beginPath();
+    c.ellipse(x, y, r, r * 1.33, 0.24, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = "#ccf6ff9c";
+    c.lineWidth = Math.max(0.5, r * 0.19);
+    c.beginPath();
+    c.arc(x, y, r * 0.86, 0.45, 2.4);
+    c.stroke();
+    circle(c, x - r * 0.28, y - r * 0.55, r * 0.22, "#e5f7ffbb");
+  }
+  function wipe(x, y, previous, radius = 60) {
+    mask.save();
+    mask.lineCap = "round";
+    if (previous)
+      line(
+        mask,
+        [
+          [previous[0] / 2, previous[1] / 2],
+          [x / 2, y / 2],
+        ],
+        "#fff",
+        radius * 1.55,
+      );
+    const g = mask.createRadialGradient(x / 2, y / 2, 0, x / 2, y / 2, radius);
+    g.addColorStop(0, "#fff");
+    g.addColorStop(0.68, "#fff");
+    g.addColorStop(1, "#ffffff00");
+    circle(mask, x / 2, y / 2, radius, g);
+    mask.restore();
+  }
+  function fogWindow() {
+    mask.clearRect(0, 0, 720, 420);
+    // The opening in the mist frames the auto until the visitor draws a new one.
+    wipe(720, 480, null, 173);
+    wipe(860, 495, null, 124);
+  }
+  function prepareGlass() {
+    if (ready || !photo.naturalWidth) return;
+    fog = surface(1440, 840);
+    wet = surface(1440, 840);
+    mask = surface(720, 420);
+    const height = (photo.naturalHeight * 1440) / photo.naturalWidth;
+    fog.filter = "blur(16px) brightness(.62) saturate(.92)";
+    fog.drawImage(photo, -35, 420 - height * 0.525, 1510, height * 1.05);
+    fog.filter = "none";
+    const shade = fog.createLinearGradient(0, 0, 1100, 840);
+    shade.addColorStop(0, "#0a2138bc");
+    shade.addColorStop(1, "#08364338");
+    fog.fillStyle = shade;
+    fog.fillRect(0, 0, 1440, 840);
+    for (let i = 0; i < 100; i++) {
+      const x = rand() * 1440,
+        y = rand() * 720;
+      if (x < 560 && y < 260) continue;
+      const hue = rand() > 0.53 ? "#ff994c" : "#6adfea";
+      fog.globalAlpha = rand() * 0.53;
+      const r = 6 + rand() * 26;
+      glow(fog, x, y, r * 2, hue);
+      circle(fog, x, y, r * 0.72, hue + "85");
+    }
+    fog.globalAlpha = 1;
+    for (let i = 0; i < 2800; i++) bead(fog, rand() * 1440, rand() * 840, 0.4 + rand() ** 4 * 4.8);
+    for (let i = 0; i < 105; i++)
+      drips.push({ x: rand() * 1440, y: rand() * 840, v: rand() * 90 + 25, r: rand() * 4 + 2 });
+    fogWindow();
+    ready = true;
+    paintGlass();
+  }
+  const paintGlass = stage("#glass", 1440, 840, (c, t, dt) => {
+    if (!ready) return false;
+    c.clearRect(0, 0, 1440, 840);
+    // Rain falls outside the window, behind the condensation.
+    c.strokeStyle = "#d7ffff66";
+    c.lineWidth = 1.1;
+    c.beginPath();
+    for (let i = 0; i < (heavy ? 560 : 140); i++) {
+      const y = ((i * 138.7 + t * (heavy ? 640 : 240) * (1 + (i % 5) / 7)) % 950) - 70;
+      const x = (i * 241.3 - y * 0.19 + 1510) % 1510;
+      c.moveTo(x, y);
+      c.lineTo(x - 4 - (i % 4), y + (heavy ? 34 : 13));
+    }
+    c.stroke();
+    if (!noFog || sweep > 0) {
+      wet.globalCompositeOperation = "source-over";
+      wet.drawImage(fog.canvas, 0, 0);
+      for (const d of drips) {
+        d.y = (d.y + dt * d.v * (heavy ? 1 : 0.36)) % 858;
+        const x = d.x + Math.sin(d.y * 0.04) * 2;
+        line(
+          wet,
+          [
+            [x, d.y],
+            [d.x, d.y - d.v * 0.57],
+          ],
+          "#c7ebff36",
+          d.r * 0.78,
+        );
+        bead(wet, x, d.y, d.r);
+      }
+      wet.globalCompositeOperation = "destination-out";
+      wet.drawImage(mask.canvas, 0, 0, 1440, 840);
+      if (sweep > 0) {
+        wet.fillStyle = "#000";
+        wet.fillRect(0, 0, 1440 * (1 - sweep), 840);
+        sweep = quiet() ? 0 : Math.max(0, sweep - dt * 1.55);
+      }
+      c.globalAlpha = heavy ? 1 : 0.77;
+      c.drawImage(wet.canvas, 0, 0);
+      c.globalAlpha = 1;
+    }
+    const gradient = c.createLinearGradient(0, 0, 780, 530);
+    gradient.addColorStop(0, "#061429c4");
+    gradient.addColorStop(1, "#03162600");
+    c.fillStyle = gradient;
+    c.fillRect(0, 0, 1440, 840);
+  });
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      if (photo.complete) prepareGlass();
+      else photo.addEventListener("load", prepareGlass, { once: true });
+      observer.disconnect();
+    },
+    { rootMargin: "400px" },
+  ).observe(rain);
+  const clearView = $("#clear-view");
+  clearView.onclick = () => {
+    noFog = !noFog;
+    clearView.textContent = noFog ? "Mist the glass" : "Clear glass";
+    sweep = noFog && !quiet() ? 1 : 0;
+    if (!noFog && ready) fogWindow();
+    paintGlass();
+  };
+  function brush(e) {
+    if (!ready || !e.isPrimary || e.target.closest("button") || noFog) return;
+    const pos = xy(e, rain, 1440, 840);
+    wipe(...pos, lastStroke);
+    lastStroke = pos;
+    paintGlass();
+  }
+  rain.onpointerdown = (e) => {
+    lastStroke = null;
+    brush(e);
+  };
+  rain.onpointermove = brush;
+  rain.onpointerleave =
+    rain.onpointerup =
+    rain.onpointercancel =
+      () => {
+        lastStroke = null;
+      };
+  const weather = all(".weather button");
+  weather.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        heavy = !!i;
+        weather.forEach((btn) => btn.setAttribute("aria-pressed", btn === b));
+        paintGlass();
+      }),
+  );
+
+  // A lake reflects the same village, hills and lanterns painted above it.
+  const landscape = surface(1440, 590),
+    skyFrame = surface(1440, 590);
+  const lake = $("#lanterns"),
+    lights = [],
+    flares = [],
+    ripples = [],
+    r = random(88372);
+  const golds = ["#ff9d36", "#ff6637", "#ffbb46", "#ff7e2b"];
+  function lakeBackdrop() {
+    const c = landscape;
+    const gradient = c.createLinearGradient(0, 0, 0, 590);
+    for (const [k, v] of [
+      [0, "#080e2b"],
+      [0.44, "#44254e"],
+      [0.83, "#b15468"],
+      [1, "#ffad66"],
+    ])
+      gradient.addColorStop(k, v);
+    c.fillStyle = gradient;
+    c.fillRect(0, 0, 1440, 590);
+    for (let i = 0; i < 630; i++) circle(c, r() * 1440, r() * 520, r() ** 4 * 1.6 + 0.3, "#ffe6c299");
+    glow(c, 1088, 299, 176, "#ffc577");
+    circle(c, 1088, 299, 50, "#fff0bc");
+    for (let k = 0; k < 4; k++) {
+      c.beginPath();
+      c.moveTo(0, 590);
+      for (let x = 0; x < 1445; x += 4) {
+        const y =
+          456 +
+          k * 34 -
+          (Math.abs(720 - x) / 720) ** 1.3 * (197 - k * 24) +
+          Math.cos(x * 0.009 + k * 4) * 49 +
+          Math.sin(x * 0.025 + k) * 13 +
+          Math.sin(x * 0.08) * 4 +
+          r() * 6;
+        c.lineTo(x, y);
+      }
+      c.lineTo(1440, 590);
+      c.closePath();
+      c.fillStyle = ["#753752", "#532843", "#321e3e", "#16142f"][k];
+      c.fill();
+    }
+    // Terraced houses and small pavilions along the shore.
+    for (let i = 0; i < 530; i++) {
+      const x = r() * 1440,
+        y = 588 - r() ** 2 * (27 + (68 * Math.abs(x - 720)) / 720);
+      const w = 10 + r() * 29;
+      c.fillStyle = y > 566 ? "#0d1023" : "#21142c";
+      c.fillRect(x, y, w, 590 - y);
+      for (let j = 3; j < w - 3; j += 7)
+        if (r() > 0.43) {
+          c.fillStyle = r() > 0.6 ? "#ff9444" : "#ffdd84";
+          c.fillRect(x + j, y + 4, 2.8, 3.6);
+        }
+    }
+    for (const [x, y, s] of [
+      [115, 455, 1.18],
+      [202, 469, 0.68],
+      [1197, 488, 0.58],
+      [1272, 456, 1],
+      [1333, 482, 0.63],
+    ]) {
+      c.save();
+      c.translate(x, y);
+      c.scale(s, s);
+      c.fillStyle = "#100f24";
+      c.fillRect(-25, 0, 50, 240);
+      c.fillRect(-1, -71, 2, 70);
+      circle(c, 0, -56, 3, "#ffe898");
+      c.beginPath();
+      c.moveTo(-32, 0);
+      c.quadraticCurveTo(-18, -7, 0, -49);
+      c.quadraticCurveTo(18, -7, 32, 0);
+      c.fillStyle = "#100f24";
+      c.fill();
+      for (let j = -16; j <= 16; j += 8) {
+        c.fillStyle = "#ffb85f";
+        c.fillRect(j, 6, 3, 14);
+      }
+      c.restore();
+    }
+    for (let j = 0; j < 95; j++) {
+      const x = r() * 1440,
+        y = 588 - r() * 41;
+      glow(c, x, y, r() * 14 + 4, "#ff7824");
+      circle(c, x, y, 1.6, "#ffd07c");
+    }
+  }
+  function newLight(x, y, size, col) {
+    return { x, y, size, col, phase: r() * 7, speed: 9 + size * 14 };
+  }
+  function lantern(c, l, t) {
+    const { x, y, size, col, phase } = l;
+    c.save();
+    c.translate(x + Math.sin(phase + t * 0.52) * 14, y);
+    c.rotate(Math.sin(phase + t * 0.89) * 0.13);
+    c.scale(size, size);
+    glow(c, 0, 3, 91, col);
+    const paper = c.createLinearGradient(0, -30, 0, 32);
+    paper.addColorStop(0, "#ed4921");
+    paper.addColorStop(0.45, col);
+    paper.addColorStop(1, "#fff18e");
+    c.fillStyle = paper;
+    c.beginPath();
+    c.moveTo(-14, 29);
+    c.lineTo(-22, -16);
+    c.quadraticCurveTo(-25, -32, 0, -33);
+    c.quadraticCurveTo(25, -32, 22, -16);
+    c.lineTo(14, 29);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = "#9f2c184a";
+    c.lineWidth = 1;
+    for (let h = -2; h <= 2; h++) {
+      c.beginPath();
+      c.moveTo(h * 9, -28);
+      c.lineTo(h * 6, 28);
+      c.stroke();
+    }
+    c.fillStyle = "#9a3820";
+    c.beginPath();
+    c.ellipse(0, 29, 14, 3, 0, 0, 2 * Math.PI);
+    c.fill();
+    glow(c, 0, 21, 29, "#ffe066");
+    circle(c, 0, 21, 5, "#fffac1");
+    c.restore();
+  }
+  let painted = false;
+  function burst(x, y) {
+    const phase = r() * 7,
+      hue = ["#ffc65e", "#ff7248", "#84e6ff", "#e2d2ff"][Math.floor(r() * 4)];
+    for (let i = 0; i < 84; i++) {
+      const a = i * 2.399 + phase,
+        v = 30 + Math.sqrt(r()) * 138;
+      flares.push({ x, y, u: v * Math.cos(a), v: v * Math.sin(a), life: 0.85 + r() * 0.9, hue });
+    }
+    if (flares.length > 680) flares.splice(0, flares.length - 680);
+  }
+  const lakePaint = stage("#lake", 1440, 840, (c, t, dt) => {
+    if (!painted) {
+      lakeBackdrop();
+      for (let i = 0; i < 85; i++) {
+        const x = r() * 1440;
+        lights.push(newLight(x, 70 + r() * 510, 0.07 + r() ** 3 * 0.4, golds[i % 4]));
+      }
+      for (const [x, y, k] of [
+        [277, 389, 1.18],
+        [1261, 253, 0.86],
+        [448, 494, 0.73],
+        [921, 413, 0.82],
+        [102, 173, 0.66],
+      ]) {
+        lights.push(newLight(x, y, k, golds[0]));
+      }
+      painted = true;
+    }
+    const p = skyFrame;
+    p.drawImage(landscape.canvas, 0, 0);
+    for (let i = flares.length - 1; i >= 0; i--) {
+      const f = flares[i];
+      f.life -= dt;
+      if (f.life < 0 || quiet()) {
+        flares.splice(i, 1);
+        continue;
+      }
+      f.x += f.u * dt;
+      f.y += f.v * dt;
+      f.v += 64 * dt;
+      p.globalAlpha = clamp(f.life * 1.6);
+      line(
+        p,
+        [
+          [f.x, f.y],
+          [f.x - f.u * 0.075, f.y - f.v * 0.075],
+        ],
+        f.hue,
+        1.8,
+      );
+      circle(p, f.x, f.y, 1.75, "#fff7c8");
+    }
+    p.globalAlpha = 1;
+    for (const l of lights) {
+      l.y -= l.speed * dt;
+      if (l.y < -56) {
+        l.y = 636;
+        l.x = r() * 1440;
+      }
+      // Keep a clear opening around the title as the lanterns rise.
+      p.globalAlpha = 1 - 0.86 * clamp((260 - l.y) / 66) * clamp((430 - Math.abs(l.x - 720)) / 84);
+      lantern(p, l, t);
+    }
+    p.globalAlpha = 1;
+    c.drawImage(p.canvas, 0, 0);
+    c.fillStyle = "#0c1328";
+    c.fillRect(0, 590, 1440, 250);
+    for (let j = 0; j < 250; j += 2) {
+      const offset = Math.sin(j * 2.48 + t * 1.66) * (4 + j * 0.037) + Math.cos(t * 1.6 + j * 0.16) * 7;
+      const src = 587 - j * 1.45 + Math.sin(j * 7 + t * 0.7) * 4;
+      c.globalAlpha = 0.79 - j * 0.00155;
+      c.drawImage(p.canvas, 0, clamp(src, 0, 587), 1440, 2, offset, 590 + j, 1440, 2);
+    }
+    c.globalAlpha = 1;
+    for (let k = ripples.length - 1; k >= 0; k--) {
+      const wave = ripples[k];
+      wave.age += dt;
+      if (wave.age > 1.8 || quiet()) {
+        ripples.splice(k, 1);
+        continue;
+      }
+      c.strokeStyle = "#ffdf9b";
+      for (let i = 0; i < 4; i++) {
+        const age = wave.age - i * 0.14;
+        if (age < 0) continue;
+        c.globalAlpha = 0.62 * (1 - wave.age / 1.8);
+        c.beginPath();
+        c.ellipse(wave.x, wave.y, age * 108, age * 24, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+    for (let i = 0; i < 105; i++) {
+      const x = (i * 83.11 + t * 5) % 1440,
+        y = 596 + ((i * 12.31) % 225);
+      c.fillStyle = i % 4 ? "#ffd98e38" : "#ffe69282";
+      c.fillRect(x, y, 4 + (i % 21), 1);
+    }
+  });
+  function release(x, y) {
+    if (!quiet()) ripples.push({ x, y: clamp(y, 610, 800), age: 0 });
+    if (ripples.length > 18) ripples.shift();
+    lights.push(newLight(x, Math.min(y, 550), 0.85 + r() * 0.51, golds[lights.length % 4]));
+    if (lights.length > 125) lights.shift();
+    lakePaint();
+  }
+  lake.onpointerdown = (e) => {
+    if (!e.target.closest("button") && e.isPrimary) release(...xy(e, lake, 1440, 840));
+  };
+  $("#release").onclick = () => release(380 + r() * 680, 520);
+  $("#celebrate").onclick = () => {
+    if (quiet()) {
+      for (let i = 0; i < 7; i++) release(r() * 1440, 260 + r() * 270);
+    } else {
+      burst(247, 223);
+      burst(1162, 211);
+      burst(731, 365);
+    }
+    lakePaint();
   };
 
   // The illustrative street plan is drawn once. Only the traffic, ink and ride move.

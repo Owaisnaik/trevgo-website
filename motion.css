@@ -61,7 +61,7 @@
   color: #ffffffe0;
 }
 .street {
-  height: clamp(50vw, calc(100svh - 72px), 65vw);
+  height: clamp(55vw, 100svh, 70vw);
   position: relative;
   isolation: isolate;
   color: #fff;
@@ -72,14 +72,14 @@
 .drive-title {
   position: absolute;
   text-align: center;
-  inset: 7% 0 auto;
+  inset: max(102px, 15%) 0 auto;
   pointer-events: none;
   text-shadow: 0 3px 38px #43265450;
 }
 .drive-title p {
   justify-content: center;
 }
-.drive-title h2 {
+.drive-title h1 {
   margin-top: 1.5vw;
   font-size: 6.6vw;
 }
@@ -431,5 +431,273 @@
   }
   .swipe-hint {
     left: 42%;
+  }
+}
+
+/* Navigation and the opening titles */
+.home .site-header:not(.is-scrolled) {
+  background: linear-gradient(#070b199c, transparent);
+  text-shadow: 0 1px 10px #0b0f2061;
+}
+.home .header-cta {
+  text-shadow: none;
+}
+.home .desktop-nav {
+  gap: 2.3vw;
+}
+.reel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.reel-toggle svg,
+.down-drive svg,
+.tunnel svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reel-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#reel {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 28%;
+  padding: 10px;
+  background: #090e14ed;
+  backdrop-filter: blur(20px);
+  color: var(--paper);
+  width: 265px;
+  box-shadow: 0 12px 60px #040b124d;
+  border: 1px solid #ffffff33;
+  border-radius: 22px;
+}
+#reel:not([hidden]) {
+  display: grid;
+  animation: arrive 0.4s var(--ease);
+}
+#reel a {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-radius: 15px;
+}
+#reel small {
+  color: var(--lime);
+}
+#reel a:is(:hover, :focus-visible) {
+  background: #ffffff1f;
+}
+#drive .drive-title h1 {
+  animation: arrive 0.9s var(--ease);
+  margin-top: 1.1vw;
+  font-size: 6.4vw;
+  letter-spacing: -0.045em;
+}
+#drive .drive-title {
+  transition: opacity 0.6s;
+}
+.drive-actions {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+.tunnel,
+.cinema-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: clamp(48px, 3.6vw, 78px);
+  padding: 0 1.6vw;
+  border-radius: 60px;
+  color: white;
+  background: #100e1f96;
+  border: 1px solid #ffffff61;
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+  font-size: clamp(16px, 1.15vw, 23px);
+}
+.tunnel svg {
+  width: 1.3em;
+}
+.tunnel[aria-pressed="true"],
+.cinema-btn:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.down-drive {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0.85vw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 25px;
+}
+.down-drive svg {
+  width: 24px;
+  animation: drop 2s ease infinite;
+}
+.drive-dash {
+  padding-bottom: 3.8vw;
+}
+#drive .steer-hint {
+  margin-top: -0.8vw;
+}
+#drive.in-tunnel .drive-title {
+  opacity: 0;
+}
+#drive .sky-pick button {
+  padding: 0 1.45vw;
+}
+.cinema {
+  position: relative;
+  isolation: isolate;
+  background: #090e15;
+  color: #fff;
+  overflow: hidden;
+  height: clamp(51vw, calc(100svh - 72px), 66vw);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: crosshair;
+}
+.cinema canvas,
+.rain-photo,
+.cinema:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cinema:after {
+  content: "";
+  background: linear-gradient(0deg, #040917db, transparent 25%);
+}
+.rain-photo {
+  object-fit: cover;
+  filter: brightness(0.73) saturate(1.28) contrast(1.1);
+}
+.glass-title,
+.lake-title {
+  position: absolute;
+  top: 9%;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 4px 22px #07091688;
+}
+.glass-title {
+  left: var(--page);
+}
+.lake-title {
+  width: 100%;
+  text-align: center;
+}
+.lake-title p {
+  justify-content: center;
+}
+.cinema h2 {
+  font-size: 6.5vw;
+  margin-top: 1.4vw;
+}
+.glass-title em {
+  color: #caf8f5;
+}
+.lake-title em {
+  color: #ffda93;
+}
+.cinema-bottom {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  left: var(--page);
+  right: var(--page);
+  bottom: 3.6vw;
+  gap: 12px;
+  align-items: center;
+  pointer-events: none;
+}
+.cinema-bottom p {
+  font-size: clamp(16px, 1.4vw, 28px);
+  font-weight: 500;
+  text-shadow: 0 2px 12px #0a1322;
+}
+.cinema-bottom p:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 18px 0 6px;
+  color: var(--lime);
+  background: currentColor;
+  animation: pulse 2s infinite;
+}
+.cinema-bottom p:first-child {
+  margin-right: auto;
+}
+.cinema-bottom button {
+  pointer-events: auto;
+}
+#release {
+  background: #ffdb9b;
+  color: #230f18;
+}
+.cinema-btn:active,
+.boost:active,
+.tunnel:active {
+  transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  .down-drive svg,
+  .cinema-bottom p:before,
+  #drive .drive-title h1,
+  #reel:not([hidden]) {
+    animation: none;
+  }
+}
+.drive-pause {
+  height: clamp(48px, 3.6vw, 78px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #100e1f96;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff61;
+}
+.drive-pause svg {
+  width: 22px;
+  stroke: currentColor;
+  stroke-width: 2.7;
+  fill: none;
+}
+.drive-pause:hover,
+.tunnel:hover,
+.boost:hover {
+  border-color: var(--lime);
+}
+#city {
+  height: clamp(54vw, calc(100svh - 72px), 70vw);
+}
+#city .hero-copy {
+  padding-top: 0;
+}
+@media (max-width: 1150px) {
+  #drive .drive-title {
+    top: 14%;
+  }
+  .home .site-header:not(.is-scrolled) {
+    height: 78px;
+  }
+  #drive .drive-title h1 {
+    font-size: 6.05vw;
+    margin-top: 0.7vw;
   }
 }

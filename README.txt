@@ -7,7 +7,7 @@ index.html is the homepage. Edit styles.css and script.js for shared appearance
 and interactions. The main marketing pages retain a wide desktop canvas on
 phones. The policy pages keep their existing device-width viewports.
 
-The opening sequence uses layered SVG and three local photographs. It cycles
+The second scene uses layered SVG and three local photographs. It cycles
 every 8.5 seconds until a visitor chooses a scene. Pause stops motion and the
 road films. The reduced-motion setting disables automatic playback. The ride
 selector and the concept phone share a selection. Neither requests a booking.
@@ -38,3 +38,14 @@ Interactive chapters
 - Touch the TREVGO dots or press Scatter the lights to animate the wordmark.
 - Source files are index.html, motion.css and motion.js plus the shared CSS
   and JavaScript. Run python3 preview.py after edits to refresh the preview.
+
+Cinematic edition
+- The website opens on Chase the light at dawn. The Tunnel switch enters
+  a second view of the road. Both views react to steering and Boost.
+- Scenes in the header links to the six interactive chapters. Escape closes
+  the menu. Both pause buttons control the same motion preference.
+- Wipe the Monsoon window, adjust the weather or clear and restore the glass.
+- Tap Lantern lake or use the controls to launch lanterns and fireworks.
+- The new visuals are drawn locally. No tracking or location permissions
+  are needed. The downloadable homepage demo embeds the media and links
+  to trevgo.in for supporting pages.
