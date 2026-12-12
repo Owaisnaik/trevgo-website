@@ -26,3 +26,15 @@ Preview checklist
 - Check both film controls and the launch and partner contact topics.
 - Test clean URLs on Cloudflare Pages. The policy pages use root-relative
   links, including /delete-account, which requires a separate route.
+
+Interactive chapters
+- The hero and ride explorer accept horizontal swipes. The hero also responds
+  to touch with a brief light trail. The scene arrows work with a keyboard.
+- In City drive, use a finger, pointer or arrow keys to steer. Change the sky
+  or toggle Boost. This is an illustrated drive, with no location data.
+- In Route studio, draw on the map or select a preset and replay it. Paths
+  are local to the current page. Use the area outside the map to scroll.
+- Swipe the stack of four city photos or use the previous and next controls.
+- Touch the TREVGO dots or press Scatter the lights to animate the wordmark.
+- Source files are index.html, motion.css and motion.js plus the shared CSS
+  and JavaScript. Run python3 preview.py after edits to refresh the preview.

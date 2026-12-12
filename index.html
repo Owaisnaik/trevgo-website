@@ -34,6 +34,7 @@
     <title>TREVGO — Move with the city</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="motion.css" />
   </head>
   <body class="home">
     <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
@@ -140,6 +141,7 @@
             <use href="#bend" class="beam second" y="12" />
           </g>
         </svg>
+        <canvas class="touch-trail" aria-hidden="true"></canvas>
         <div class="hero-copy">
           <p class="label"><i class="dot"></i> Launching soon</p>
           <h1>
@@ -147,9 +149,11 @@
           </h1>
           <p class="deck">Bike, auto and taxi rides in one app.<br />Built for the way India moves.</p>
           <a class="button primary" href="#ride-explorer">Explore rides <span>↘</span></a>
+          <a href="#drive" class="start-drive"><span aria-hidden="true"></span> Take a drive</a>
         </div>
         <div class="hero-foot">
-          <a class="scroll-link" href="#experience"><span>↓</span> Scroll to explore</a>
+          <a class="scroll-link" href="#drive"><span>↓</span> Scroll to explore</a>
+          <span class="swipe-hint">← &nbsp; Swipe rides &nbsp; →</span>
           <div class="controls" role="group" aria-label="City scenes">
             <div class="counter" aria-live="off" aria-atomic="true"><b>01</b><i></i>03<span>Taxi</span></div>
             <button aria-label="Previous scene" id="prev">
@@ -162,6 +166,29 @@
               <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg>
             </button>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="drive"
+        class="street"
+        tabindex="0"
+        aria-keyshortcuts="ArrowLeft ArrowRight"
+        aria-label="Interactive city drive"
+      >
+        <canvas id="highway" aria-hidden="true"></canvas>
+        <div class="drive-title">
+          <p class="label">01 &nbsp; / &nbsp; City drive</p>
+          <h2>Chase the <em>light.</em></h2>
+        </div>
+        <div class="drive-dash">
+          <div class="sky-pick" role="group" aria-label="Change time of day">
+            <button aria-pressed="false">Dawn</button>
+            <button aria-pressed="true">Dusk</button>
+            <button aria-pressed="false">Midnight</button>
+          </div>
+          <p class="steer-hint">Drag left or right to steer</p>
+          <button class="boost" aria-pressed="false"><span aria-hidden="true">»</span> Boost</button>
         </div>
       </section>
 
@@ -237,6 +264,32 @@
         </div>
       </section>
 
+      <section id="routes" aria-label="Interactive route sketch">
+        <div class="route-intro reveal">
+          <p class="label"><i></i> 02 &nbsp; / &nbsp; Route studio</p>
+          <h2>Make it<br /><em>your way.</em></h2>
+          <p>Draw a path on the map, or pick a stop. Watch your ride follow the line.</p>
+          <div class="stops" role="group" aria-label="Choose a route">
+            <button aria-pressed="true">Market</button>
+            <button aria-pressed="false">Station</button>
+            <button aria-pressed="false">Park</button>
+          </div>
+        </div>
+        <div class="map-frame">
+          <canvas
+            id="atlas"
+            width="850"
+            height="680"
+            aria-label="Illustrated city map. Draw here or use the stop buttons."
+          ></canvas>
+          <div class="map-panel">
+            <p id="trip" aria-live="polite">Home to Market</p>
+            <button id="replay">↻ &nbsp; Replay</button>
+          </div>
+          <small>Illustrative map</small>
+        </div>
+      </section>
+
       <section id="ride-explorer" class="rides">
         <div class="ride-title reveal">
           <h2>Pick your <em>ride.</em></h2>
@@ -276,6 +329,41 @@
         <p class="availability">Planned ride options. We’ll share fares and service areas at launch.</p>
       </section>
 
+      <section id="postcards" aria-label="Swipe through four city stories">
+        <div class="post-top">
+          <p class="label">03 &nbsp; / &nbsp; City stories</p>
+          <span>Swipe the photos to turn the page &nbsp; ↔</span>
+        </div>
+        <div class="prints">
+          <figure>
+            <img draggable="false" src="assets/auto-interior.webp" alt="Looking out from the back of an auto" />
+            <figcaption>06:15 AM &nbsp; / &nbsp; The first ride</figcaption>
+          </figure>
+          <figure>
+            <img draggable="false" src="assets/green-auto.webp" alt="An auto waiting by the trees" />
+            <figcaption>12:30 PM &nbsp; / &nbsp; The lunch break</figcaption>
+          </figure>
+          <figure>
+            <img draggable="false" src="assets/rain-auto.webp" alt="An auto in the monsoon" />
+            <figcaption>04:45 PM &nbsp; / &nbsp; Monsoon season</figcaption>
+          </figure>
+          <figure>
+            <img draggable="false" src="assets/yellow-taxi.webp" alt="A yellow cab in the evening sun" />
+            <figcaption>06:20 PM &nbsp; / &nbsp; The ride home</figcaption>
+          </figure>
+        </div>
+        <div class="post-text" aria-live="polite" aria-atomic="true">
+          <span id="folio">01 / 04</span>
+          <h2>Before the<br /><em>city wakes.</em></h2>
+          <p>Shutters roll up. The first kettle whistles. From the back of an auto, you get a front-row seat.</p>
+        </div>
+        <div class="post-controls">
+          <button aria-label="Previous story">←</button>
+          <button aria-label="Next story">→</button>
+          <span class="post-line"></span>
+        </div>
+      </section>
+
       <section id="story" class="film">
         <video
           loop
@@ -312,6 +400,11 @@
             >Driver enquiries <span>↗</span></a
           >
         </div>
+      </section>
+      <section id="signal" aria-label="Interactive TREVGO particle artwork">
+        <p class="label">04 &nbsp; / &nbsp; Touch the letters</p>
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <button id="scatter">Scatter the lights</button>
       </section>
       <section id="updates">
         <h2 class="reveal">Where to <em>next?</em></h2>
@@ -350,5 +443,6 @@
       </div>
     </footer>
     <script src="script.js"></script>
+    <script src="motion.js"></script>
   </body>
 </html>
