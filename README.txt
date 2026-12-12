@@ -1,4 +1,4 @@
-TREVGO — Move with the city
+TREVGO — Bike, auto and taxi rides
 
 Static marketing site. Run python3 -m http.server from the repository root.
 Open http://localhost:8000/ to check the homepage. No build step is needed.
@@ -9,7 +9,7 @@ phones. The policy pages keep their existing device-width viewports.
 
 The second scene uses layered SVG and three local photographs. It cycles
 every 8.5 seconds until a visitor chooses a scene. Pause stops motion and the
-road films. The reduced-motion setting disables automatic playback. The ride
+road film. The reduced-motion setting disables automatic playback. The ride
 selector and the concept phone share a selection. Neither requests a booking.
 The enquiry form opens an email draft and sends nothing on its own.
 
@@ -23,7 +23,7 @@ Assets
 Preview checklist
 - Cycle the hero in both directions and pause it. Check reduced motion.
 - Pick a ride in the phone. Follow Explore to the matching ride panel.
-- Check both film controls and the launch and partner contact topics.
+- Check the film control and the launch and partner contact topics.
 - Test clean URLs on Cloudflare Pages. The policy pages use root-relative
   links, including /delete-account, which requires a separate route.
 
@@ -42,10 +42,13 @@ Interactive chapters
 Cinematic edition
 - The website opens on Chase the light at dawn. The Tunnel switch enters
   a second view of the road. Both views react to steering and Boost.
-- Scenes in the header links to the six interactive chapters. Escape closes
+- The Scenes menu links to eight interactive chapters. Escape closes
   the menu. Both pause buttons control the same motion preference.
 - Wipe the Monsoon window, adjust the weather or clear and restore the glass.
 - Tap Lantern lake or use the controls to launch lanterns and fireworks.
 - The new visuals are drawn locally. No tracking or location permissions
   are needed. The downloadable homepage demo embeds the media and links
   to trevgo.in for supporting pages.
+- On the road shares the app preview selection. Swipe or select a time.
+- Night pickup is an illustrated driver demo. Try Drive to pickup, pause,
+  resume and replay. Reduced motion jumps directly to the arrival state.

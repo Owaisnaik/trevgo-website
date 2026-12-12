@@ -29,9 +29,9 @@
 
     <meta
       name="description"
-      content="TREVGO is getting ready to bring bike, auto and taxi rides together in one easier way to get around."
+      content="Book a bike, auto or taxi with TREVGO. Sign up to hear when rides launch in your city."
     />
-    <title>TREVGO — Move with the city</title>
+    <title>TREVGO — Bike, auto and taxi rides</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="motion.css" />
@@ -54,10 +54,12 @@
       <nav hidden id="reel" aria-label="Jump to an interactive scene">
         <a href="#drive"><small>01</small>Chase the light</a>
         <a href="#routes"><small>02</small>Route studio</a>
-        <a href="#monsoon"><small>03</small>Monsoon window</a>
-        <a href="#postcards"><small>04</small>City stories</a>
-        <a href="#lanterns"><small>05</small>Lantern lake</a>
-        <a href="#signal"><small>06</small>After dark</a>
+        <a href="#ride-explorer"><small>03</small>On the road</a>
+        <a href="#monsoon"><small>04</small>Monsoon window</a>
+        <a href="#postcards"><small>05</small>City stories</a>
+        <a href="#partners"><small>06</small>Night pickup</a>
+        <a href="#lanterns"><small>07</small>Lantern lake</a>
+        <a href="#signal"><small>08</small>After dark</a>
       </nav>
     </header>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
@@ -193,9 +195,9 @@
         <div class="hero-copy">
           <p class="label"><i class="dot"></i> Launching soon</p>
           <h2>
-            <span>Move with</span> <span>the <em>city.</em></span>
+            <span>To the</span> <span><em>airport?</em></span>
           </h2>
-          <p class="deck">Bike, auto and taxi rides in one app.<br />Built for the way India moves.</p>
+          <p class="deck">Tell us where you’re going.<br />Book a bike, auto or taxi with TREVGO.</p>
           <a class="button primary" href="#ride-explorer">Explore rides <span>↘</span></a>
           <a href="#drive" class="start-drive"><span aria-hidden="true"></span> Take a drive</a>
         </div>
@@ -220,8 +222,8 @@
       <section id="experience" class="experience">
         <div class="intro reveal">
           <p class="label"><i></i> The TREVGO app</p>
-          <h2>One app.<br />Three ways <em>to go.</em></h2>
-          <p>Set your pickup and destination. Choose a ride for the trip ahead. Follow your route as you go.</p>
+          <h2>Where should<br />we <em>meet?</em></h2>
+          <p>Set your pickup and drop-off, then choose a ride. Try switching between bike, auto and taxi here.</p>
           <a class="line-link" href="about.html">Why we’re building TREVGO <span>↗</span></a>
         </div>
         <div class="demo" id="how">
@@ -315,50 +317,54 @@
         </div>
       </section>
 
-      <section id="ride-explorer" class="rides">
-        <div class="ride-title reveal">
-          <h2>Pick your <em>ride.</em></h2>
-          <a class="line-link" href="rides.html">All ride options <span>↗</span></a>
-        </div>
-        <div class="ride-tabs" aria-label="Ride options" role="group">
-          <button data-ride="bike" aria-pressed="false"><small>01</small> Bike</button>
-          <button data-ride="auto" aria-pressed="false"><small>02</small> Auto</button>
-          <button data-ride="taxi" aria-pressed="true"><small>03</small> Taxi</button>
-        </div>
+      <section id="ride-explorer" class="rides" aria-label="On the road">
         <div class="gallery" aria-live="polite">
           <article hidden>
-            <img loading="lazy" src="assets/city-bike.webp" alt="Two riders crossing the city on a motorcycle" />
+            <img loading="lazy" src="assets/city-bike.webp" alt="Two riders on a bike" />
             <div>
-              <h3>Travel <em>light.</em></h3>
-              <p>For the short hop to the metro or a quick trip across town on your own.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 08:42 AM</p>
+              <h2>Next stop,<br /><em>the metro.</em></h2>
+              <p>Just you, a backpack and a train to catch.</p>
               <a href="rides.html#bike" class="line-link">Explore bike rides <span>↗</span></a>
             </div>
           </article>
           <article hidden>
-            <img loading="lazy" src="assets/rain-auto.webp" alt="An auto on a rain-swept street" />
+            <img loading="lazy" src="assets/auto-interior.webp" alt="A passenger’s view from inside an auto" />
             <div>
-              <h3>The daily <em>run.</em></h3>
-              <p>For market mornings, office commutes and the familiar streets in between.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 01:15 PM</p>
+              <h2>Back from<br /><em>the bazaar.</em></h2>
+              <p>Two bags of mangoes and a bunch of flowers for home.</p>
               <a href="rides.html#auto" class="line-link">Explore auto rides <span>↗</span></a>
             </div>
           </article>
           <article>
-            <img loading="lazy" src="assets/taxi-motion.webp" alt="A yellow taxi passing a tree-lined street" />
+            <img loading="lazy" src="assets/taxi-motion.webp" alt="A yellow taxi passing the trees" />
             <div>
-              <h3>Room to <em>relax.</em></h3>
-              <p>For airport runs, longer journeys and the days you’re travelling together.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 06:20 PM</p>
+              <h2>Dinner with<br /><em>the family.</em></h2>
+              <p>Mum’s already at the restaurant. We’re still looking for the keys.</p>
               <a href="rides.html#taxi" class="line-link">Explore taxi rides <span>↗</span></a>
             </div>
           </article>
         </div>
-        <p class="availability">Planned ride options. We’ll share fares and service areas at launch.</p>
+        <div class="ride-tabs" aria-label="Ride options" role="group">
+          <button data-ride="bike" aria-pressed="false">
+            <img src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
+          </button>
+          <button data-ride="auto" aria-pressed="false">
+            <img src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
+          </button>
+          <button data-ride="taxi" aria-pressed="true">
+            <img src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
+          </button>
+        </div>
       </section>
 
       <section class="cinema" id="monsoon" aria-label="Interactive monsoon window">
         <img class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
         <canvas id="glass" aria-hidden="true"></canvas>
         <div class="glass-title">
-          <p class="label">03 &nbsp; / &nbsp; Monsoon window</p>
+          <p class="label">04 &nbsp; / &nbsp; Monsoon window</p>
           <h2>Let it <em>rain.</em></h2>
         </div>
         <div class="cinema-bottom">
@@ -371,7 +377,7 @@
       </section>
       <section id="postcards" aria-label="Swipe through four city stories">
         <div class="post-top">
-          <p class="label">04 &nbsp; / &nbsp; City stories</p>
+          <p class="label">05 &nbsp; / &nbsp; City stories</p>
           <span>Swipe the photos to turn the page &nbsp; ↔</span>
         </div>
         <div class="prints">
@@ -420,31 +426,22 @@
           <a class="button button-cream" href="safety.html">Our approach to safety <span>↗</span></a>
         </div>
       </section>
-      <section id="partners" class="film">
-        <video
-          loop
-          muted
-          playsinline
-          preload="none"
-          poster="assets/auto-interior.webp"
-          data-src="assets/road-ahead.mp4"
-          aria-hidden="true"
-        ></video>
-        <div class="reveal">
-          <p class="label"><i></i> Drive with TREVGO</p>
-          <h2>Your next mile<br /><em>starts here.</em></h2>
-          <p>
-            Interested in driving with us? Get in touch and we’ll let you know when partner sign-ups open near you.
-          </p>
-          <a class="button primary" href="contact.html?subject=Driver%20partner%20enquiry"
-            >Driver enquiries <span>↗</span></a
-          >
+      <section id="partners" aria-label="Drive with TREVGO">
+        <canvas id="pickup" aria-hidden="true"></canvas>
+        <div class="dispatch">
+          <p class="label">06 &nbsp; / &nbsp; Driver preview</p>
+          <h2>Meet me at<br /><em>Gate 2.</em></h2>
+          <p>It’s 9:14 pm. The last show just ended, and your rider is waiting outside the cinema.</p>
+          <button class="button primary" id="follow">Drive to pickup <span>→</span></button>
+          <a class="line-link" href="contact.html?subject=Driver%20partner%20enquiry">Drive with TREVGO <span>↗</span></a>
         </div>
+        <div class="pickup-info"><span>Cinema &nbsp; / &nbsp; Gate 2</span><strong id="distance">680 m</strong></div>
+        <span class="pickup-status" role="status">Pickup preview</span>
       </section>
       <section class="cinema" id="lanterns" aria-label="Interactive lantern lake">
         <canvas id="lake" aria-hidden="true"></canvas>
         <div class="lake-title">
-          <p class="label">05 &nbsp; / &nbsp; Lantern lake</p>
+          <p class="label">07 &nbsp; / &nbsp; Lantern lake</p>
           <h2>Light up the <em>night.</em></h2>
         </div>
         <div class="cinema-bottom">
@@ -454,12 +451,12 @@
         </div>
       </section>
       <section id="signal" aria-label="Interactive TREVGO particle artwork">
-        <p class="label">06 &nbsp; / &nbsp; Touch the letters</p>
+        <p class="label">08 &nbsp; / &nbsp; Touch the letters</p>
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
       </section>
       <section id="updates">
-        <h2 class="reveal">Where to <em>next?</em></h2>
+        <h2 class="reveal">Coming <em>soon.</em></h2>
         <a class="button button-dark" href="contact.html?subject=Launch%20updates"
           >Get launch updates <span>↗</span></a
         >
@@ -468,7 +465,7 @@
     <footer class="site-footer">
       <div class="footer-main">
         <a class="footer-wordmark" href="index.html">TREVGO<span>®</span></a>
-        <p>Move with the city.</p>
+        <p>Bike, auto and taxi rides.</p>
         <a class="footer-top" href="#top">Back to the top ↑</a>
       </div>
       <div class="footer-links">

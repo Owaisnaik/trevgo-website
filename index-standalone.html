@@ -29,9 +29,9 @@
 
     <meta
       name="description"
-      content="TREVGO is getting ready to bring bike, auto and taxi rides together in one easier way to get around."
+      content="Book a bike, auto or taxi with TREVGO. Sign up to hear when rides launch in your city."
     />
-    <title>TREVGO — Move with the city</title>
+    <title>TREVGO — Bike, auto and taxi rides</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <style>
 @font-face {
@@ -544,13 +544,11 @@ svg {
 
 /* Interactive route preview */
 .experience,
-.rides,
 #updates {
   padding: 8vw var(--page);
 }
 .experience,
-#updates,
-.ride-title {
+#updates {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -569,8 +567,7 @@ svg {
   margin: 2.3vw 0;
 }
 .intro p:not(.label),
-.film p:not(.label),
-.gallery p {
+.film p:not(.label) {
   max-width: 25em;
   font-size: clamp(17px, 1.4vw, 26px);
   line-height: 1.45;
@@ -706,87 +703,126 @@ svg {
   background: var(--ink);
   color: var(--paper);
 }
-.ride-title {
-  align-items: end;
+.rides, #partners {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(54vw, 96svh, 64vw);
+  padding: 0;
+  color: var(--paper);
+  background: #060c13;
+}
+.gallery, .gallery article, .gallery article::after, #pickup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gallery { cursor: grab }
+.gallery:active { cursor: grabbing }
+.gallery img {
+  position: absolute;
+  width: 78%;
+  height: 100%;
+  right: -8%;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: saturate(.82) contrast(1.14);
+  animation: pullBack 12s ease-out both, shutter .8s var(--ease) both;
+  translate: var(--look, 0px) 0;
+  transition: translate .5s var(--ease);
+}
+@keyframes shutter {
+  from { clip-path: inset(45% 0 45% 0); opacity: .2 }
+  to { clip-path: inset(0); opacity: 1 }
+}
+@keyframes pullBack {
+  from { transform: scale(1.17) }
+  to { transform: scale(1.025) }
+}
+.gallery article::after {
+  content: "";
+  background: linear-gradient(90deg,#050a0e 31%,#050a0edb 36%,transparent 61%),
+    linear-gradient(0deg,#050a0e 0%,transparent 43%,transparent 82%,#050a0e77);
+}
+.gallery article div, .dispatch {
+  position: absolute;
+  z-index: 1;
+  top: 42%;
+  transform: translateY(-50%);
+  left: var(--page);
+}
+.gallery h2, .dispatch h2 {
+  font-size: 7.45vw;
+  line-height: .94;
+  margin: 2vw 0;
+}
+.gallery h2 { animation: arrive .8s var(--ease) both }
+.gallery div p:not(.label), .dispatch p:not(.label) {
+  font-size: 1.47vw;
+  color: #dfdfdd;
+  width: 29vw;
+  margin: 0 0 2.4vw;
 }
 .ride-tabs {
+  position: absolute;
+  inset: auto var(--page) 4vw;
   display: flex;
-  margin-top: 4.5vw;
+  gap: 2vw;
 }
 .ride-tabs button {
   flex: 1;
-  padding: 1.4vw 0;
-  text-align: left;
-  font-size: 2.4vw;
-  letter-spacing: -0.027em;
-  color: #aaa;
-  border-top: 1px solid #ffffff44;
-  transition: 0.4s;
+  border-top: 2px solid #ffffff50;
+  padding-top: 1.25vw;
+  display: flex;
+  align-items: center;
+  gap: 1.25vw;
+  font-size: 1.9vw;
+  letter-spacing: -.04em;
+  transition: .4s;
 }
-.ride-tabs button:hover,
-.ride-tabs [aria-pressed="true"] {
-  border-color: var(--lime);
-  color: var(--lime);
+.ride-tabs img {
+  width: 6.8vw;
+  height: 4.2vw;
+  object-fit: cover;
+  border-radius: .5vw;
+  opacity: .6;
 }
-.ride-tabs small {
-  font: 500 13px var(--font);
-  vertical-align: top;
-  margin-right: 1em;
+.ride-tabs small { margin-left: auto; font-size: 1vw; letter-spacing: .04em }
+.ride-tabs button:is(:hover,[aria-pressed=true]) { color: var(--lime); border-color: currentColor }
+.ride-tabs button:is(:hover,[aria-pressed=true]) img { opacity: 1 }
+.dispatch { top: 50% }
+.dispatch em { color: var(--lime) }
+.dispatch .line-link { display: flex; width: fit-content; margin-top: 2vw }
+.pickup-info {
+  position: absolute;
+  left: 55%;
+  bottom: 7%;
+  right: var(--page);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25vw 1.7vw;
+  font-size: 1.45vw;
+  background: #091420db;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff35;
+  border-radius: 1.2vw;
 }
-.gallery {
-  position: relative;
-  height: 42vw;
-  overflow: hidden;
-  border-radius: 1.5vw;
-  background: #212721;
-}
-.gallery article,
-.gallery img,
-.gallery article:after,
-.film video,
-.film:after {
+.pickup-info strong { color: var(--lime); font-weight: 500 }
+.pickup-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+#reel { max-height: calc(100svh - 90px); overflow-y: auto }
+.film video, .film:after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.gallery img {
-  width: 80%;
-  left: auto;
-  object-position: center 60%;
-  animation: zoom 1.1s var(--ease);
-}
-@keyframes zoom {
-  from {
-    transform: scale(1.12);
-    opacity: 0.6;
-  }
-}
-.gallery article:after,
 .film:after {
   content: "";
   background: linear-gradient(90deg, #090f0cf5 12%, #090f0cb5 35%, transparent 78%);
   pointer-events: none;
-}
-.gallery article div {
-  position: absolute;
-  top: 26%;
-  left: 5%;
-  z-index: 1;
-  animation: arrive 0.65s var(--ease);
-}
-.gallery h3 {
-  font-size: 5.5vw;
-}
-.gallery p {
-  max-width: 19em;
-  margin: 2vw 0 3vw;
-}
-.rides .availability {
-  margin-top: 1.5em;
-  color: #bcbfb6;
-  font-size: 14px;
 }
 .film {
   position: relative;
@@ -807,12 +843,6 @@ svg {
   position: absolute;
   right: var(--page);
   bottom: 4vw;
-}
-#partners {
-  justify-content: flex-end;
-}
-#partners:after {
-  transform: rotate(180deg);
 }
 #updates {
   background: var(--lime);
@@ -1437,6 +1467,15 @@ svg {
   .subpage-hero h1 {
     font-size: 12vw;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery img, .gallery h2 { animation: none }
+}
+#follow span {
+  font: 20px/1 Arial,sans-serif;
+  clip-path: none;
+  background: transparent;
 }
 </style>
     <style>/* Each interactive spread uses the same desktop artboard as the homepage. */
@@ -2162,10 +2201,12 @@ svg {
       <nav hidden id="reel" aria-label="Jump to an interactive scene">
         <a href="#drive"><small>01</small>Chase the light</a>
         <a href="#routes"><small>02</small>Route studio</a>
-        <a href="#monsoon"><small>03</small>Monsoon window</a>
-        <a href="#postcards"><small>04</small>City stories</a>
-        <a href="#lanterns"><small>05</small>Lantern lake</a>
-        <a href="#signal"><small>06</small>After dark</a>
+        <a href="#ride-explorer"><small>03</small>On the road</a>
+        <a href="#monsoon"><small>04</small>Monsoon window</a>
+        <a href="#postcards"><small>05</small>City stories</a>
+        <a href="#partners"><small>06</small>Night pickup</a>
+        <a href="#lanterns"><small>07</small>Lantern lake</a>
+        <a href="#signal"><small>08</small>After dark</a>
       </nav>
     </header>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
@@ -2301,9 +2342,9 @@ svg {
         <div class="hero-copy">
           <p class="label"><i class="dot"></i> Launching soon</p>
           <h2>
-            <span>Move with</span> <span>the <em>city.</em></span>
+            <span>To the</span> <span><em>airport?</em></span>
           </h2>
-          <p class="deck">Bike, auto and taxi rides in one app.<br />Built for the way India moves.</p>
+          <p class="deck">Tell us where you’re going.<br />Book a bike, auto or taxi with TREVGO.</p>
           <a class="button primary" href="#ride-explorer">Explore rides <span>↘</span></a>
           <a href="#drive" class="start-drive"><span aria-hidden="true"></span> Take a drive</a>
         </div>
@@ -2328,8 +2369,8 @@ svg {
       <section id="experience" class="experience">
         <div class="intro reveal">
           <p class="label"><i></i> The TREVGO app</p>
-          <h2>One app.<br />Three ways <em>to go.</em></h2>
-          <p>Set your pickup and destination. Choose a ride for the trip ahead. Follow your route as you go.</p>
+          <h2>Where should<br />we <em>meet?</em></h2>
+          <p>Set your pickup and drop-off, then choose a ride. Try switching between bike, auto and taxi here.</p>
           <a class="line-link" href="about.html">Why we’re building TREVGO <span>↗</span></a>
         </div>
         <div class="demo" id="how">
@@ -2423,50 +2464,54 @@ svg {
         </div>
       </section>
 
-      <section id="ride-explorer" class="rides">
-        <div class="ride-title reveal">
-          <h2>Pick your <em>ride.</em></h2>
-          <a class="line-link" href="rides.html">All ride options <span>↗</span></a>
-        </div>
-        <div class="ride-tabs" aria-label="Ride options" role="group">
-          <button data-ride="bike" aria-pressed="false"><small>01</small> Bike</button>
-          <button data-ride="auto" aria-pressed="false"><small>02</small> Auto</button>
-          <button data-ride="taxi" aria-pressed="true"><small>03</small> Taxi</button>
-        </div>
+      <section id="ride-explorer" class="rides" aria-label="On the road">
         <div class="gallery" aria-live="polite">
           <article hidden>
-            <img loading="lazy" src="assets/city-bike.webp" alt="Two riders crossing the city on a motorcycle" />
+            <img loading="lazy" src="assets/city-bike.webp" alt="Two riders on a bike" />
             <div>
-              <h3>Travel <em>light.</em></h3>
-              <p>For the short hop to the metro or a quick trip across town on your own.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 08:42 AM</p>
+              <h2>Next stop,<br /><em>the metro.</em></h2>
+              <p>Just you, a backpack and a train to catch.</p>
               <a href="rides.html#bike" class="line-link">Explore bike rides <span>↗</span></a>
             </div>
           </article>
           <article hidden>
-            <img loading="lazy" src="assets/rain-auto.webp" alt="An auto on a rain-swept street" />
+            <img loading="lazy" src="assets/auto-interior.webp" alt="A passenger’s view from inside an auto" />
             <div>
-              <h3>The daily <em>run.</em></h3>
-              <p>For market mornings, office commutes and the familiar streets in between.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 01:15 PM</p>
+              <h2>Back from<br /><em>the bazaar.</em></h2>
+              <p>Two bags of mangoes and a bunch of flowers for home.</p>
               <a href="rides.html#auto" class="line-link">Explore auto rides <span>↗</span></a>
             </div>
           </article>
           <article>
-            <img loading="lazy" src="assets/taxi-motion.webp" alt="A yellow taxi passing a tree-lined street" />
+            <img loading="lazy" src="assets/taxi-motion.webp" alt="A yellow taxi passing the trees" />
             <div>
-              <h3>Room to <em>relax.</em></h3>
-              <p>For airport runs, longer journeys and the days you’re travelling together.</p>
+              <p class="label">03 &nbsp; / &nbsp; On the road &nbsp; · &nbsp; 06:20 PM</p>
+              <h2>Dinner with<br /><em>the family.</em></h2>
+              <p>Mum’s already at the restaurant. We’re still looking for the keys.</p>
               <a href="rides.html#taxi" class="line-link">Explore taxi rides <span>↗</span></a>
             </div>
           </article>
         </div>
-        <p class="availability">Planned ride options. We’ll share fares and service areas at launch.</p>
+        <div class="ride-tabs" aria-label="Ride options" role="group">
+          <button data-ride="bike" aria-pressed="false">
+            <img src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
+          </button>
+          <button data-ride="auto" aria-pressed="false">
+            <img src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
+          </button>
+          <button data-ride="taxi" aria-pressed="true">
+            <img src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
+          </button>
+        </div>
       </section>
 
       <section class="cinema" id="monsoon" aria-label="Interactive monsoon window">
         <img class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
         <canvas id="glass" aria-hidden="true"></canvas>
         <div class="glass-title">
-          <p class="label">03 &nbsp; / &nbsp; Monsoon window</p>
+          <p class="label">04 &nbsp; / &nbsp; Monsoon window</p>
           <h2>Let it <em>rain.</em></h2>
         </div>
         <div class="cinema-bottom">
@@ -2479,7 +2524,7 @@ svg {
       </section>
       <section id="postcards" aria-label="Swipe through four city stories">
         <div class="post-top">
-          <p class="label">04 &nbsp; / &nbsp; City stories</p>
+          <p class="label">05 &nbsp; / &nbsp; City stories</p>
           <span>Swipe the photos to turn the page &nbsp; ↔</span>
         </div>
         <div class="prints">
@@ -2528,31 +2573,22 @@ svg {
           <a class="button button-cream" href="safety.html">Our approach to safety <span>↗</span></a>
         </div>
       </section>
-      <section id="partners" class="film">
-        <video
-          loop
-          muted
-          playsinline
-          preload="none"
-          poster="assets/auto-interior.webp"
-          data-src="assets/road-ahead.mp4"
-          aria-hidden="true"
-        ></video>
-        <div class="reveal">
-          <p class="label"><i></i> Drive with TREVGO</p>
-          <h2>Your next mile<br /><em>starts here.</em></h2>
-          <p>
-            Interested in driving with us? Get in touch and we’ll let you know when partner sign-ups open near you.
-          </p>
-          <a class="button primary" href="contact.html?subject=Driver%20partner%20enquiry"
-            >Driver enquiries <span>↗</span></a
-          >
+      <section id="partners" aria-label="Drive with TREVGO">
+        <canvas id="pickup" aria-hidden="true"></canvas>
+        <div class="dispatch">
+          <p class="label">06 &nbsp; / &nbsp; Driver preview</p>
+          <h2>Meet me at<br /><em>Gate 2.</em></h2>
+          <p>It’s 9:14 pm. The last show just ended, and your rider is waiting outside the cinema.</p>
+          <button class="button primary" id="follow">Drive to pickup <span>→</span></button>
+          <a class="line-link" href="contact.html?subject=Driver%20partner%20enquiry">Drive with TREVGO <span>↗</span></a>
         </div>
+        <div class="pickup-info"><span>Cinema &nbsp; / &nbsp; Gate 2</span><strong id="distance">680 m</strong></div>
+        <span class="pickup-status" role="status">Pickup preview</span>
       </section>
       <section class="cinema" id="lanterns" aria-label="Interactive lantern lake">
         <canvas id="lake" aria-hidden="true"></canvas>
         <div class="lake-title">
-          <p class="label">05 &nbsp; / &nbsp; Lantern lake</p>
+          <p class="label">07 &nbsp; / &nbsp; Lantern lake</p>
           <h2>Light up the <em>night.</em></h2>
         </div>
         <div class="cinema-bottom">
@@ -2562,12 +2598,12 @@ svg {
         </div>
       </section>
       <section id="signal" aria-label="Interactive TREVGO particle artwork">
-        <p class="label">06 &nbsp; / &nbsp; Touch the letters</p>
+        <p class="label">08 &nbsp; / &nbsp; Touch the letters</p>
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
       </section>
       <section id="updates">
-        <h2 class="reveal">Where to <em>next?</em></h2>
+        <h2 class="reveal">Coming <em>soon.</em></h2>
         <a class="button button-dark" href="contact.html?subject=Launch%20updates"
           >Get launch updates <span>↗</span></a
         >
@@ -2576,7 +2612,7 @@ svg {
     <footer class="site-footer">
       <div class="footer-main">
         <a class="footer-wordmark" href="index.html">TREVGO<span>®</span></a>
-        <p>Move with the city.</p>
+        <p>Bike, auto and taxi rides.</p>
         <a class="footer-top" href="#top">Back to the top ↑</a>
       </div>
       <div class="footer-links">
@@ -2929,8 +2965,8 @@ svg {
     function spotlight(e) {
       if (quiet() || e.target.closest("a,button")) return;
       const [x, y] = xy(e, section, 100, 100);
-      section.style.setProperty("--spot-x", (section.id === "partners" ? 100 - x : x) + "%");
-      section.style.setProperty("--spot-y", (section.id === "partners" ? 100 - y : y) + "%");
+      section.style.setProperty("--spot-x", x + "%");
+      section.style.setProperty("--spot-y", y + "%");
       section.classList.add("lit");
     }
     section.addEventListener("pointermove", spotlight);
@@ -2947,9 +2983,9 @@ svg {
   });
   $(".gallery").ondragstart = () => false;
   const titles = [
-    ["Move with", "the ", "city."],
-    ["Zip across", "the ", "city."],
-    ["Ride like", "a ", "local."],
+    ["To the", "", "airport?"],
+    ["To the", "", "metro?"],
+    ["To the", "", "market?"],
   ];
   const slides = all(".shot");
   const headline = $(".hero h2");
@@ -4216,6 +4252,173 @@ svg {
     }
     scatterFrame();
   };
+
+  const gallery = $(".gallery");
+  gallery.addEventListener("pointermove", e => {
+    if (!quiet()) gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
+  });
+  gallery.addEventListener("pointerleave", () => gallery.style.removeProperty("--look"));
+
+  // Project a street grid onto the night scene. Cache the buildings and windows.
+  function nightPickup() {
+    const point = (i, j) => [1000 + 95 * (i - j), 449 + 48 * (i + j)];
+    const blocks = document.createElement("canvas");
+    blocks.width = 2160;
+    blocks.height = 1350;
+    const city = blocks.getContext("2d");
+    city.scale(1.5, 1.5);
+    const rand = random(739);
+    function polygon(path, fill) {
+      city.beginPath();
+      path.forEach(([x, y]) => city.lineTo(x, y));
+      city.closePath();
+      city.fillStyle = fill;
+      city.fill();
+    }
+    city.fillStyle = "#182534";
+    city.fillRect(0, 0, 1440, 900);
+    for (let row = -12; row < 12; row++) {
+      for (let i = -14; i <= 12; i++) {
+        const [x, y] = point(i, row - i);
+        if (x < 300 || x > 1540) continue;
+        polygon([[x,y+7],[x+81,y+48],[x,y+89],[x-81,y+48]], "#080f19");
+        for (let k = 0; k < 4; k++) {
+          const a = x + [0,-39,39,0][k], b = y + [46,66,66,86][k];
+          const h = 6 + Math.floor(rand() ** 3 * (x > 650 && row < 4 ? 45 : 106));
+          for (const side of [-1, 1]) {
+            polygon([[a,b],[a+side*34,b-17],[a+side*34,b-17-h],[a,b-h]],
+              side === -1 ? "#101927" : "#070e17");
+            for (let f = 4; f < h; f += 5) {
+              for (let w = 3; w < 32; w += 6) {
+                if (rand() > .3) continue;
+                city.fillStyle = rand() < .66 ? "#ffc575" : "#86bfff";
+                city.globalAlpha = .25 + rand() * .7;
+                city.fillRect(a+side*w, b-w/2-f, 2.8, 1.6);
+              }
+            }
+            city.globalAlpha = 1;
+          }
+          polygon([[a,b-h],[a+34,b-h-17],[a,b-h-34],[a-34,b-h-17]],
+            ["#27394e","#203044","#172538","#314259"][Math.floor(rand()*4)]);
+          polygon([[a,b-h-6],[a+17,b-h-15],[a,b-h-24],[a-17,b-h-15]], "#060a142e");
+        }
+      }
+    }
+    const stops = [[0,3],[0,1],[1,1],[1,-1],[-1,-1],[-1,-4]].map(p => point(...p));
+    const lengths = [0,2,3,5,7,10];
+    const distance = $("#distance");
+    const follow = $("#follow"), status = $(".pickup-status");
+    let progress = 0, moving = false;
+    function updateButton() {
+      follow.innerHTML = moving ? "Pause drive <span>Ⅱ</span>" :
+        progress === 1 ? "Replay pickup <span>↻</span>" :
+        progress ? "Resume drive <span>→</span>" : "Drive to pickup <span>→</span>";
+      status.textContent = moving ? "On the way" : progress === 1 ? "Arrived at Gate 2" : "Drive paused";
+    }
+    const paintPickup = stage("#pickup", 1440, 900, (c,t,dt) => {
+      if (moving) {
+        progress = quiet() ? 1 : Math.min(1, progress + dt / 7);
+        if (progress === 1) {
+          moving = false;
+          updateButton();
+        }
+      }
+      const meters = Math.ceil(68 * (1 - progress)) * 10;
+      const remaining = meters ? meters + " m" : "Arrived";
+      if (distance.textContent !== remaining) distance.textContent = remaining;
+      c.drawImage(blocks, 0, 0, 1440, 900);
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      for (let n = 0; n < 125; n++) {
+        const u = ((n * 3.642 + t * .38) % 20) - 10, v = n % 14 - 7;
+        const [x,y] = n % 3 ? point(v,-u) : point(u,v);
+        c.fillStyle = n % 3 ? "#ff925c" : "#80c4ff";
+        c.beginPath();
+        c.ellipse(x,y,4,1,n % 3 ? -.47 : .47,0,Math.PI*2);
+        c.fill();
+      }
+      c.restore();
+      const fade = c.createLinearGradient(0,0,1440,0);
+      fade.addColorStop(0,"#050b12");
+      fade.addColorStop(.32,"#050b12f7");
+      fade.addColorStop(.54,"#050b1233");
+      fade.addColorStop(1,"#050b120f");
+      c.fillStyle = fade;
+      c.fillRect(0,0,1440,900);
+      const d = progress * 10;
+      const i = lengths.findIndex(n => n >= d && n > 0);
+      const [ax,ay] = stops[i-1], [bx,by] = stops[i];
+      const f = (d-lengths[i-1]) / (lengths[i]-lengths[i-1]);
+      const x = ax+(bx-ax)*f, y = ay+(by-ay)*f;
+      c.save();
+      c.lineJoin = c.lineCap = "round";
+      function road(path, color, width) {
+        c.beginPath();
+        path.forEach(p => c.lineTo(...p));
+        c.strokeStyle = color;
+        c.lineWidth = width;
+        c.stroke();
+      }
+      c.shadowColor = "#baff39";
+      c.shadowBlur = 18;
+      road(stops,"#baff3966",10);
+      road(stops,"#d0ff55",4);
+      c.shadowBlur = 0;
+      road([...stops.slice(0,i),[x,y]],"#efffce",5);
+      const [px,py] = stops[5];
+      function circle(cx,cy,r,color) {
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(cx,cy,r,0,Math.PI*2);
+        c.fill();
+      }
+      circle(px,py,24+12*Math.sin(t*3),"#cfff5530");
+      circle(px,py,9,"#d0ff55");
+      c.fillStyle = "#d0ff55";
+      c.beginPath();
+      c.roundRect(px-57,py-70,114,43,21);
+      c.fill();
+      c.fillRect(px-1,py-30,2,30);
+      c.fillStyle = "#091420";
+      c.font = "bold 19px DM, sans-serif";
+      c.textAlign = "center";
+      c.fillText("Gate 2",px,py-42);
+      c.translate(x,y);
+      c.rotate(Math.atan2(by-ay,bx-ax));
+      polygonLights();
+      function polygonLights() {
+        const glow = c.createLinearGradient(16,0,100,0);
+        glow.addColorStop(0,"#fff8cebb");
+        glow.addColorStop(1,"#fff8ce00");
+        c.fillStyle = glow;
+        c.beginPath();
+        c.moveTo(12,-7); c.lineTo(100,-29); c.lineTo(100,29); c.lineTo(12,7); c.fill();
+      }
+      c.shadowColor = "#060b12";
+      c.shadowBlur = 9;
+      c.fillStyle = "#ffbe33";
+      c.beginPath();
+      c.roundRect(-20,-10,40,20,6);
+      c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = "#141f2a";
+      c.fillRect(-14,-8,24,16);
+      c.fillStyle = "#ffcb49";
+      c.fillRect(-9,-6,13,12);
+      for (const side of [-6,6]) {
+        circle(17,side,2.5,"white");
+        circle(-18,side,2,"#ff533c");
+      }
+      c.restore();
+    });
+    follow.onclick = () => {
+      if (progress === 1) progress = 0;
+      moving = !moving;
+      updateButton();
+      paintPickup();
+    };
+  }
+  nightPickup();
 })();
 </script>
   </body>

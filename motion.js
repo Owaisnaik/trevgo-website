@@ -85,8 +85,8 @@
     function spotlight(e) {
       if (quiet() || e.target.closest("a,button")) return;
       const [x, y] = xy(e, section, 100, 100);
-      section.style.setProperty("--spot-x", (section.id === "partners" ? 100 - x : x) + "%");
-      section.style.setProperty("--spot-y", (section.id === "partners" ? 100 - y : y) + "%");
+      section.style.setProperty("--spot-x", x + "%");
+      section.style.setProperty("--spot-y", y + "%");
       section.classList.add("lit");
     }
     section.addEventListener("pointermove", spotlight);
@@ -103,9 +103,9 @@
   });
   $(".gallery").ondragstart = () => false;
   const titles = [
-    ["Move with", "the ", "city."],
-    ["Zip across", "the ", "city."],
-    ["Ride like", "a ", "local."],
+    ["To the", "", "airport?"],
+    ["To the", "", "metro?"],
+    ["To the", "", "market?"],
   ];
   const slides = all(".shot");
   const headline = $(".hero h2");
@@ -1372,4 +1372,171 @@
     }
     scatterFrame();
   };
+
+  const gallery = $(".gallery");
+  gallery.addEventListener("pointermove", e => {
+    if (!quiet()) gallery.style.setProperty("--look", (1 - xy(e, gallery, 2, 1)[0]) * 22 + "px");
+  });
+  gallery.addEventListener("pointerleave", () => gallery.style.removeProperty("--look"));
+
+  // Project a street grid onto the night scene. Cache the buildings and windows.
+  function nightPickup() {
+    const point = (i, j) => [1000 + 95 * (i - j), 449 + 48 * (i + j)];
+    const blocks = document.createElement("canvas");
+    blocks.width = 2160;
+    blocks.height = 1350;
+    const city = blocks.getContext("2d");
+    city.scale(1.5, 1.5);
+    const rand = random(739);
+    function polygon(path, fill) {
+      city.beginPath();
+      path.forEach(([x, y]) => city.lineTo(x, y));
+      city.closePath();
+      city.fillStyle = fill;
+      city.fill();
+    }
+    city.fillStyle = "#182534";
+    city.fillRect(0, 0, 1440, 900);
+    for (let row = -12; row < 12; row++) {
+      for (let i = -14; i <= 12; i++) {
+        const [x, y] = point(i, row - i);
+        if (x < 300 || x > 1540) continue;
+        polygon([[x,y+7],[x+81,y+48],[x,y+89],[x-81,y+48]], "#080f19");
+        for (let k = 0; k < 4; k++) {
+          const a = x + [0,-39,39,0][k], b = y + [46,66,66,86][k];
+          const h = 6 + Math.floor(rand() ** 3 * (x > 650 && row < 4 ? 45 : 106));
+          for (const side of [-1, 1]) {
+            polygon([[a,b],[a+side*34,b-17],[a+side*34,b-17-h],[a,b-h]],
+              side === -1 ? "#101927" : "#070e17");
+            for (let f = 4; f < h; f += 5) {
+              for (let w = 3; w < 32; w += 6) {
+                if (rand() > .3) continue;
+                city.fillStyle = rand() < .66 ? "#ffc575" : "#86bfff";
+                city.globalAlpha = .25 + rand() * .7;
+                city.fillRect(a+side*w, b-w/2-f, 2.8, 1.6);
+              }
+            }
+            city.globalAlpha = 1;
+          }
+          polygon([[a,b-h],[a+34,b-h-17],[a,b-h-34],[a-34,b-h-17]],
+            ["#27394e","#203044","#172538","#314259"][Math.floor(rand()*4)]);
+          polygon([[a,b-h-6],[a+17,b-h-15],[a,b-h-24],[a-17,b-h-15]], "#060a142e");
+        }
+      }
+    }
+    const stops = [[0,3],[0,1],[1,1],[1,-1],[-1,-1],[-1,-4]].map(p => point(...p));
+    const lengths = [0,2,3,5,7,10];
+    const distance = $("#distance");
+    const follow = $("#follow"), status = $(".pickup-status");
+    let progress = 0, moving = false;
+    function updateButton() {
+      follow.innerHTML = moving ? "Pause drive <span>Ⅱ</span>" :
+        progress === 1 ? "Replay pickup <span>↻</span>" :
+        progress ? "Resume drive <span>→</span>" : "Drive to pickup <span>→</span>";
+      status.textContent = moving ? "On the way" : progress === 1 ? "Arrived at Gate 2" : "Drive paused";
+    }
+    const paintPickup = stage("#pickup", 1440, 900, (c,t,dt) => {
+      if (moving) {
+        progress = quiet() ? 1 : Math.min(1, progress + dt / 7);
+        if (progress === 1) {
+          moving = false;
+          updateButton();
+        }
+      }
+      const meters = Math.ceil(68 * (1 - progress)) * 10;
+      const remaining = meters ? meters + " m" : "Arrived";
+      if (distance.textContent !== remaining) distance.textContent = remaining;
+      c.drawImage(blocks, 0, 0, 1440, 900);
+      c.save();
+      c.globalCompositeOperation = "lighter";
+      for (let n = 0; n < 125; n++) {
+        const u = ((n * 3.642 + t * .38) % 20) - 10, v = n % 14 - 7;
+        const [x,y] = n % 3 ? point(v,-u) : point(u,v);
+        c.fillStyle = n % 3 ? "#ff925c" : "#80c4ff";
+        c.beginPath();
+        c.ellipse(x,y,4,1,n % 3 ? -.47 : .47,0,Math.PI*2);
+        c.fill();
+      }
+      c.restore();
+      const fade = c.createLinearGradient(0,0,1440,0);
+      fade.addColorStop(0,"#050b12");
+      fade.addColorStop(.32,"#050b12f7");
+      fade.addColorStop(.54,"#050b1233");
+      fade.addColorStop(1,"#050b120f");
+      c.fillStyle = fade;
+      c.fillRect(0,0,1440,900);
+      const d = progress * 10;
+      const i = lengths.findIndex(n => n >= d && n > 0);
+      const [ax,ay] = stops[i-1], [bx,by] = stops[i];
+      const f = (d-lengths[i-1]) / (lengths[i]-lengths[i-1]);
+      const x = ax+(bx-ax)*f, y = ay+(by-ay)*f;
+      c.save();
+      c.lineJoin = c.lineCap = "round";
+      function road(path, color, width) {
+        c.beginPath();
+        path.forEach(p => c.lineTo(...p));
+        c.strokeStyle = color;
+        c.lineWidth = width;
+        c.stroke();
+      }
+      c.shadowColor = "#baff39";
+      c.shadowBlur = 18;
+      road(stops,"#baff3966",10);
+      road(stops,"#d0ff55",4);
+      c.shadowBlur = 0;
+      road([...stops.slice(0,i),[x,y]],"#efffce",5);
+      const [px,py] = stops[5];
+      function circle(cx,cy,r,color) {
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(cx,cy,r,0,Math.PI*2);
+        c.fill();
+      }
+      circle(px,py,24+12*Math.sin(t*3),"#cfff5530");
+      circle(px,py,9,"#d0ff55");
+      c.fillStyle = "#d0ff55";
+      c.beginPath();
+      c.roundRect(px-57,py-70,114,43,21);
+      c.fill();
+      c.fillRect(px-1,py-30,2,30);
+      c.fillStyle = "#091420";
+      c.font = "bold 19px DM, sans-serif";
+      c.textAlign = "center";
+      c.fillText("Gate 2",px,py-42);
+      c.translate(x,y);
+      c.rotate(Math.atan2(by-ay,bx-ax));
+      polygonLights();
+      function polygonLights() {
+        const glow = c.createLinearGradient(16,0,100,0);
+        glow.addColorStop(0,"#fff8cebb");
+        glow.addColorStop(1,"#fff8ce00");
+        c.fillStyle = glow;
+        c.beginPath();
+        c.moveTo(12,-7); c.lineTo(100,-29); c.lineTo(100,29); c.lineTo(12,7); c.fill();
+      }
+      c.shadowColor = "#060b12";
+      c.shadowBlur = 9;
+      c.fillStyle = "#ffbe33";
+      c.beginPath();
+      c.roundRect(-20,-10,40,20,6);
+      c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = "#141f2a";
+      c.fillRect(-14,-8,24,16);
+      c.fillStyle = "#ffcb49";
+      c.fillRect(-9,-6,13,12);
+      for (const side of [-6,6]) {
+        circle(17,side,2.5,"white");
+        circle(-18,side,2,"#ff533c");
+      }
+      c.restore();
+    });
+    follow.onclick = () => {
+      if (progress === 1) progress = 0;
+      moving = !moving;
+      updateButton();
+      paintPickup();
+    };
+  }
+  nightPickup();
 })();
