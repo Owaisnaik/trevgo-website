@@ -1,12 +1,29 @@
-"""Refresh the preview with inline CSS and JavaScript for local file viewers."""
+"""Refresh asset versions on all pages and generate the inline homepage preview."""
+import hashlib
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
+assets = ("styles.css", "motion.css", "script.js", "motion.js")
+urls = {}
+for name in assets:
+    digest = hashlib.sha256((root / name).read_bytes()).hexdigest()[:12]
+    urls[name] = f"{name}?v={digest}"
+
+for path in root.glob("*.html"):
+    if path.name == "index-standalone.html":
+        continue
+    html = path.read_text(encoding="utf-8")
+    for name, url in urls.items():
+        html = re.sub(r'((?:href|src)="/?)' + re.escape(name) + r'(?:\?v=[a-f0-9]+)?"',
+                      lambda match: match[1] + url + '"', html)
+    path.write_text(html, encoding="utf-8")
+
 page = (root / "index.html").read_text(encoding="utf-8")
-style = (root / "styles.css").read_text(encoding="utf-8")
-script = (root / "script.js").read_text(encoding="utf-8")
-page = page.replace('<link rel="stylesheet" href="styles.css" />', f"<style>\n{style}</style>")
-page = page.replace('<script src="script.js"></script>', f"<script>\n{script}</script>")
-page = page.replace('<link rel="stylesheet" href="motion.css" />', '<style>' + (root / "motion.css").read_text(encoding="utf-8") + '</style>')
-page = page.replace('<script src="motion.js"></script>', '<script>' + (root / "motion.js").read_text(encoding="utf-8") + '</script>')
+for name, url in urls.items():
+    content = (root / name).read_text(encoding="utf-8")
+    if name.endswith(".css"):
+        page = page.replace(f'<link rel="stylesheet" href="{url}" />', f"<style>{content}</style>")
+    else:
+        page = page.replace(f'<script src="{url}"></script>', f"<script>{content}</script>")
 (root / "index-standalone.html").write_text(page, encoding="utf-8")
