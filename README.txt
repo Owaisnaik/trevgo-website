@@ -1,73 +1,63 @@
-TREVGO — CINEMATIC WEBSITE REDESIGN
-===================================
+TREVGO — Bike, auto and taxi rides
 
-This build is a new visual direction rather than a revision of the previous geometric-illustration website.
+Static marketing site. Run python3 -m http.server from the repository root.
+Open http://localhost:8000/ to check the homepage. No build step is needed.
 
-DESIGN APPROACH
-- Cinematic full-bleed city motion in the opening scene.
-- Large editorial typography integrated into photography/video instead of repeated card grids.
-- A single interactive ride scene that switches among Bike, Auto and Taxi.
-- A scroll-driven, pinned story scene that changes footage while the chapter copy changes.
-- Warm mineral paper, near-black greens and lime accents; no CSS-built vehicle drawings.
-- Responsive navigation, restrained transitions and prefers-reduced-motion support.
+index.html is the homepage. Edit styles.css and script.js for shared appearance
+and interactions. All pages use device-width viewports. At widths up to
+760px the interactive scenes stack vertically. Mobile chapter navigation
+uses Scenes, while the menu button opens site links. On narrow screens the
+road and lake are framed around the center, and the pickup map around the route.
 
-PREVIEW
-1. Extract the ZIP.
-2. On a PC or hosted site, open trevgo-cinematic/index.html.
-3. On Android when opening directly from Downloads/content://, open index-standalone.html instead; it embeds CSS and JavaScript so the layout does not depend on Chrome reading sibling files.
-4. Both previews need internet for remote video and fonts.
-3. Use the Ride Options selector to change the scene. Scroll through the story section to see the pinned scene and copy change together.
+The second scene uses layered SVG and three local photographs. It cycles
+every 8.5 seconds until a visitor chooses a scene. Pause stops motion and the
+road film. The reduced-motion setting disables automatic playback. The ride
+selector and the concept phone share a selection. Neither requests a booking.
+The enquiry form opens an email draft and sends nothing on its own.
 
-MEDIA AND THIRD-PARTY ASSETS
-This build uses external Pexels video/image URLs and Google Fonts; the media files are not bundled inside the ZIP. A network connection is required for the full cinematic effect. Video is loaded lazily in secondary sections to reduce initial data use. The opening film uses a Pexels night-traffic clip; the ride/story films use Pexels city motorcycle, Indian auto-rickshaw street and night-driving clips. Pexels page references:
-- https://www.pexels.com/video/traffic-in-city-at-night-9935078/
-- https://www.pexels.com/video/motorcyclist-riding-through-urban-indian-street-34394431/
-- https://www.pexels.com/video/busy-urban-street-with-auto-rickshaws-in-india-35298890/
-- https://www.pexels.com/video/a-car-driving-through-a-city-at-night-18616134/
-Pexels describes these clips as free to use. Before production, confirm each asset's current terms and ensure the footage fits the actual product/market. Replace externally hosted media with optimized, self-hosted assets if preferred.
+Assets
+- Images and road footage from the existing TREVGO site in assets/.
+- DM Sans and Instrument Serif Italic from github.com/google/fonts, distributed
+  with their SIL Open Font Licenses under assets/fonts/.
+- Original photo sources, rights and service claims should be checked by the
+  site owner before public use.
 
-FUNCTIONALITY AND LIMITATIONS
-- Ride selectors are a visual preview only; they do not create bookings or query live prices.
-- The contact form creates a draft in the visitor's default email app and does not submit data to a website server. Update hello@trevgo.in if your monitored support inbox differs.
-- No payment collection, account sign-in, dispatch, GPS tracking or live service availability is implemented.
-- This is a static HTML/CSS/JavaScript website and can be deployed to static hosting after review.
+Preview checklist
+- Cycle the hero in both directions and pause it. Check reduced motion.
+- Pick a ride in the phone. Follow Explore to the matching ride panel.
+- Check the film control and the launch and partner contact topics.
+- Test clean URLs on Cloudflare Pages. The policy pages use root-relative
+  links, including /delete-account, which requires a separate route.
 
-BEFORE PRODUCTION
-- Verify TREVGO's legal business identity, address and operating details.
-- Confirm the support mailbox is monitored.
-- Review Privacy, Terms, Safety and Refund/Cancellation wording with the actual implementation and intended service rules.
-- Confirm service availability and partner onboarding wording; do not imply that rides can be booked until they can.
-- Review media loading, bandwidth and fallback behavior on real desktop and mobile devices.
+Interactive chapters
+- The hero and ride explorer accept horizontal swipes. The hero also responds
+  to touch with a brief light trail. The scene arrows work with a keyboard.
+- In City drive, use a finger, pointer or arrow keys to steer. Change the sky
+  or toggle Boost. This is an illustrated drive, with no location data.
+- In Route studio, draw on the map or select a preset and replay it. Paths
+  are local to the current page. Use the area outside the map to scroll.
+- Swipe the stack of four city photos or use the previous and next controls.
+- Touch the TREVGO dots or press Scatter the lights to animate the wordmark.
+- Source files are index.html, motion.css and motion.js plus the shared CSS
+  and JavaScript. Run python3 preview.py after edits to refresh the preview.
 
-Files
-- index.html
-- about.html
-- rides.html
-- safety.html
-- contact.html
-- privacy.html
-- terms.html
-- refund.html
-- styles.css
-- script.js
-- assets/favicon.svg
+Cinematic edition
+- The website opens on Chase the light at dawn. The Tunnel switch enters
+  a second view of the road. Both views react to steering and Boost.
+- The Scenes menu links to eight interactive chapters. Escape closes
+  the menu. Both pause buttons control the same motion preference.
+- Wipe the Monsoon window, adjust the weather or clear and restore the glass.
+- Tap Lantern lake or use the controls to launch lanterns and fireworks.
+- The new visuals are drawn locally. No tracking or location permissions
+  are needed. The downloadable homepage demo embeds the media and links
+  to trevgo.in for supporting pages.
+- On the road shares the app preview selection. Swipe or select a time.
+- Night pickup is an illustrated driver demo. Try Drive to pickup, pause,
+  resume and replay. Reduced motion jumps directly to the arrival state.
 
-
-TYPOGRAPHY & MOTION REFINEMENT
-- Open index-standalone.html for the single-file preview on mobile.
-- Typography updated to DM Sans for readable, less geometric text and Instrument Serif italic accents for a warmer editorial feel.
-- Motion tuned with softer easing, gentler reveal distances, smoother video fades, and reduced-motion support.
-- Google Fonts and Pexels video/poster URLs need an internet connection.
-
-
-COPY + MOTION POLISH
-- Rewrote small labels and helper text in plain, conversational English.
-- Replaced widely tracked mono microcopy with clearer DM Sans labels, especially on phones.
-- Added restrained pointer lighting in the hero and ride scene on desktop, softer scene changes, gentle link movement and a subtle rotating accent.
-- Animations respect reduced-motion preferences; phone labels and ride descriptions are larger and easier to read.
-- Open index-standalone.html on Android file previews; it carries its own styles and script.
-
-
-CINEMATIC ROAD-STORY ADDITION
------------------------------
-Three editorial scenes have been added immediately before “04 — What matters to us”: two locally hosted, lazily loaded road films and one full-height taxi photograph. The uploaded media has been optimized for web delivery and stored in assets/ so the new sections do not depend on remote image/video hosting. Both index.html and index-standalone.html include the update.
+Glass navigation
+- On phones and tablets, Desktop switches the viewport to 1280 CSS pixels.
+  Mobile returns to the responsive layout. The choice persists when the
+  browser allows local storage. Pinch zoom remains available.
+- The footer groups expand on small screens. The Scenes menu highlights
+  the visible chapter. Transitions between sections ignore pointer input.
