@@ -828,7 +828,7 @@
   #partners { height: auto; padding: 52px var(--page) 26px; display: flex; flex-direction: column }
   .dispatch, .pickup-info { position: relative; inset: auto; transform: none }
   .dispatch .line-link { margin-top: 12px }
-  #pickup { position: relative; order: 1; inset: auto; width: 180vw; height: 112.5vw; margin: -9vw 0 -19vw -81vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
+  #pickup { position: relative; order: 1; inset: auto; width: 100vw; height: 112.5vw; margin: -9vw 0 -19vw -6vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
   .pickup-info { order: 2; font-size: 15px; padding: 14px; border-radius: 14px }
   #signal { height: max(330px,72vw) }
   #particles { height: 45vw; top: 50%; transform: translateY(-50%) }
@@ -859,3 +859,119 @@
   .ride-tabs img { height: 60px }
   .home .cinema { min-height: 650px }
 }
+
+/* Keep touch controls readable against moving pictures. */
+.home .site-header.is-scrolled {
+  background: linear-gradient(#09110fdd,#09110fb3);
+  -webkit-backdrop-filter: blur(21px) saturate(145%);
+  backdrop-filter: blur(21px) saturate(145%);
+}
+.home .site-header #reel { width: min(310px,91vw); padding: 9px; overscroll-behavior: contain }
+.home #reel a { font-size: 16px; font-weight: 510; letter-spacing: -.013em; padding: 13px 16px; gap: 16px }
+.home #reel a small { font-variant-numeric: tabular-nums; font-size: 12px }
+.home #reel a[aria-current] { background: #d9ff771c; color: var(--lime) }
+.home :is(.sky-pick,.cinema-btn:not(#release),.drive-pause,.tunnel,.boost,.pickup-info,.map-panel,.controls button,.film button,#scatter) {
+  background: linear-gradient(145deg,#ffffff19,transparent 60%),#0c14229c;
+  border: 1px solid #ffffff40;
+  box-shadow: inset 0 1px 1px #ffffff32, 0 5px 18px #0002;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.home .boost[aria-pressed=true], .home .tunnel[aria-pressed=true],
+.home :is(.controls button,.film button,#scatter):hover { background: var(--lime); color: var(--ink) }
+@media (max-width:900px) {
+  .home .site-header { padding-inline: 4vw; gap: 8px }
+  .home .desktop-nav { margin: 0 0 0 auto }
+  .home .site-header .view-switch { margin: 0; padding-inline: 10px }
+  .home .reel-toggle { gap: 5px; font-size: 14px }
+  .home .site-header .wordmark { font-size: clamp(17px,5.1vw,23px) }
+  .home .wordmark:before { width: 1em; margin-right: 5px }
+  .home .site-header #reel { left: auto !important; right: 4vw; top: 74px; max-height: calc(100dvh - 90px) }
+}
+@media (max-width:375px) {
+  .home .site-header { gap: 6px; padding-inline: 3vw }
+  .home .view-switch svg { display: none }
+  .home .site-header .view-switch { font-size: 12px; padding-inline: 9px }
+  .home .reel-toggle { font-size: 13px }
+}
+
+/* Each fade overlaps real imagery. The opaque center hides the join while
+   a transparent tail lets the next photograph or canvas come into focus. */
+.home .blend {
+  --depth: clamp(52px,6vw,106px);
+  --before: 24px;
+  --after: 34px;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  height: var(--depth);
+  background: linear-gradient(to bottom,var(--from),var(--to));
+}
+.blend::before, .blend::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+.blend::before {
+  bottom: calc(100% - 1px);
+  height: var(--before);
+  background: linear-gradient(to top,var(--from) 2%,transparent);
+}
+.blend::after {
+  top: calc(100% - 1px);
+  height: var(--after);
+  background: linear-gradient(var(--to) 2%, transparent);
+}
+.home :is(.blend-dawn,.blend-dusk,.blend-mist,.blend-film) {
+  --depth: clamp(105px,11vw,176px);
+  background:
+    radial-gradient(ellipse 65% 48% at 86% 46%,var(--tint,#b2df8729),transparent),
+    radial-gradient(ellipse 54% 48% at 8% 52%,#5885ac38,transparent),
+    linear-gradient(to bottom,var(--from),color-mix(in srgb,var(--from) 85%,var(--to)) 23%,
+    color-mix(in srgb,var(--from) 15%,var(--to)) 77%,var(--to));
+}
+.home .blend-road { --depth: 16px; --before: 13px; --after: 30px }
+.home .blend-rain { --after: min(8vw,60px) }
+.home .blend-film { --after: clamp(100px,14vw,240px) }
+.home .blend-pickup { --before: 28px; --after: 42px }
+.home .blend-end { --depth: 20px; --after: 55px }
+.home .blend-night { --after: 45px }
+.home .blend-stars { --before: 30px }
+.home .blend-mist { --after: 35px }
+.home .site-header.is-scrolled {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.home .site-header.is-scrolled:before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(#09110fdd,#09110fb3);
+  -webkit-backdrop-filter: blur(21px) saturate(145%); backdrop-filter: blur(21px) saturate(145%);
+}
+@media (max-width:760px) {
+  .home .blend { --depth: 36px }
+  .home :is(.blend-dawn,.blend-dusk,.blend-mist,.blend-film) { --depth: 96px }
+  .home .blend-road { --depth: 10px; --before: 12px }
+  .home .blend-end { --depth: 8px; --after: 32px }
+  .home .blend-rain { --after: 50px }
+  .home .blend-film { --after: 115px }
+  .home .blend-pickup { --before: 21px }
+  .home .blend-mist, .home .blend-stars { --before: 23px }
+}
+
+.home .blend-mist { --tint:#fea56847 }
+.home .blend-dawn { --tint:#ffb85733 }
+.home .blend-film { --tint:#d9c8934a }
+@media (min-width:901px) and (max-width:1100px) {
+  .site-header:has(.view-switch) .header-cta { display:none }
+  .site-header .desktop-nav { align-items:center }
+}
+
+/* Preserve the artwork's aspect ratio via the canvas transform on phones. */
+@media (max-width:760px) {
+  #highway, .cinema canvas { width:100%; aspect-ratio:auto; transform:none; left:0 }
+  .home .site-header.is-scrolled:before { backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+  .home :is(.sky-pick,.cinema-btn:not(#release),.drive-pause,.tunnel,.boost,.pickup-info,.map-panel,.controls button,.film button,#scatter) {
+    backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  }
+}
+.home .offscreen :is(.shot,.spark,.beam,.dot,.scroll-link span,.down-drive svg),
+.home .offscreen .cinema-bottom p:before { animation-play-state:paused }

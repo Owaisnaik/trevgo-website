@@ -9,10 +9,22 @@
   const progress = $("#scrollProgress");
   const updateScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, scrollY/max)) : 0) + ")";
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
   };
-  window.addEventListener("scroll", updateScroll, { passive: true });
+  let progressFrame;
+  function scheduleProgress() {
+    if (!progressFrame) progressFrame = requestAnimationFrame(() => {
+      progressFrame = 0;
+      updateScroll();
+    });
+  }
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleProgress);
+  const playback = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle("offscreen", !entry.isIntersecting));
+  });
+  $$(".home main > section").forEach(section => playback.observe(section));
   updateScroll();
 
   // Mobile navigation
@@ -30,12 +42,98 @@
       menuToggle.setAttribute("aria-expanded", String(open));
       menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       mobileNav.classList.toggle("is-open", open);
+      if (open) {
+        mobileNav.scrollTop = 0;
+        if (menuToggle.matches(":focus-visible")) $("a",mobileNav).focus({ preventScroll: true });
+      }
     });
     $$("a", mobileNav).forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
   }
+
+  // A real layout viewport keeps CSS breakpoints and canvas input coordinates in sync.
+  const viewport = $('meta[name="viewport"]');
+  const switcher = document.createElement("button");
+  switcher.className = "view-switch";
+  menuToggle.before(switcher);
+  function layout(wide) {
+    const width = 1280;
+    const scale = Math.min(1, screen.width / width);
+    viewport.content = wide ? "width=" + width + ", initial-scale=" + scale : "width=device-width, initial-scale=1";
+    document.documentElement.classList.toggle("wide-view", wide);
+    const label = wide ? "Mobile" : "Desktop";
+    switcher.setAttribute("aria-label", "Switch to " + label.toLowerCase() + " view");
+    switcher.title = switcher.getAttribute("aria-label");
+    const path = wide ? "M6 2h12v20H6z M11 19h2" : "M2 4h20v13H2z M12 17v3 M8 20h8";
+    switcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>' + label;
+  }
+  let wide = false;
+  try { wide = localStorage.getItem("trevgo-wide") === "1" && screen.width <= 1024; } catch {}
+  layout(wide);
+  switcher.onclick = () => {
+    const chapter = [...document.querySelectorAll("main > section, .site-footer")].find(el => {
+      const box = el.getBoundingClientRect();
+      return box.top <= 90 && box.bottom > 90;
+    });
+    closeMenu();
+    wide = !wide;
+    try { localStorage.setItem("trevgo-wide", wide ? "1" : "0"); } catch {}
+    layout(wide);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (chapter && chapter.id !== "drive") chapter.scrollIntoView({behavior:"instant",block:"start"});
+      else if (chapter) scrollTo({top:0,behavior:"instant"});
+    }));
+  };
+
+  // Use the same links on every page, with visual cues for the five destinations.
+  menuToggle.setAttribute("aria-controls", "mobileNav");
+  mobileNav.setAttribute("aria-label", "Site navigation");
+  const glyphs = [
+    "M6 2h12v20H6z M11 19h2 M10 5h4",
+    "M3 12l2-6h14l2 6v6H3z M3 12h18 M6 15h2 M16 15h2 M5 18v2 M19 18v2",
+    "M4 5l6 7-6 7 M12 5l6 7-6 7",
+    "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M3 11h18 M12 21v-6l-5-4 M12 15l5-4",
+    "M3 5h18v14H3z M3 6l9 7 9-7"
+  ];
+  $$("a", mobileNav).forEach((link,i) => {
+    const title = link.textContent.replace("↗","").trim();
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + glyphs[i] + '"/></svg>';
+    link.append(document.createTextNode(title));
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("focusin", e => {
+    if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+  });
+  mobileNav.addEventListener("keydown", e => {
+    if (e.key === "Escape") menuToggle.focus();
+  });
+  matchMedia("(min-width:901px)").addEventListener("change", closeMenu);
+  for (const panel of [mobileNav, $("#reel")].filter(Boolean)) {
+    panel.addEventListener("pointermove", e => {
+      if (preference.matches || e.pointerType !== "mouse") return;
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty("--glint", (e.clientX-rect.left)+"px "+(e.clientY-rect.top)+"px");
+    });
+  }
+
+  // Footer links remain expanded on wide screens and without JavaScript.
+  $$(".footer-links > div:not(.footer-note)").forEach((group,i) => {
+    const title = $("span",group);
+    const button = document.createElement("button");
+    button.textContent = title.textContent;
+    const links = document.createElement("div");
+    links.id = "footer-group-" + i;
+    links.className = "footer-group";
+    links.append(...$$("a",group));
+    group.append(button,links);
+    button.setAttribute("aria-controls",links.id);
+    button.setAttribute("aria-expanded","false");
+    button.onclick = () => button.setAttribute("aria-expanded",button.getAttribute("aria-expanded") !== "true");
+  });
 
   const hero = $(".hero");
   if (hero && "IntersectionObserver" in window) {

@@ -8,15 +8,42 @@
   function random(seed) {
     return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   }
+  // The portrait layout shows the center strip of each landscape scene.
+  const windows = new WeakMap();
+  function near(selector, setup) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      setup();
+    }, {rootMargin:"850px 0px"});
+    observer.observe($(selector));
+  }
   function xy(event, node, w, h) {
     const r = node.getBoundingClientRect();
-    return [((event.clientX - r.left) * w) / r.width, ((event.clientY - r.top) * h) / r.height];
+    const inset = windows.get(node) || 0;
+    return [inset + ((event.clientX - r.left) * (w - 2*inset)) / r.width, ((event.clientY - r.top) * h) / r.height];
   }
 
   // Only animate visible spreads. A paused spread can still repaint after direct input.
   function stage(selector, w, h, render) {
     const node = $(selector),
       ctx = node.getContext("2d");
+    const panorama = ["#highway","#glass","#lake"].includes(selector);
+    let dirty = true, inset = 0;
+    function resize() {
+      const width = node.clientWidth;
+      if (!width || !node.clientHeight) return;
+      const pickup = selector === "#pickup" && compact.matches;
+      const view = pickup ? 800 : panorama && compact.matches ? Math.min(w, h * width / node.clientHeight) : w;
+      inset = pickup ? 600 : (w - view) / 2;
+      windows.set(node, inset);
+      const scale = clamp(width * devicePixelRatio / view, .65, compact.matches ? 1.15 : 1.35);
+      const pixels = Math.round(view * scale), rows = Math.round(h * scale);
+      if (node.width !== pixels) node.width = pixels;
+      if (node.height !== rows) node.height = rows;
+      ctx.setTransform(pixels / view, 0, 0, rows / h, -inset * pixels / view, 0);
+      dirty = false;
+    }
     let visible = false,
       frame = 0,
       last = 0,
@@ -24,20 +51,18 @@
     function tick(now) {
       frame = 0;
       if (!visible || document.hidden) return;
+      if (dirty) resize();
       const dt = quiet() ? 0 : Math.min((now - (last || now)) / 1000, 0.05);
       t += dt;
       last = now;
-      const live = render(ctx, t, dt);
+      const live = render(ctx, t, dt, inset);
       if (!quiet() && live !== false) request();
     }
     function request() {
       if (!frame && visible) frame = requestAnimationFrame(tick);
     }
     new ResizeObserver(() => {
-      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, compact.matches ? 1.15 : 1.5);
-      node.width = Math.round(w * scale);
-      node.height = Math.round(h * scale);
-      ctx.setTransform(node.width / w, 0, 0, node.height / h, 0, 0);
+      dirty = true;
       request();
     }).observe(node);
     new IntersectionObserver(([entry]) => {
@@ -46,7 +71,7 @@
       request();
     }).observe(node);
     new MutationObserver(request).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    document.addEventListener("visibilitychange", request);
+    document.addEventListener("visibilitychange", () => { last = 0; request(); });
     return request;
   }
 
@@ -275,7 +300,7 @@
     c.closePath();
     c.fill();
   }
-  const drive = stage("#highway", 1440, 900, (c, t, dt) => {
+  const drive = stage("#highway", 1440, 900, (c, t, dt, inset) => {
     if (!dt) {
       bend = steer;
       velocity = boost ? 3 : 1;
@@ -331,6 +356,7 @@
     for (let k = 0; k < 145; k++) {
       const x = k * 11,
         side = x < 800 ? -1 : 1;
+      if (Math.abs(x - 800) > 815 - inset) continue;
       const depth = clamp((x - 800) * side * 0.4, 0, 290);
       const ripples = Math.sin(k * 52 + t * 2) * 3;
       if (depth > 0) c.drawImage(sky, x, 560 - depth, 10, depth, x + ripples, -depth, 10, depth);
@@ -436,6 +462,14 @@
     reel.hidden = !open;
     toggle.setAttribute("aria-expanded", open);
     if (open) {
+      const here = all("main > section").find(el => {
+        const box = el.getBoundingClientRect();
+        return box.top <= innerHeight * .4 && box.bottom > innerHeight * .4;
+      });
+      all("#reel a").forEach(link => {
+        if (here && link.hash === "#" + here.id) link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
       reel.style.left = Math.min(innerWidth - reel.offsetWidth - 16, toggle.getBoundingClientRect().left - 16) + "px";
     }
   }
@@ -672,7 +706,7 @@
     ready = true;
     paintGlass();
   }
-  const paintGlass = stage("#glass", 1440, 840, (c, t, dt) => {
+  const paintGlass = stage("#glass", 1440, 840, (c, t, dt, inset) => {
     if (!ready) return false;
     c.clearRect(0, 0, 1440, 840);
     // Rain falls outside the window, behind the condensation.
@@ -682,15 +716,21 @@
     for (let i = 0; i < (heavy ? 560 : 140); i++) {
       const y = ((i * 138.7 + t * (heavy ? 640 : 240) * (1 + (i % 5) / 7)) % 950) - 70;
       const x = (i * 241.3 - y * 0.19 + 1510) % 1510;
+      if (x < inset || x > 1450 - inset) continue;
       c.moveTo(x, y);
       c.lineTo(x - 4 - (i % 4), y + (heavy ? 34 : 13));
     }
     c.stroke();
     if (!noFog || sweep > 0) {
+      wet.save();
+      wet.beginPath();
+      wet.rect(inset, 0, 1440 - 2 * inset, 840);
+      wet.clip();
       wet.globalCompositeOperation = "source-over";
       wet.drawImage(fog.canvas, 0, 0);
       for (const d of drips) {
         d.y = (d.y + dt * d.v * (heavy ? 1 : 0.36)) % 858;
+        if (d.x < inset - 10 || d.x > 1450 - inset) continue;
         const x = d.x + Math.sin(d.y * 0.04) * 2;
         line(
           wet,
@@ -710,6 +750,7 @@
         wet.fillRect(0, 0, 1440 * (1 - sweep), 840);
         sweep = quiet() ? 0 : Math.max(0, sweep - dt * 1.55);
       }
+      wet.restore();
       c.globalAlpha = heavy ? 1 : 0.77;
       c.drawImage(wet.canvas, 0, 0);
       c.globalAlpha = 1;
@@ -766,8 +807,7 @@
   );
 
   // A lake reflects the same village, hills and lanterns painted above it.
-  const landscape = surface(1440, 590),
-    skyFrame = surface(1440, 590);
+  let landscape, skyFrame;
   const lake = $("#lanterns"),
     lights = [],
     flares = [],
@@ -905,8 +945,10 @@
     }
     if (flares.length > 680) flares.splice(0, flares.length - 680);
   }
-  const lakePaint = stage("#lake", 1440, 840, (c, t, dt) => {
+  const lakePaint = stage("#lake", 1440, 840, (c, t, dt, inset) => {
     if (!painted) {
+      landscape = surface(1440, 590);
+      skyFrame = surface(1440, 590);
       lakeBackdrop();
       for (let i = 0; i < 85; i++) {
         const x = r() * 1440;
@@ -954,6 +996,7 @@
         l.y = 636;
         l.x = r() * 1440;
       }
+      if (l.x < inset - 112 || l.x > 1552 - inset) continue;
       // Keep a clear opening around the title as the lanterns rise.
       p.globalAlpha = 1 - 0.86 * clamp((260 - l.y) / 66) * clamp((430 - Math.abs(l.x - 720)) / 84);
       lantern(p, l, t);
@@ -1018,13 +1061,6 @@
   };
 
   // The illustrative street plan is drawn once. Only the traffic, ink and ride move.
-  const atlas = $("#atlas"),
-    plan = document.createElement("canvas");
-  plan.width = 1275;
-  plan.height = 1020;
-  const city = plan.getContext("2d"),
-    rng = random(196);
-  city.scale(1.5, 1.5);
   function line(c, points, color, width) {
     c.strokeStyle = color;
     c.lineWidth = width;
@@ -1032,203 +1068,213 @@
     points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.stroke();
   }
-  city.fillStyle = "#253735";
-  city.fillRect(0, 0, 850, 680);
-  city.save();
-  city.translate(285, 245);
-  city.rotate(-0.38);
-  for (let i = -8; i < 11; i++)
-    for (let j = -8; j < 10; j++) {
-      const park = rng() > 0.9,
-        x = i * 94 + 3,
-        y = j * 70 + 3;
-      city.fillStyle = park ? "#244f3a" : "#162725";
-      city.beginPath();
-      city.roundRect(x, y, 88, 64, 6);
-      city.fill();
-      for (let k = 0; k < 15; k++) {
-        const px = x + 6 + rng() * 67,
-          py = y + 7 + rng() * 42;
-        if (park) circle(city, px, py, rng() * 6, "#386348");
-        else {
-          city.fillStyle = k % 4 ? "#1b2e2d" : "#213533";
-          city.fillRect(px, py, 8 + rng() * 7, 9 + rng() * 6);
+  near("#routes", () => {
+    const atlas = $("#atlas"),
+      plan = document.createElement("canvas");
+    plan.width = 1275;
+    plan.height = 1020;
+    const city = plan.getContext("2d"),
+      rng = random(196);
+    city.scale(1.5, 1.5);
+    city.fillStyle = "#253735";
+    city.fillRect(0, 0, 850, 680);
+    city.save();
+    city.translate(285, 245);
+    city.rotate(-0.38);
+    for (let i = -8; i < 11; i++)
+      for (let j = -8; j < 10; j++) {
+        const park = rng() > 0.9,
+          x = i * 94 + 3,
+          y = j * 70 + 3;
+        city.fillStyle = park ? "#244f3a" : "#162725";
+        city.beginPath();
+        city.roundRect(x, y, 88, 64, 6);
+        city.fill();
+        for (let k = 0; k < 15; k++) {
+          const px = x + 6 + rng() * 67,
+            py = y + 7 + rng() * 42;
+          if (park) circle(city, px, py, rng() * 6, "#386348");
+          else {
+            city.fillStyle = k % 4 ? "#1b2e2d" : "#213533";
+            city.fillRect(px, py, 8 + rng() * 7, 9 + rng() * 6);
+          }
         }
       }
-    }
-  city.restore();
-  const river = [];
-  for (let i = -20; i < 100; i++) river.push([560 + 85 * Math.sin(i * 0.071) + 38 * Math.sin(i * 0.035), i * 10]);
-  line(city, river, "#355257", 85);
-  line(city, river, "#0b2631", 79);
-  const roads = [
-    [
-      [0, 476],
-      [820, 138],
-    ],
-    [
-      [110, 680],
-      [230, 450],
-      [510, 380],
-      [850, 445],
-    ],
-    [
-      [240, 0],
-      [310, 137],
-      [277, 323],
-      [416, 680],
-    ],
-    [
-      [0, 120],
-      [340, 162],
-      [850, 72],
-    ],
-  ];
-  roads.forEach((r) => {
-    line(city, r, "#101d1c", 18);
-    line(city, r, "#42534e", 11);
-    line(city, r, "#75816b", 1);
-  });
-  const home = [128, 423],
-    stops = [
-      ["Market", 427, 146],
-      ["Station", 726, 426],
-      ["Park", 691, 204],
+    city.restore();
+    const river = [];
+    for (let i = -20; i < 100; i++) river.push([560 + 85 * Math.sin(i * 0.071) + 38 * Math.sin(i * 0.035), i * 10]);
+    line(city, river, "#355257", 85);
+    line(city, river, "#0b2631", 79);
+    const roads = [
+      [
+        [0, 476],
+        [820, 138],
+      ],
+      [
+        [110, 680],
+        [230, 450],
+        [510, 380],
+        [850, 445],
+      ],
+      [
+        [240, 0],
+        [310, 137],
+        [277, 323],
+        [416, 680],
+      ],
+      [
+        [0, 120],
+        [340, 162],
+        [850, 72],
+      ],
     ];
-  const routes = [
-    [home, [277, 361], [277, 323], [310, 137], [427, 146]],
-    [home, [277, 361], [310, 430], [510, 380], [726, 426]],
-    [home, [277, 361], [615, 222], [650, 232], [691, 204]],
-  ];
-  const stopButtons = all(".stops button");
-  let route = routes[0],
-    lengths = [],
-    travel = 0,
-    drawing = false,
-    custom = false;
-  function measure() {
-    lengths = [0];
-    for (let i = 1; i < route.length; i++) {
-      lengths.push(lengths[i - 1] + Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]));
-    }
-    travel = 0;
-  }
-  measure();
-  function badge(c, label, x, y, selected) {
-    c.font = "600 19px DM, sans-serif";
-    const w = c.measureText(label).width + 34;
-    const a = clamp(x - w / 2, 6, 844 - w),
-      b = y > 70 ? y - 62 : y + 20;
-    c.fillStyle = selected ? "#d0ff55" : "#f6f5ed";
-    c.beginPath();
-    c.roundRect(a, b, w, 38, 19);
-    c.fill();
-    c.fillStyle = "#101b19";
-    c.fillText(label, a + 17, b + 25);
-    circle(c, x, y, 12, "#0a1513");
-    circle(c, x, y, 7, selected ? "#d0ff55" : "#fafafa");
-  }
-  const mapFrame = stage("#atlas", 850, 680, (c, t, dt) => {
-    c.drawImage(plan, 0, 0, 850, 680);
-    for (let j = 0; j < 52; j++) {
-      const road = roads[j % roads.length];
-      const part = (j * 0.347 + t * 0.045) % (road.length - 1);
-      const i = Math.floor(part),
-        a = road[i],
-        b = road[i + 1];
-      circle(
-        c,
-        a[0] + (b[0] - a[0]) * (part - i),
-        a[1] + (b[1] - a[1]) * (part - i),
-        2,
-        j % 2 ? "#ffaf56" : "#a5e9df",
-      );
-    }
-    c.lineJoin = c.lineCap = "round";
-    line(c, route, "#081410", 13);
-    line(c, route, "#d0ff55", 6);
-    if (!custom) {
-      badge(c, "Home", ...home, false);
-      stops.forEach(([name, x, y], i) => badge(c, name, x, y, route === routes[i]));
-    } else {
-      circle(c, ...route[0], 10, "#ffffff");
-      circle(c, ...route.at(-1), 11, "#d0ff55");
-    }
-    if (!drawing) {
-      const total = lengths.at(-1);
-      travel = quiet() ? total : (travel + dt * 185) % (total + 260);
-      const at = Math.min(total, travel);
-      const i = Math.max(
-        1,
-        lengths.findIndex((n) => n >= at),
-      );
-      const a = route[i - 1],
-        b = route[i],
-        u = (at - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
-      const x = a[0] + (b[0] - a[0]) * u,
-        y = a[1] + (b[1] - a[1]) * u;
-      glow(c, x, y, 56, "#baff39");
-      c.save();
-      c.translate(x, y);
-      c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
-      circle(c, 0, 0, 19, "#111e17");
-      circle(c, 0, 0, 16, "#d0ff55");
-      c.fillStyle = "#111e17";
-      c.beginPath();
-      c.moveTo(10, 0);
-      c.lineTo(-8, -8);
-      c.lineTo(-4, 0);
-      c.lineTo(-8, 8);
-      c.fill();
-      c.restore();
-    }
-  });
-  function selectRoute(index) {
-    custom = index < 0;
-    if (!custom) route = routes[index];
-    stopButtons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
-    $("#trip").textContent = custom ? "Your own route" : "Home to " + stops[index][0];
-    measure();
-    mapFrame();
-  }
-  stopButtons.forEach((b, i) => (b.onclick = () => selectRoute(i)));
-  $("#replay").onclick = () => {
-    travel = 0;
-    mapFrame();
-  };
-  function mapPoint(e) {
-    const [x, y] = xy(e, atlas, 850, 680);
-    return [clamp(x, 20, 830), clamp(y, 20, 530)];
-  }
-  atlas.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    drawing = true;
-    atlas.setPointerCapture(e.pointerId);
-    route = [mapPoint(e)];
-    custom = true;
-    mapFrame();
-  };
-  atlas.onpointermove = (e) => {
-    if (!drawing || !e.isPrimary) return;
-    const p = mapPoint(e),
-      last = route.at(-1);
-    if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 4 && route.length < 2500) route.push(p);
-    mapFrame();
-  };
-  atlas.onlostpointercapture = (e) => {
-    if (!drawing || !e.isPrimary) return;
-    drawing = false;
-    if (route.length < 3) {
-      const [x, y] = route[0];
-      const stop = stops.findIndex(([, a, b]) => Math.abs(x - a) < 67 && y > b - 74 && y < b + 26);
-      if (stop >= 0) {
-        selectRoute(stop);
-        return;
+    roads.forEach((r) => {
+      line(city, r, "#101d1c", 18);
+      line(city, r, "#42534e", 11);
+      line(city, r, "#75816b", 1);
+    });
+    const home = [128, 423],
+      stops = [
+        ["Market", 427, 146],
+        ["Station", 726, 426],
+        ["Park", 691, 204],
+      ];
+    const routes = [
+      [home, [277, 361], [277, 323], [310, 137], [427, 146]],
+      [home, [277, 361], [310, 430], [510, 380], [726, 426]],
+      [home, [277, 361], [615, 222], [650, 232], [691, 204]],
+    ];
+    const stopButtons = all(".stops button");
+    let route = routes[0],
+      lengths = [],
+      travel = 0,
+      drawing = false,
+      custom = false;
+    function measure() {
+      lengths = [0];
+      for (let i = 1; i < route.length; i++) {
+        lengths.push(lengths[i - 1] + Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]));
       }
-      route = [home, [x, y]];
+      travel = 0;
     }
-    selectRoute(-1);
-  };
+    measure();
+    function badge(c, label, x, y, selected) {
+      c.font = "600 19px DM, sans-serif";
+      const w = c.measureText(label).width + 34;
+      const a = clamp(x - w / 2, 6, 844 - w),
+        b = y > 70 ? y - 62 : y + 20;
+      c.fillStyle = selected ? "#d0ff55" : "#f6f5ed";
+      c.beginPath();
+      c.roundRect(a, b, w, 38, 19);
+      c.fill();
+      c.fillStyle = "#101b19";
+      c.fillText(label, a + 17, b + 25);
+      circle(c, x, y, 12, "#0a1513");
+      circle(c, x, y, 7, selected ? "#d0ff55" : "#fafafa");
+    }
+    const mapFrame = stage("#atlas", 850, 680, (c, t, dt) => {
+      c.drawImage(plan, 0, 0, 850, 680);
+      for (let j = 0; j < 52; j++) {
+        const road = roads[j % roads.length];
+        const part = (j * 0.347 + t * 0.045) % (road.length - 1);
+        const i = Math.floor(part),
+          a = road[i],
+          b = road[i + 1];
+        circle(
+          c,
+          a[0] + (b[0] - a[0]) * (part - i),
+          a[1] + (b[1] - a[1]) * (part - i),
+          2,
+          j % 2 ? "#ffaf56" : "#a5e9df",
+        );
+      }
+      c.lineJoin = c.lineCap = "round";
+      line(c, route, "#081410", 13);
+      line(c, route, "#d0ff55", 6);
+      if (!custom) {
+        badge(c, "Home", ...home, false);
+        stops.forEach(([name, x, y], i) => badge(c, name, x, y, route === routes[i]));
+      } else {
+        circle(c, ...route[0], 10, "#ffffff");
+        circle(c, ...route.at(-1), 11, "#d0ff55");
+      }
+      if (!drawing) {
+        const total = lengths.at(-1);
+        travel = quiet() ? total : (travel + dt * 185) % (total + 260);
+        const at = Math.min(total, travel);
+        const i = Math.max(
+          1,
+          lengths.findIndex((n) => n >= at),
+        );
+        const a = route[i - 1],
+          b = route[i],
+          u = (at - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
+        const x = a[0] + (b[0] - a[0]) * u,
+          y = a[1] + (b[1] - a[1]) * u;
+        glow(c, x, y, 56, "#baff39");
+        c.save();
+        c.translate(x, y);
+        c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
+        circle(c, 0, 0, 19, "#111e17");
+        circle(c, 0, 0, 16, "#d0ff55");
+        c.fillStyle = "#111e17";
+        c.beginPath();
+        c.moveTo(10, 0);
+        c.lineTo(-8, -8);
+        c.lineTo(-4, 0);
+        c.lineTo(-8, 8);
+        c.fill();
+        c.restore();
+      }
+    });
+    function selectRoute(index) {
+      custom = index < 0;
+      if (!custom) route = routes[index];
+      stopButtons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+      $("#trip").textContent = custom ? "Your own route" : "Home to " + stops[index][0];
+      measure();
+      mapFrame();
+    }
+    stopButtons.forEach((b, i) => (b.onclick = () => selectRoute(i)));
+    $("#replay").onclick = () => {
+      travel = 0;
+      mapFrame();
+    };
+    function mapPoint(e) {
+      const [x, y] = xy(e, atlas, 850, 680);
+      return [clamp(x, 20, 830), clamp(y, 20, 530)];
+    }
+    atlas.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drawing = true;
+      atlas.setPointerCapture(e.pointerId);
+      route = [mapPoint(e)];
+      custom = true;
+      mapFrame();
+    };
+    atlas.onpointermove = (e) => {
+      if (!drawing || !e.isPrimary) return;
+      const p = mapPoint(e),
+        last = route.at(-1);
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 4 && route.length < 2500) route.push(p);
+      mapFrame();
+    };
+    atlas.onlostpointercapture = (e) => {
+      if (!drawing || !e.isPrimary) return;
+      drawing = false;
+      if (route.length < 3) {
+        const [x, y] = route[0];
+        const stop = stops.findIndex(([, a, b]) => Math.abs(x - a) < 67 && y > b - 74 && y < b + 26);
+        if (stop >= 0) {
+          selectRoute(stop);
+          return;
+        }
+        route = [home, [x, y]];
+      }
+      selectRoute(-1);
+    };
+
+  });
 
   // A deck of photographic prints with direct manipulation and keyboard controls.
   const deck = $(".prints"),
@@ -1307,15 +1353,17 @@
   const signal = $("#signal"),
     dust = [],
     pointer = { x: 0, y: 0, life: 0 };
+  let settling = 0;
   const scatterFrame = stage("#particles", 1440, 648, (c, t, dt) => {
     c.clearRect(0, 0, 1440, 648);
+    settling = Math.max(0, settling - dt);
     const damping = Math.exp(-dt * 6);
     pointer.life = Math.max(0, pointer.life - dt * 2.8);
-    const still = quiet();
+    const still = quiet() || !settling;
     for (const p of dust) {
       const dx = p.x - pointer.x,
         dy = p.y - pointer.y,
-        d = Math.hypot(dx, dy) || 1;
+        d = pointer.life ? Math.sqrt(dx * dx + dy * dy) || 1 : 166;
       const push = Math.max(0, 1 - d / 165) * pointer.life;
       if (still) {
         p.x = p.a;
@@ -1332,8 +1380,9 @@
       c.fillRect(p.x, p.y, p.size, p.size);
     }
     c.globalAlpha = 1;
+    return !still;
   });
-  document.fonts.ready.then(() => {
+  near("#signal", () => document.fonts.ready.then(() => {
     const sheet = document.createElement("canvas");
     sheet.width = 1440;
     sheet.height = 648;
@@ -1360,15 +1409,17 @@
         });
       }
     scatterFrame();
-  });
+  }));
   function repel(e) {
     [pointer.x, pointer.y] = xy(e, $("#particles"), 1440, 648);
+    settling = 2.6;
     pointer.life = 1;
     scatterFrame();
   }
   signal.onpointermove = repel;
   signal.onpointerdown = repel;
   $("#scatter").onclick = () => {
+    settling = 3;
     const still = quiet();
     for (const p of dust) {
       const a = Math.random() * Math.PI * 2,
@@ -1432,6 +1483,21 @@
       }
     }
     const stops = [[0,3],[0,1],[1,1],[1,-1],[-1,-1],[-1,-4]].map(p => point(...p));
+    // Bake the stationary gradient and glow into the city texture once.
+    city.save();
+    const fade = city.createLinearGradient(0,0,1440,0);
+    fade.addColorStop(0,"#050b12");
+    fade.addColorStop(.32,"#050b12f7");
+    fade.addColorStop(.54,"#050b1233");
+    fade.addColorStop(1,"#050b120f");
+    city.fillStyle = fade;
+    city.fillRect(0,0,1440,900);
+    city.lineJoin = city.lineCap = "round";
+    city.shadowColor = "#baff39";
+    city.shadowBlur = 24;
+    line(city,stops,"#baff3966",10);
+    line(city,stops,"#d0ff55",4);
+    city.restore();
     const lengths = [0,2,3,5,7,10];
     const distance = $("#distance");
     const follow = $("#follow"), status = $(".pickup-status");
@@ -1459,19 +1525,14 @@
       for (let n = 0; n < 125; n++) {
         const u = ((n * 3.642 + t * .38) % 20) - 10, v = n % 14 - 7;
         const [x,y] = n % 3 ? point(v,-u) : point(u,v);
+        if (x < 485 || x > 1445 || y < -4 || y > 904) continue;
+        c.globalAlpha = clamp((x - 485) / 290);
         c.fillStyle = n % 3 ? "#ff925c" : "#80c4ff";
         c.beginPath();
         c.ellipse(x,y,4,1,n % 3 ? -.47 : .47,0,Math.PI*2);
         c.fill();
       }
       c.restore();
-      const fade = c.createLinearGradient(0,0,1440,0);
-      fade.addColorStop(0,"#050b12");
-      fade.addColorStop(.32,"#050b12f7");
-      fade.addColorStop(.54,"#050b1233");
-      fade.addColorStop(1,"#050b120f");
-      c.fillStyle = fade;
-      c.fillRect(0,0,1440,900);
       const d = progress * 10;
       const i = lengths.findIndex(n => n >= d && n > 0);
       const [ax,ay] = stops[i-1], [bx,by] = stops[i];
@@ -1479,19 +1540,7 @@
       const x = ax+(bx-ax)*f, y = ay+(by-ay)*f;
       c.save();
       c.lineJoin = c.lineCap = "round";
-      function road(path, color, width) {
-        c.beginPath();
-        path.forEach(p => c.lineTo(...p));
-        c.strokeStyle = color;
-        c.lineWidth = width;
-        c.stroke();
-      }
-      c.shadowColor = "#baff39";
-      c.shadowBlur = 18;
-      road(stops,"#baff3966",10);
-      road(stops,"#d0ff55",4);
-      c.shadowBlur = 0;
-      road([...stops.slice(0,i),[x,y]],"#efffce",5);
+      if (progress) line(c,[...stops.slice(0,i),[x,y]],"#efffce",5);
       const [px,py] = stops[5];
       function circle(cx,cy,r,color) {
         c.fillStyle = color;
@@ -1555,5 +1604,5 @@
       paintPickup();
     };
   }
-  nightPickup();
+  near("#partners", nightPickup);
 })();

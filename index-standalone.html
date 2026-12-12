@@ -10,6 +10,7 @@
       content="Book a bike, auto or taxi with TREVGO. Sign up to hear when rides launch in your city."
     />
     <title>TREVGO — Bike, auto and taxi rides</title>
+    <link rel="preload" href="assets/fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <style>
 @font-face {
@@ -1477,6 +1478,118 @@ body { font-kerning: normal; font-optical-sizing: auto }
   .subpage-hero h1 { font-size: clamp(42px,12vw,64px) }
   .subpage-hero { padding-top: 104px }
 }
+
+/* Light-catching edges and a dark fallback for browsers without background blur. */
+.view-switch, .footer-links > div > button { display: none }
+.view-switch svg, .mobile-nav svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (max-device-width:1024px) and (pointer:coarse), (max-width:900px) {
+  .view-switch { display: inline-flex }
+}
+.wide-view .view-switch { display: inline-flex }
+.site-header .view-switch {
+  align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 13px;
+  font-size: 13px; font-weight: 600; letter-spacing: -.015em; border-radius: 30px;
+  color: white; background: #15202abb; border: 1px solid #ffffff42;
+  box-shadow: inset 0 1px #ffffff2e; backdrop-filter: blur(14px);
+}
+.site-header .view-switch:hover { background: #ffffff38 }
+.site-header .view-switch svg { color: var(--lime) }
+.wide-view .view-switch { order: 2; height: 50px; font-size: 18px; padding-inline: 21px }
+.wide-view .view-switch svg { width: 22px; height: 22px }
+.footer-group { display: flex; flex-direction: column; gap: 12px }
+.footer-note small { color: #a2ab9c }
+.footer-links > div > span { color: #d8dfcb; font-weight: 550 }
+.footer-links .footer-note > span { display: none }
+.site-footer { background: radial-gradient(ellipse at 15% 0,#20302588,transparent 60%),#0b100e }
+.site-footer .footer-top { letter-spacing: .02em; padding: 11px 14px; border-radius: 30px; border: 1px solid #ffffff30; background: #ffffff08 }
+@media (max-width: 900px) {
+  .site-header .view-switch { margin-left: auto; margin-right: 9px }
+  .site-header .menu-toggle { background: #141b2185; border-color: #ffffff42; box-shadow: inset 0 1px #ffffff30 }
+  .site-header .menu-toggle[aria-expanded=true] { color: var(--ink); background: var(--lime) }
+  .site-header:has(.menu-toggle[aria-expanded=true]) { background: #09100dbd !important; backdrop-filter: blur(18px) }
+  .mobile-nav {
+    top: 78px; left: auto; right: 4vw; width: min(92vw,390px); max-height: calc(100dvh - 96px);
+    padding: 10px; transform: translateY(-10px) scale(.97); transform-origin: top right;
+    transition: opacity .22s, transform .32s var(--ease), visibility 0s .22s;
+    pointer-events: none;
+    opacity: 0; overscroll-behavior: contain;
+  }
+  .mobile-nav.is-open { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s }
+  .mobile-nav a {
+    padding: 0 15px; min-height: 62px; border: 0; display: flex; align-items: center;
+    gap: 15px; font-size: 19px; font-weight: 520; letter-spacing: -.025em; border-radius: 18px;
+  }
+  .mobile-nav a svg { width: 22px; height: 22px; color: var(--lime) }
+  .mobile-nav a:last-child { background: #ceff5517; color: var(--lime); box-shadow: inset 0 0 0 1px #dcff8838 }
+  .mobile-nav a:is(:hover,:focus-visible,:active) { background: #ffffff23 }
+}
+.mobile-nav, .home .site-header #reel {
+  color: #fff; text-shadow: 0 1px 6px #0005;
+  background: radial-gradient(ellipse 220px 140px at var(--glint,12% 0%),#ffffff1e,transparent),
+    linear-gradient(130deg,#ffffff12,transparent 44%,#d2e7ff0a), #10191ff2;
+  border: 1px solid #ffffff40; border-radius: 27px;
+  box-shadow: 0 20px 50px #02061055, inset 0 1px 1px #ffffff50, inset 0 -1px 1px #ffffff21;
+}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  .mobile-nav, .home .site-header #reel {
+    background-color: #091219ad;
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+  }
+}
+.mobile-nav a:after, .home #reel a:after {
+  content: ""; width: 8px; height: 8px; border-right: 1.5px solid; border-top: 1.5px solid;
+  transform: rotate(45deg); margin-left: auto; opacity: .74;
+}
+@media (max-width: 560px) {
+  .site-footer .footer-main { border-bottom: 0; padding-bottom: 16px }
+  .site-footer .footer-links { padding-top: 6px; grid-template-columns: 1fr; gap: 9px }
+  .site-footer .footer-links > div:not(.footer-note) { gap: 0; border-radius: 18px; background: linear-gradient(120deg,#ffffff0d,#ffffff03); border: 1px solid #ffffff23 }
+  .footer-links > div:has(button) > span { display: none }
+  .footer-links > div > button {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    font-size: 17px; font-weight: 540; padding: 14px 18px; letter-spacing: -.02em;
+  }
+  .footer-links button:after { content: "+"; font-size: 22px; line-height: 1; color: var(--lime); transition: transform .28s }
+  .footer-links button[aria-expanded=true]:after { transform: rotate(45deg) }
+  .footer-links button[aria-expanded=false] + .footer-group { display: none }
+  .footer-group { gap: 0; width: 100%; padding: 0 18px 12px }
+  .footer-group a { font-size: 15px; padding: 11px 0; color: #e1e7df }
+  .footer-note { margin-top: 13px }
+  .footer-note p { max-width: none }
+  .footer-note small { font-size: 12px; margin: 0 }
+  .site-footer .footer-top { font-size: 11px; padding: 10px }
+}
+
+/* Carry the same light and dark surfaces through the secondary pages. */
+.subpage main::after {
+  content:""; display:block; height:clamp(78px,9vw,140px);
+  background: linear-gradient(var(--paper),#b9c0ad 32%,#37423b 73%,#0b100e);
+}
+.subpage-hero { overflow: visible; isolation: isolate; background: var(--ink); margin-bottom: clamp(78px,9vw,140px) }
+.subpage-hero:after {
+  inset: 0; width: 100%; height: 100%; box-shadow: none; border: none; border-radius: 0; z-index: -1;
+  background: repeating-radial-gradient(circle at 90% 40%,transparent 0 62px,#d0ff5512 63px,transparent 64px),
+    radial-gradient(ellipse at 82% 40%,#273424,transparent 59%);
+  mask-image: linear-gradient(transparent,black 23%,black 68%,transparent);
+}
+.subpage-hero:before {
+  content:""; position:absolute; inset:100% 0 auto; pointer-events:none; height: clamp(78px,9vw,140px);
+  background: linear-gradient(var(--ink),#414d46 30%,#ced3bf 76%,var(--paper));
+}
+.subpage .ride-page-photo, .subpage .contact-card { border-radius: 25px }
+.subpage .ride-page-photo-label {
+  padding: 10px 16px; border: 1px solid #ffffff52; background: #111b1cb0;
+  border-radius: 24px; backdrop-filter: blur(16px); font-weight: 550;
+}
+.subpage .ride-page-row { border: 0 }
+.subpage .subpage-cta { background: linear-gradient(var(--paper),#e3f4b0 25%,#e3f4b0 75%,var(--paper)) }
+.subpage .contact-card { background: linear-gradient(145deg,#ffffffc9,#e5e9dcb0); border: 1px solid #ffffffc7; box-shadow: 0 16px 44px #1323190e }
+.subpage .contact-form :is(input,textarea,select) { border-radius: 14px }
+.scroll-progress span { transform-origin: left; transform: scaleX(0) }
 </style>
     <style>/* Each interactive spread uses the same desktop artboard as the homepage. */
 .hero,
@@ -2308,7 +2421,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
   #partners { height: auto; padding: 52px var(--page) 26px; display: flex; flex-direction: column }
   .dispatch, .pickup-info { position: relative; inset: auto; transform: none }
   .dispatch .line-link { margin-top: 12px }
-  #pickup { position: relative; order: 1; inset: auto; width: 180vw; height: 112.5vw; margin: -9vw 0 -19vw -81vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
+  #pickup { position: relative; order: 1; inset: auto; width: 100vw; height: 112.5vw; margin: -9vw 0 -19vw -6vw; flex: none; mask-image: linear-gradient(transparent 2%,black 14%,black 75%,transparent 96%) }
   .pickup-info { order: 2; font-size: 15px; padding: 14px; border-radius: 14px }
   #signal { height: max(330px,72vw) }
   #particles { height: 45vw; top: 50%; transform: translateY(-50%) }
@@ -2339,6 +2452,122 @@ body { font-kerning: normal; font-optical-sizing: auto }
   .ride-tabs img { height: 60px }
   .home .cinema { min-height: 650px }
 }
+
+/* Keep touch controls readable against moving pictures. */
+.home .site-header.is-scrolled {
+  background: linear-gradient(#09110fdd,#09110fb3);
+  -webkit-backdrop-filter: blur(21px) saturate(145%);
+  backdrop-filter: blur(21px) saturate(145%);
+}
+.home .site-header #reel { width: min(310px,91vw); padding: 9px; overscroll-behavior: contain }
+.home #reel a { font-size: 16px; font-weight: 510; letter-spacing: -.013em; padding: 13px 16px; gap: 16px }
+.home #reel a small { font-variant-numeric: tabular-nums; font-size: 12px }
+.home #reel a[aria-current] { background: #d9ff771c; color: var(--lime) }
+.home :is(.sky-pick,.cinema-btn:not(#release),.drive-pause,.tunnel,.boost,.pickup-info,.map-panel,.controls button,.film button,#scatter) {
+  background: linear-gradient(145deg,#ffffff19,transparent 60%),#0c14229c;
+  border: 1px solid #ffffff40;
+  box-shadow: inset 0 1px 1px #ffffff32, 0 5px 18px #0002;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.home .boost[aria-pressed=true], .home .tunnel[aria-pressed=true],
+.home :is(.controls button,.film button,#scatter):hover { background: var(--lime); color: var(--ink) }
+@media (max-width:900px) {
+  .home .site-header { padding-inline: 4vw; gap: 8px }
+  .home .desktop-nav { margin: 0 0 0 auto }
+  .home .site-header .view-switch { margin: 0; padding-inline: 10px }
+  .home .reel-toggle { gap: 5px; font-size: 14px }
+  .home .site-header .wordmark { font-size: clamp(17px,5.1vw,23px) }
+  .home .wordmark:before { width: 1em; margin-right: 5px }
+  .home .site-header #reel { left: auto !important; right: 4vw; top: 74px; max-height: calc(100dvh - 90px) }
+}
+@media (max-width:375px) {
+  .home .site-header { gap: 6px; padding-inline: 3vw }
+  .home .view-switch svg { display: none }
+  .home .site-header .view-switch { font-size: 12px; padding-inline: 9px }
+  .home .reel-toggle { font-size: 13px }
+}
+
+/* Each fade overlaps real imagery. The opaque center hides the join while
+   a transparent tail lets the next photograph or canvas come into focus. */
+.home .blend {
+  --depth: clamp(52px,6vw,106px);
+  --before: 24px;
+  --after: 34px;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  height: var(--depth);
+  background: linear-gradient(to bottom,var(--from),var(--to));
+}
+.blend::before, .blend::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+.blend::before {
+  bottom: calc(100% - 1px);
+  height: var(--before);
+  background: linear-gradient(to top,var(--from) 2%,transparent);
+}
+.blend::after {
+  top: calc(100% - 1px);
+  height: var(--after);
+  background: linear-gradient(var(--to) 2%, transparent);
+}
+.home :is(.blend-dawn,.blend-dusk,.blend-mist,.blend-film) {
+  --depth: clamp(105px,11vw,176px);
+  background:
+    radial-gradient(ellipse 65% 48% at 86% 46%,var(--tint,#b2df8729),transparent),
+    radial-gradient(ellipse 54% 48% at 8% 52%,#5885ac38,transparent),
+    linear-gradient(to bottom,var(--from),color-mix(in srgb,var(--from) 85%,var(--to)) 23%,
+    color-mix(in srgb,var(--from) 15%,var(--to)) 77%,var(--to));
+}
+.home .blend-road { --depth: 16px; --before: 13px; --after: 30px }
+.home .blend-rain { --after: min(8vw,60px) }
+.home .blend-film { --after: clamp(100px,14vw,240px) }
+.home .blend-pickup { --before: 28px; --after: 42px }
+.home .blend-end { --depth: 20px; --after: 55px }
+.home .blend-night { --after: 45px }
+.home .blend-stars { --before: 30px }
+.home .blend-mist { --after: 35px }
+.home .site-header.is-scrolled {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.home .site-header.is-scrolled:before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(#09110fdd,#09110fb3);
+  -webkit-backdrop-filter: blur(21px) saturate(145%); backdrop-filter: blur(21px) saturate(145%);
+}
+@media (max-width:760px) {
+  .home .blend { --depth: 36px }
+  .home :is(.blend-dawn,.blend-dusk,.blend-mist,.blend-film) { --depth: 96px }
+  .home .blend-road { --depth: 10px; --before: 12px }
+  .home .blend-end { --depth: 8px; --after: 32px }
+  .home .blend-rain { --after: 50px }
+  .home .blend-film { --after: 115px }
+  .home .blend-pickup { --before: 21px }
+  .home .blend-mist, .home .blend-stars { --before: 23px }
+}
+
+.home .blend-mist { --tint:#fea56847 }
+.home .blend-dawn { --tint:#ffb85733 }
+.home .blend-film { --tint:#d9c8934a }
+@media (min-width:901px) and (max-width:1100px) {
+  .site-header:has(.view-switch) .header-cta { display:none }
+  .site-header .desktop-nav { align-items:center }
+}
+
+/* Preserve the artwork's aspect ratio via the canvas transform on phones. */
+@media (max-width:760px) {
+  #highway, .cinema canvas { width:100%; aspect-ratio:auto; transform:none; left:0 }
+  .home .site-header.is-scrolled:before { backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+  .home :is(.sky-pick,.cinema-btn:not(#release),.drive-pause,.tunnel,.boost,.pickup-info,.map-panel,.controls button,.film button,#scatter) {
+    backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  }
+}
+.home .offscreen :is(.shot,.spark,.beam,.dot,.scroll-link span,.down-drive svg),
+.home .offscreen .cinema-bottom p:before { animation-play-state:paused }
 </style>
   </head>
   <body class="home">
@@ -2409,6 +2638,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           ></a>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-road" style="--from:#090c19;--to:#090f0c"></div>
 
       <section class="hero" id="city" aria-label="TREVGO introduction">
         <div class="panorama" aria-hidden="true">
@@ -2523,6 +2753,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           </div>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-dawn" style="--from:#090f0c;--to:#f6f5ed"></div>
 
       <section id="experience" class="experience">
         <div class="intro reveal">
@@ -2580,13 +2811,13 @@ body { font-kerning: normal; font-optical-sizing: auto }
               <strong>Choose your ride</strong>
               <div class="options">
                 <button data-ride="bike" aria-pressed="false">
-                  <img src="assets/city-bike.webp" alt="" />Bike
+                  <img loading="lazy" decoding="async" src="assets/city-bike.webp" alt="" />Bike
                 </button>
                 <button data-ride="auto" aria-pressed="false">
-                  <img src="assets/city-auto.webp" alt="" />Auto
+                  <img loading="lazy" decoding="async" src="assets/city-auto.webp" alt="" />Auto
                 </button>
                 <button data-ride="taxi" aria-pressed="true">
-                  <img src="assets/yellow-taxi.webp" alt="" />Taxi
+                  <img loading="lazy" decoding="async" src="assets/yellow-taxi.webp" alt="" />Taxi
                 </button>
               </div>
               <a href="#ride-explorer">Explore Taxi ↗</a>
@@ -2595,6 +2826,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <small>App concept · Preview only</small>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-dusk" style="--from:#f6f5ed;--to:#101b1a"></div>
 
       <section id="routes" aria-label="Interactive route sketch">
         <div class="route-intro reveal">
@@ -2621,6 +2853,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <small>Illustrative map</small>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-street" style="--from:#101b1a;--to:#060c13"></div>
 
       <section id="ride-explorer" class="rides" aria-label="On the road">
         <div class="gallery" aria-live="polite">
@@ -2654,19 +2887,20 @@ body { font-kerning: normal; font-optical-sizing: auto }
         </div>
         <div class="ride-tabs" aria-label="Ride options" role="group">
           <button data-ride="bike" aria-pressed="false">
-            <img src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
+            <img loading="lazy" decoding="async" src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
           </button>
           <button data-ride="auto" aria-pressed="false">
-            <img src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
+            <img loading="lazy" decoding="async" src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
           </button>
           <button data-ride="taxi" aria-pressed="true">
-            <img src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
+            <img loading="lazy" decoding="async" src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
           </button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-rain" style="--from:#060c13;--to:#152c3c"></div>
 
       <section class="cinema" id="monsoon" aria-label="Interactive monsoon window">
-        <img class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
+        <img loading="lazy" decoding="async" class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
         <canvas id="glass" aria-hidden="true"></canvas>
         <div class="glass-title">
           <p class="label">04 &nbsp; / &nbsp; Monsoon window</p>
@@ -2680,6 +2914,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <button class="cinema-btn" id="clear-view">Clear glass</button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-mist" style="--from:#080e1c;--to:#f5ecda"></div>
       <section id="postcards" aria-label="Swipe through four city stories">
         <div class="post-top">
           <p class="label">05 &nbsp; / &nbsp; City stories</p>
@@ -2687,19 +2922,19 @@ body { font-kerning: normal; font-optical-sizing: auto }
         </div>
         <div class="prints">
           <figure>
-            <img draggable="false" src="assets/auto-interior.webp" alt="Looking out from the back of an auto" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/auto-interior.webp" alt="Looking out from the back of an auto" />
             <figcaption>06:15 AM &nbsp; / &nbsp; The first ride</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/green-auto.webp" alt="An auto waiting by the trees" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/green-auto.webp" alt="An auto waiting by the trees" />
             <figcaption>12:30 PM &nbsp; / &nbsp; The lunch break</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/rain-auto.webp" alt="An auto in the monsoon" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/rain-auto.webp" alt="An auto in the monsoon" />
             <figcaption>04:45 PM &nbsp; / &nbsp; Monsoon season</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/yellow-taxi.webp" alt="A yellow cab in the evening sun" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/yellow-taxi.webp" alt="A yellow cab in the evening sun" />
             <figcaption>06:20 PM &nbsp; / &nbsp; The ride home</figcaption>
           </figure>
         </div>
@@ -2714,6 +2949,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <span class="post-line"></span>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-film" style="--from:#f5ecda;--to:#354137"></div>
 
       <section id="story" class="film">
         <video
@@ -2731,6 +2967,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <a class="button button-cream" href="safety.html">Our approach to safety <span>↗</span></a>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-pickup" style="--from:#090f0c;--to:#060c13"></div>
       <section id="partners" aria-label="Drive with TREVGO">
         <canvas id="pickup" aria-hidden="true"></canvas>
         <div class="dispatch">
@@ -2743,6 +2980,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
         <div class="pickup-info"><span>Cinema &nbsp; / &nbsp; Gate 2</span><strong id="distance">680 m</strong></div>
         <span class="pickup-status" role="status">Pickup preview</span>
       </section>
+      <div aria-hidden="true" class="blend blend-night" style="--from:#060c13;--to:#080e2b"></div>
       <section class="cinema" id="lanterns" aria-label="Interactive lantern lake">
         <canvas id="lake" aria-hidden="true"></canvas>
         <div class="lake-title">
@@ -2755,11 +2993,13 @@ body { font-kerning: normal; font-optical-sizing: auto }
           <button class="cinema-btn" id="celebrate">Fireworks</button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-stars" style="--from:#090e20;--to:#070e0b"></div>
       <section id="signal" aria-label="Interactive TREVGO particle artwork">
         <p class="label">08 &nbsp; / &nbsp; Touch the letters</p>
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
       </section>
+      <div aria-hidden="true" class="blend blend-end" style="--from:#070e0b;--to:#0b100e"></div>
     </main>
     <footer class="site-footer">
       <div class="footer-main">
@@ -2783,8 +3023,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
         <div class="footer-note">
           <span>Made for the way your day moves.</span>
           <p>
-            We’re getting TREVGO ready for launch. The rides on this site show what we’re working towards; bookings
-            aren’t open yet.
+            Explore the rides we’re planning. Bookings will open when TREVGO launches in your city.
           </p>
           <small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small>
         </div>
@@ -2802,10 +3041,22 @@ body { font-kerning: normal; font-optical-sizing: auto }
   const progress = $("#scrollProgress");
   const updateScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, scrollY/max)) : 0) + ")";
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
   };
-  window.addEventListener("scroll", updateScroll, { passive: true });
+  let progressFrame;
+  function scheduleProgress() {
+    if (!progressFrame) progressFrame = requestAnimationFrame(() => {
+      progressFrame = 0;
+      updateScroll();
+    });
+  }
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleProgress);
+  const playback = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle("offscreen", !entry.isIntersecting));
+  });
+  $$(".home main > section").forEach(section => playback.observe(section));
   updateScroll();
 
   // Mobile navigation
@@ -2823,12 +3074,98 @@ body { font-kerning: normal; font-optical-sizing: auto }
       menuToggle.setAttribute("aria-expanded", String(open));
       menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       mobileNav.classList.toggle("is-open", open);
+      if (open) {
+        mobileNav.scrollTop = 0;
+        if (menuToggle.matches(":focus-visible")) $("a",mobileNav).focus({ preventScroll: true });
+      }
     });
     $$("a", mobileNav).forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
   }
+
+  // A real layout viewport keeps CSS breakpoints and canvas input coordinates in sync.
+  const viewport = $('meta[name="viewport"]');
+  const switcher = document.createElement("button");
+  switcher.className = "view-switch";
+  menuToggle.before(switcher);
+  function layout(wide) {
+    const width = 1280;
+    const scale = Math.min(1, screen.width / width);
+    viewport.content = wide ? "width=" + width + ", initial-scale=" + scale : "width=device-width, initial-scale=1";
+    document.documentElement.classList.toggle("wide-view", wide);
+    const label = wide ? "Mobile" : "Desktop";
+    switcher.setAttribute("aria-label", "Switch to " + label.toLowerCase() + " view");
+    switcher.title = switcher.getAttribute("aria-label");
+    const path = wide ? "M6 2h12v20H6z M11 19h2" : "M2 4h20v13H2z M12 17v3 M8 20h8";
+    switcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>' + label;
+  }
+  let wide = false;
+  try { wide = localStorage.getItem("trevgo-wide") === "1" && screen.width <= 1024; } catch {}
+  layout(wide);
+  switcher.onclick = () => {
+    const chapter = [...document.querySelectorAll("main > section, .site-footer")].find(el => {
+      const box = el.getBoundingClientRect();
+      return box.top <= 90 && box.bottom > 90;
+    });
+    closeMenu();
+    wide = !wide;
+    try { localStorage.setItem("trevgo-wide", wide ? "1" : "0"); } catch {}
+    layout(wide);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (chapter && chapter.id !== "drive") chapter.scrollIntoView({behavior:"instant",block:"start"});
+      else if (chapter) scrollTo({top:0,behavior:"instant"});
+    }));
+  };
+
+  // Use the same links on every page, with visual cues for the five destinations.
+  menuToggle.setAttribute("aria-controls", "mobileNav");
+  mobileNav.setAttribute("aria-label", "Site navigation");
+  const glyphs = [
+    "M6 2h12v20H6z M11 19h2 M10 5h4",
+    "M3 12l2-6h14l2 6v6H3z M3 12h18 M6 15h2 M16 15h2 M5 18v2 M19 18v2",
+    "M4 5l6 7-6 7 M12 5l6 7-6 7",
+    "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M3 11h18 M12 21v-6l-5-4 M12 15l5-4",
+    "M3 5h18v14H3z M3 6l9 7 9-7"
+  ];
+  $$("a", mobileNav).forEach((link,i) => {
+    const title = link.textContent.replace("↗","").trim();
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + glyphs[i] + '"/></svg>';
+    link.append(document.createTextNode(title));
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("focusin", e => {
+    if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+  });
+  mobileNav.addEventListener("keydown", e => {
+    if (e.key === "Escape") menuToggle.focus();
+  });
+  matchMedia("(min-width:901px)").addEventListener("change", closeMenu);
+  for (const panel of [mobileNav, $("#reel")].filter(Boolean)) {
+    panel.addEventListener("pointermove", e => {
+      if (preference.matches || e.pointerType !== "mouse") return;
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty("--glint", (e.clientX-rect.left)+"px "+(e.clientY-rect.top)+"px");
+    });
+  }
+
+  // Footer links remain expanded on wide screens and without JavaScript.
+  $$(".footer-links > div:not(.footer-note)").forEach((group,i) => {
+    const title = $("span",group);
+    const button = document.createElement("button");
+    button.textContent = title.textContent;
+    const links = document.createElement("div");
+    links.id = "footer-group-" + i;
+    links.className = "footer-group";
+    links.append(...$$("a",group));
+    group.append(button,links);
+    button.setAttribute("aria-controls",links.id);
+    button.setAttribute("aria-expanded","false");
+    button.onclick = () => button.setAttribute("aria-expanded",button.getAttribute("aria-expanded") !== "true");
+  });
 
   const hero = $(".hero");
   if (hero && "IntersectionObserver" in window) {
@@ -3040,15 +3377,42 @@ body { font-kerning: normal; font-optical-sizing: auto }
   function random(seed) {
     return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   }
+  // The portrait layout shows the center strip of each landscape scene.
+  const windows = new WeakMap();
+  function near(selector, setup) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      setup();
+    }, {rootMargin:"850px 0px"});
+    observer.observe($(selector));
+  }
   function xy(event, node, w, h) {
     const r = node.getBoundingClientRect();
-    return [((event.clientX - r.left) * w) / r.width, ((event.clientY - r.top) * h) / r.height];
+    const inset = windows.get(node) || 0;
+    return [inset + ((event.clientX - r.left) * (w - 2*inset)) / r.width, ((event.clientY - r.top) * h) / r.height];
   }
 
   // Only animate visible spreads. A paused spread can still repaint after direct input.
   function stage(selector, w, h, render) {
     const node = $(selector),
       ctx = node.getContext("2d");
+    const panorama = ["#highway","#glass","#lake"].includes(selector);
+    let dirty = true, inset = 0;
+    function resize() {
+      const width = node.clientWidth;
+      if (!width || !node.clientHeight) return;
+      const pickup = selector === "#pickup" && compact.matches;
+      const view = pickup ? 800 : panorama && compact.matches ? Math.min(w, h * width / node.clientHeight) : w;
+      inset = pickup ? 600 : (w - view) / 2;
+      windows.set(node, inset);
+      const scale = clamp(width * devicePixelRatio / view, .65, compact.matches ? 1.15 : 1.35);
+      const pixels = Math.round(view * scale), rows = Math.round(h * scale);
+      if (node.width !== pixels) node.width = pixels;
+      if (node.height !== rows) node.height = rows;
+      ctx.setTransform(pixels / view, 0, 0, rows / h, -inset * pixels / view, 0);
+      dirty = false;
+    }
     let visible = false,
       frame = 0,
       last = 0,
@@ -3056,20 +3420,18 @@ body { font-kerning: normal; font-optical-sizing: auto }
     function tick(now) {
       frame = 0;
       if (!visible || document.hidden) return;
+      if (dirty) resize();
       const dt = quiet() ? 0 : Math.min((now - (last || now)) / 1000, 0.05);
       t += dt;
       last = now;
-      const live = render(ctx, t, dt);
+      const live = render(ctx, t, dt, inset);
       if (!quiet() && live !== false) request();
     }
     function request() {
       if (!frame && visible) frame = requestAnimationFrame(tick);
     }
     new ResizeObserver(() => {
-      const scale = clamp((node.clientWidth * devicePixelRatio) / w, 0.65, compact.matches ? 1.15 : 1.5);
-      node.width = Math.round(w * scale);
-      node.height = Math.round(h * scale);
-      ctx.setTransform(node.width / w, 0, 0, node.height / h, 0, 0);
+      dirty = true;
       request();
     }).observe(node);
     new IntersectionObserver(([entry]) => {
@@ -3078,7 +3440,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
       request();
     }).observe(node);
     new MutationObserver(request).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    document.addEventListener("visibilitychange", request);
+    document.addEventListener("visibilitychange", () => { last = 0; request(); });
     return request;
   }
 
@@ -3307,7 +3669,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
     c.closePath();
     c.fill();
   }
-  const drive = stage("#highway", 1440, 900, (c, t, dt) => {
+  const drive = stage("#highway", 1440, 900, (c, t, dt, inset) => {
     if (!dt) {
       bend = steer;
       velocity = boost ? 3 : 1;
@@ -3363,6 +3725,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
     for (let k = 0; k < 145; k++) {
       const x = k * 11,
         side = x < 800 ? -1 : 1;
+      if (Math.abs(x - 800) > 815 - inset) continue;
       const depth = clamp((x - 800) * side * 0.4, 0, 290);
       const ripples = Math.sin(k * 52 + t * 2) * 3;
       if (depth > 0) c.drawImage(sky, x, 560 - depth, 10, depth, x + ripples, -depth, 10, depth);
@@ -3468,6 +3831,14 @@ body { font-kerning: normal; font-optical-sizing: auto }
     reel.hidden = !open;
     toggle.setAttribute("aria-expanded", open);
     if (open) {
+      const here = all("main > section").find(el => {
+        const box = el.getBoundingClientRect();
+        return box.top <= innerHeight * .4 && box.bottom > innerHeight * .4;
+      });
+      all("#reel a").forEach(link => {
+        if (here && link.hash === "#" + here.id) link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
       reel.style.left = Math.min(innerWidth - reel.offsetWidth - 16, toggle.getBoundingClientRect().left - 16) + "px";
     }
   }
@@ -3704,7 +4075,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
     ready = true;
     paintGlass();
   }
-  const paintGlass = stage("#glass", 1440, 840, (c, t, dt) => {
+  const paintGlass = stage("#glass", 1440, 840, (c, t, dt, inset) => {
     if (!ready) return false;
     c.clearRect(0, 0, 1440, 840);
     // Rain falls outside the window, behind the condensation.
@@ -3714,15 +4085,21 @@ body { font-kerning: normal; font-optical-sizing: auto }
     for (let i = 0; i < (heavy ? 560 : 140); i++) {
       const y = ((i * 138.7 + t * (heavy ? 640 : 240) * (1 + (i % 5) / 7)) % 950) - 70;
       const x = (i * 241.3 - y * 0.19 + 1510) % 1510;
+      if (x < inset || x > 1450 - inset) continue;
       c.moveTo(x, y);
       c.lineTo(x - 4 - (i % 4), y + (heavy ? 34 : 13));
     }
     c.stroke();
     if (!noFog || sweep > 0) {
+      wet.save();
+      wet.beginPath();
+      wet.rect(inset, 0, 1440 - 2 * inset, 840);
+      wet.clip();
       wet.globalCompositeOperation = "source-over";
       wet.drawImage(fog.canvas, 0, 0);
       for (const d of drips) {
         d.y = (d.y + dt * d.v * (heavy ? 1 : 0.36)) % 858;
+        if (d.x < inset - 10 || d.x > 1450 - inset) continue;
         const x = d.x + Math.sin(d.y * 0.04) * 2;
         line(
           wet,
@@ -3742,6 +4119,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
         wet.fillRect(0, 0, 1440 * (1 - sweep), 840);
         sweep = quiet() ? 0 : Math.max(0, sweep - dt * 1.55);
       }
+      wet.restore();
       c.globalAlpha = heavy ? 1 : 0.77;
       c.drawImage(wet.canvas, 0, 0);
       c.globalAlpha = 1;
@@ -3798,8 +4176,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
   );
 
   // A lake reflects the same village, hills and lanterns painted above it.
-  const landscape = surface(1440, 590),
-    skyFrame = surface(1440, 590);
+  let landscape, skyFrame;
   const lake = $("#lanterns"),
     lights = [],
     flares = [],
@@ -3937,8 +4314,10 @@ body { font-kerning: normal; font-optical-sizing: auto }
     }
     if (flares.length > 680) flares.splice(0, flares.length - 680);
   }
-  const lakePaint = stage("#lake", 1440, 840, (c, t, dt) => {
+  const lakePaint = stage("#lake", 1440, 840, (c, t, dt, inset) => {
     if (!painted) {
+      landscape = surface(1440, 590);
+      skyFrame = surface(1440, 590);
       lakeBackdrop();
       for (let i = 0; i < 85; i++) {
         const x = r() * 1440;
@@ -3986,6 +4365,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
         l.y = 636;
         l.x = r() * 1440;
       }
+      if (l.x < inset - 112 || l.x > 1552 - inset) continue;
       // Keep a clear opening around the title as the lanterns rise.
       p.globalAlpha = 1 - 0.86 * clamp((260 - l.y) / 66) * clamp((430 - Math.abs(l.x - 720)) / 84);
       lantern(p, l, t);
@@ -4050,13 +4430,6 @@ body { font-kerning: normal; font-optical-sizing: auto }
   };
 
   // The illustrative street plan is drawn once. Only the traffic, ink and ride move.
-  const atlas = $("#atlas"),
-    plan = document.createElement("canvas");
-  plan.width = 1275;
-  plan.height = 1020;
-  const city = plan.getContext("2d"),
-    rng = random(196);
-  city.scale(1.5, 1.5);
   function line(c, points, color, width) {
     c.strokeStyle = color;
     c.lineWidth = width;
@@ -4064,203 +4437,213 @@ body { font-kerning: normal; font-optical-sizing: auto }
     points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.stroke();
   }
-  city.fillStyle = "#253735";
-  city.fillRect(0, 0, 850, 680);
-  city.save();
-  city.translate(285, 245);
-  city.rotate(-0.38);
-  for (let i = -8; i < 11; i++)
-    for (let j = -8; j < 10; j++) {
-      const park = rng() > 0.9,
-        x = i * 94 + 3,
-        y = j * 70 + 3;
-      city.fillStyle = park ? "#244f3a" : "#162725";
-      city.beginPath();
-      city.roundRect(x, y, 88, 64, 6);
-      city.fill();
-      for (let k = 0; k < 15; k++) {
-        const px = x + 6 + rng() * 67,
-          py = y + 7 + rng() * 42;
-        if (park) circle(city, px, py, rng() * 6, "#386348");
-        else {
-          city.fillStyle = k % 4 ? "#1b2e2d" : "#213533";
-          city.fillRect(px, py, 8 + rng() * 7, 9 + rng() * 6);
+  near("#routes", () => {
+    const atlas = $("#atlas"),
+      plan = document.createElement("canvas");
+    plan.width = 1275;
+    plan.height = 1020;
+    const city = plan.getContext("2d"),
+      rng = random(196);
+    city.scale(1.5, 1.5);
+    city.fillStyle = "#253735";
+    city.fillRect(0, 0, 850, 680);
+    city.save();
+    city.translate(285, 245);
+    city.rotate(-0.38);
+    for (let i = -8; i < 11; i++)
+      for (let j = -8; j < 10; j++) {
+        const park = rng() > 0.9,
+          x = i * 94 + 3,
+          y = j * 70 + 3;
+        city.fillStyle = park ? "#244f3a" : "#162725";
+        city.beginPath();
+        city.roundRect(x, y, 88, 64, 6);
+        city.fill();
+        for (let k = 0; k < 15; k++) {
+          const px = x + 6 + rng() * 67,
+            py = y + 7 + rng() * 42;
+          if (park) circle(city, px, py, rng() * 6, "#386348");
+          else {
+            city.fillStyle = k % 4 ? "#1b2e2d" : "#213533";
+            city.fillRect(px, py, 8 + rng() * 7, 9 + rng() * 6);
+          }
         }
       }
-    }
-  city.restore();
-  const river = [];
-  for (let i = -20; i < 100; i++) river.push([560 + 85 * Math.sin(i * 0.071) + 38 * Math.sin(i * 0.035), i * 10]);
-  line(city, river, "#355257", 85);
-  line(city, river, "#0b2631", 79);
-  const roads = [
-    [
-      [0, 476],
-      [820, 138],
-    ],
-    [
-      [110, 680],
-      [230, 450],
-      [510, 380],
-      [850, 445],
-    ],
-    [
-      [240, 0],
-      [310, 137],
-      [277, 323],
-      [416, 680],
-    ],
-    [
-      [0, 120],
-      [340, 162],
-      [850, 72],
-    ],
-  ];
-  roads.forEach((r) => {
-    line(city, r, "#101d1c", 18);
-    line(city, r, "#42534e", 11);
-    line(city, r, "#75816b", 1);
-  });
-  const home = [128, 423],
-    stops = [
-      ["Market", 427, 146],
-      ["Station", 726, 426],
-      ["Park", 691, 204],
+    city.restore();
+    const river = [];
+    for (let i = -20; i < 100; i++) river.push([560 + 85 * Math.sin(i * 0.071) + 38 * Math.sin(i * 0.035), i * 10]);
+    line(city, river, "#355257", 85);
+    line(city, river, "#0b2631", 79);
+    const roads = [
+      [
+        [0, 476],
+        [820, 138],
+      ],
+      [
+        [110, 680],
+        [230, 450],
+        [510, 380],
+        [850, 445],
+      ],
+      [
+        [240, 0],
+        [310, 137],
+        [277, 323],
+        [416, 680],
+      ],
+      [
+        [0, 120],
+        [340, 162],
+        [850, 72],
+      ],
     ];
-  const routes = [
-    [home, [277, 361], [277, 323], [310, 137], [427, 146]],
-    [home, [277, 361], [310, 430], [510, 380], [726, 426]],
-    [home, [277, 361], [615, 222], [650, 232], [691, 204]],
-  ];
-  const stopButtons = all(".stops button");
-  let route = routes[0],
-    lengths = [],
-    travel = 0,
-    drawing = false,
-    custom = false;
-  function measure() {
-    lengths = [0];
-    for (let i = 1; i < route.length; i++) {
-      lengths.push(lengths[i - 1] + Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]));
-    }
-    travel = 0;
-  }
-  measure();
-  function badge(c, label, x, y, selected) {
-    c.font = "600 19px DM, sans-serif";
-    const w = c.measureText(label).width + 34;
-    const a = clamp(x - w / 2, 6, 844 - w),
-      b = y > 70 ? y - 62 : y + 20;
-    c.fillStyle = selected ? "#d0ff55" : "#f6f5ed";
-    c.beginPath();
-    c.roundRect(a, b, w, 38, 19);
-    c.fill();
-    c.fillStyle = "#101b19";
-    c.fillText(label, a + 17, b + 25);
-    circle(c, x, y, 12, "#0a1513");
-    circle(c, x, y, 7, selected ? "#d0ff55" : "#fafafa");
-  }
-  const mapFrame = stage("#atlas", 850, 680, (c, t, dt) => {
-    c.drawImage(plan, 0, 0, 850, 680);
-    for (let j = 0; j < 52; j++) {
-      const road = roads[j % roads.length];
-      const part = (j * 0.347 + t * 0.045) % (road.length - 1);
-      const i = Math.floor(part),
-        a = road[i],
-        b = road[i + 1];
-      circle(
-        c,
-        a[0] + (b[0] - a[0]) * (part - i),
-        a[1] + (b[1] - a[1]) * (part - i),
-        2,
-        j % 2 ? "#ffaf56" : "#a5e9df",
-      );
-    }
-    c.lineJoin = c.lineCap = "round";
-    line(c, route, "#081410", 13);
-    line(c, route, "#d0ff55", 6);
-    if (!custom) {
-      badge(c, "Home", ...home, false);
-      stops.forEach(([name, x, y], i) => badge(c, name, x, y, route === routes[i]));
-    } else {
-      circle(c, ...route[0], 10, "#ffffff");
-      circle(c, ...route.at(-1), 11, "#d0ff55");
-    }
-    if (!drawing) {
-      const total = lengths.at(-1);
-      travel = quiet() ? total : (travel + dt * 185) % (total + 260);
-      const at = Math.min(total, travel);
-      const i = Math.max(
-        1,
-        lengths.findIndex((n) => n >= at),
-      );
-      const a = route[i - 1],
-        b = route[i],
-        u = (at - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
-      const x = a[0] + (b[0] - a[0]) * u,
-        y = a[1] + (b[1] - a[1]) * u;
-      glow(c, x, y, 56, "#baff39");
-      c.save();
-      c.translate(x, y);
-      c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
-      circle(c, 0, 0, 19, "#111e17");
-      circle(c, 0, 0, 16, "#d0ff55");
-      c.fillStyle = "#111e17";
-      c.beginPath();
-      c.moveTo(10, 0);
-      c.lineTo(-8, -8);
-      c.lineTo(-4, 0);
-      c.lineTo(-8, 8);
-      c.fill();
-      c.restore();
-    }
-  });
-  function selectRoute(index) {
-    custom = index < 0;
-    if (!custom) route = routes[index];
-    stopButtons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
-    $("#trip").textContent = custom ? "Your own route" : "Home to " + stops[index][0];
-    measure();
-    mapFrame();
-  }
-  stopButtons.forEach((b, i) => (b.onclick = () => selectRoute(i)));
-  $("#replay").onclick = () => {
-    travel = 0;
-    mapFrame();
-  };
-  function mapPoint(e) {
-    const [x, y] = xy(e, atlas, 850, 680);
-    return [clamp(x, 20, 830), clamp(y, 20, 530)];
-  }
-  atlas.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    drawing = true;
-    atlas.setPointerCapture(e.pointerId);
-    route = [mapPoint(e)];
-    custom = true;
-    mapFrame();
-  };
-  atlas.onpointermove = (e) => {
-    if (!drawing || !e.isPrimary) return;
-    const p = mapPoint(e),
-      last = route.at(-1);
-    if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 4 && route.length < 2500) route.push(p);
-    mapFrame();
-  };
-  atlas.onlostpointercapture = (e) => {
-    if (!drawing || !e.isPrimary) return;
-    drawing = false;
-    if (route.length < 3) {
-      const [x, y] = route[0];
-      const stop = stops.findIndex(([, a, b]) => Math.abs(x - a) < 67 && y > b - 74 && y < b + 26);
-      if (stop >= 0) {
-        selectRoute(stop);
-        return;
+    roads.forEach((r) => {
+      line(city, r, "#101d1c", 18);
+      line(city, r, "#42534e", 11);
+      line(city, r, "#75816b", 1);
+    });
+    const home = [128, 423],
+      stops = [
+        ["Market", 427, 146],
+        ["Station", 726, 426],
+        ["Park", 691, 204],
+      ];
+    const routes = [
+      [home, [277, 361], [277, 323], [310, 137], [427, 146]],
+      [home, [277, 361], [310, 430], [510, 380], [726, 426]],
+      [home, [277, 361], [615, 222], [650, 232], [691, 204]],
+    ];
+    const stopButtons = all(".stops button");
+    let route = routes[0],
+      lengths = [],
+      travel = 0,
+      drawing = false,
+      custom = false;
+    function measure() {
+      lengths = [0];
+      for (let i = 1; i < route.length; i++) {
+        lengths.push(lengths[i - 1] + Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]));
       }
-      route = [home, [x, y]];
+      travel = 0;
     }
-    selectRoute(-1);
-  };
+    measure();
+    function badge(c, label, x, y, selected) {
+      c.font = "600 19px DM, sans-serif";
+      const w = c.measureText(label).width + 34;
+      const a = clamp(x - w / 2, 6, 844 - w),
+        b = y > 70 ? y - 62 : y + 20;
+      c.fillStyle = selected ? "#d0ff55" : "#f6f5ed";
+      c.beginPath();
+      c.roundRect(a, b, w, 38, 19);
+      c.fill();
+      c.fillStyle = "#101b19";
+      c.fillText(label, a + 17, b + 25);
+      circle(c, x, y, 12, "#0a1513");
+      circle(c, x, y, 7, selected ? "#d0ff55" : "#fafafa");
+    }
+    const mapFrame = stage("#atlas", 850, 680, (c, t, dt) => {
+      c.drawImage(plan, 0, 0, 850, 680);
+      for (let j = 0; j < 52; j++) {
+        const road = roads[j % roads.length];
+        const part = (j * 0.347 + t * 0.045) % (road.length - 1);
+        const i = Math.floor(part),
+          a = road[i],
+          b = road[i + 1];
+        circle(
+          c,
+          a[0] + (b[0] - a[0]) * (part - i),
+          a[1] + (b[1] - a[1]) * (part - i),
+          2,
+          j % 2 ? "#ffaf56" : "#a5e9df",
+        );
+      }
+      c.lineJoin = c.lineCap = "round";
+      line(c, route, "#081410", 13);
+      line(c, route, "#d0ff55", 6);
+      if (!custom) {
+        badge(c, "Home", ...home, false);
+        stops.forEach(([name, x, y], i) => badge(c, name, x, y, route === routes[i]));
+      } else {
+        circle(c, ...route[0], 10, "#ffffff");
+        circle(c, ...route.at(-1), 11, "#d0ff55");
+      }
+      if (!drawing) {
+        const total = lengths.at(-1);
+        travel = quiet() ? total : (travel + dt * 185) % (total + 260);
+        const at = Math.min(total, travel);
+        const i = Math.max(
+          1,
+          lengths.findIndex((n) => n >= at),
+        );
+        const a = route[i - 1],
+          b = route[i],
+          u = (at - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
+        const x = a[0] + (b[0] - a[0]) * u,
+          y = a[1] + (b[1] - a[1]) * u;
+        glow(c, x, y, 56, "#baff39");
+        c.save();
+        c.translate(x, y);
+        c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
+        circle(c, 0, 0, 19, "#111e17");
+        circle(c, 0, 0, 16, "#d0ff55");
+        c.fillStyle = "#111e17";
+        c.beginPath();
+        c.moveTo(10, 0);
+        c.lineTo(-8, -8);
+        c.lineTo(-4, 0);
+        c.lineTo(-8, 8);
+        c.fill();
+        c.restore();
+      }
+    });
+    function selectRoute(index) {
+      custom = index < 0;
+      if (!custom) route = routes[index];
+      stopButtons.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+      $("#trip").textContent = custom ? "Your own route" : "Home to " + stops[index][0];
+      measure();
+      mapFrame();
+    }
+    stopButtons.forEach((b, i) => (b.onclick = () => selectRoute(i)));
+    $("#replay").onclick = () => {
+      travel = 0;
+      mapFrame();
+    };
+    function mapPoint(e) {
+      const [x, y] = xy(e, atlas, 850, 680);
+      return [clamp(x, 20, 830), clamp(y, 20, 530)];
+    }
+    atlas.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drawing = true;
+      atlas.setPointerCapture(e.pointerId);
+      route = [mapPoint(e)];
+      custom = true;
+      mapFrame();
+    };
+    atlas.onpointermove = (e) => {
+      if (!drawing || !e.isPrimary) return;
+      const p = mapPoint(e),
+        last = route.at(-1);
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 4 && route.length < 2500) route.push(p);
+      mapFrame();
+    };
+    atlas.onlostpointercapture = (e) => {
+      if (!drawing || !e.isPrimary) return;
+      drawing = false;
+      if (route.length < 3) {
+        const [x, y] = route[0];
+        const stop = stops.findIndex(([, a, b]) => Math.abs(x - a) < 67 && y > b - 74 && y < b + 26);
+        if (stop >= 0) {
+          selectRoute(stop);
+          return;
+        }
+        route = [home, [x, y]];
+      }
+      selectRoute(-1);
+    };
+
+  });
 
   // A deck of photographic prints with direct manipulation and keyboard controls.
   const deck = $(".prints"),
@@ -4339,15 +4722,17 @@ body { font-kerning: normal; font-optical-sizing: auto }
   const signal = $("#signal"),
     dust = [],
     pointer = { x: 0, y: 0, life: 0 };
+  let settling = 0;
   const scatterFrame = stage("#particles", 1440, 648, (c, t, dt) => {
     c.clearRect(0, 0, 1440, 648);
+    settling = Math.max(0, settling - dt);
     const damping = Math.exp(-dt * 6);
     pointer.life = Math.max(0, pointer.life - dt * 2.8);
-    const still = quiet();
+    const still = quiet() || !settling;
     for (const p of dust) {
       const dx = p.x - pointer.x,
         dy = p.y - pointer.y,
-        d = Math.hypot(dx, dy) || 1;
+        d = pointer.life ? Math.sqrt(dx * dx + dy * dy) || 1 : 166;
       const push = Math.max(0, 1 - d / 165) * pointer.life;
       if (still) {
         p.x = p.a;
@@ -4364,8 +4749,9 @@ body { font-kerning: normal; font-optical-sizing: auto }
       c.fillRect(p.x, p.y, p.size, p.size);
     }
     c.globalAlpha = 1;
+    return !still;
   });
-  document.fonts.ready.then(() => {
+  near("#signal", () => document.fonts.ready.then(() => {
     const sheet = document.createElement("canvas");
     sheet.width = 1440;
     sheet.height = 648;
@@ -4392,15 +4778,17 @@ body { font-kerning: normal; font-optical-sizing: auto }
         });
       }
     scatterFrame();
-  });
+  }));
   function repel(e) {
     [pointer.x, pointer.y] = xy(e, $("#particles"), 1440, 648);
+    settling = 2.6;
     pointer.life = 1;
     scatterFrame();
   }
   signal.onpointermove = repel;
   signal.onpointerdown = repel;
   $("#scatter").onclick = () => {
+    settling = 3;
     const still = quiet();
     for (const p of dust) {
       const a = Math.random() * Math.PI * 2,
@@ -4464,6 +4852,21 @@ body { font-kerning: normal; font-optical-sizing: auto }
       }
     }
     const stops = [[0,3],[0,1],[1,1],[1,-1],[-1,-1],[-1,-4]].map(p => point(...p));
+    // Bake the stationary gradient and glow into the city texture once.
+    city.save();
+    const fade = city.createLinearGradient(0,0,1440,0);
+    fade.addColorStop(0,"#050b12");
+    fade.addColorStop(.32,"#050b12f7");
+    fade.addColorStop(.54,"#050b1233");
+    fade.addColorStop(1,"#050b120f");
+    city.fillStyle = fade;
+    city.fillRect(0,0,1440,900);
+    city.lineJoin = city.lineCap = "round";
+    city.shadowColor = "#baff39";
+    city.shadowBlur = 24;
+    line(city,stops,"#baff3966",10);
+    line(city,stops,"#d0ff55",4);
+    city.restore();
     const lengths = [0,2,3,5,7,10];
     const distance = $("#distance");
     const follow = $("#follow"), status = $(".pickup-status");
@@ -4491,19 +4894,14 @@ body { font-kerning: normal; font-optical-sizing: auto }
       for (let n = 0; n < 125; n++) {
         const u = ((n * 3.642 + t * .38) % 20) - 10, v = n % 14 - 7;
         const [x,y] = n % 3 ? point(v,-u) : point(u,v);
+        if (x < 485 || x > 1445 || y < -4 || y > 904) continue;
+        c.globalAlpha = clamp((x - 485) / 290);
         c.fillStyle = n % 3 ? "#ff925c" : "#80c4ff";
         c.beginPath();
         c.ellipse(x,y,4,1,n % 3 ? -.47 : .47,0,Math.PI*2);
         c.fill();
       }
       c.restore();
-      const fade = c.createLinearGradient(0,0,1440,0);
-      fade.addColorStop(0,"#050b12");
-      fade.addColorStop(.32,"#050b12f7");
-      fade.addColorStop(.54,"#050b1233");
-      fade.addColorStop(1,"#050b120f");
-      c.fillStyle = fade;
-      c.fillRect(0,0,1440,900);
       const d = progress * 10;
       const i = lengths.findIndex(n => n >= d && n > 0);
       const [ax,ay] = stops[i-1], [bx,by] = stops[i];
@@ -4511,19 +4909,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
       const x = ax+(bx-ax)*f, y = ay+(by-ay)*f;
       c.save();
       c.lineJoin = c.lineCap = "round";
-      function road(path, color, width) {
-        c.beginPath();
-        path.forEach(p => c.lineTo(...p));
-        c.strokeStyle = color;
-        c.lineWidth = width;
-        c.stroke();
-      }
-      c.shadowColor = "#baff39";
-      c.shadowBlur = 18;
-      road(stops,"#baff3966",10);
-      road(stops,"#d0ff55",4);
-      c.shadowBlur = 0;
-      road([...stops.slice(0,i),[x,y]],"#efffce",5);
+      if (progress) line(c,[...stops.slice(0,i),[x,y]],"#efffce",5);
       const [px,py] = stops[5];
       function circle(cx,cy,r,color) {
         c.fillStyle = color;
@@ -4587,7 +4973,7 @@ body { font-kerning: normal; font-optical-sizing: auto }
       paintPickup();
     };
   }
-  nightPickup();
+  near("#partners", nightPickup);
 })();
 </script>
   </body>

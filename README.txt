@@ -54,3 +54,10 @@ Cinematic edition
 - On the road shares the app preview selection. Swipe or select a time.
 - Night pickup is an illustrated driver demo. Try Drive to pickup, pause,
   resume and replay. Reduced motion jumps directly to the arrival state.
+
+Glass navigation
+- On phones and tablets, Desktop switches the viewport to 1280 CSS pixels.
+  Mobile returns to the responsive layout. The choice persists when the
+  browser allows local storage. Pinch zoom remains available.
+- The footer groups expand on small screens. The Scenes menu highlights
+  the visible chapter. Transitions between sections ignore pointer input.

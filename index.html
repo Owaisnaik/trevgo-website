@@ -10,6 +10,7 @@
       content="Book a bike, auto or taxi with TREVGO. Sign up to hear when rides launch in your city."
     />
     <title>TREVGO — Bike, auto and taxi rides</title>
+    <link rel="preload" href="assets/fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="motion.css" />
@@ -82,6 +83,7 @@
           ></a>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-road" style="--from:#090c19;--to:#090f0c"></div>
 
       <section class="hero" id="city" aria-label="TREVGO introduction">
         <div class="panorama" aria-hidden="true">
@@ -196,6 +198,7 @@
           </div>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-dawn" style="--from:#090f0c;--to:#f6f5ed"></div>
 
       <section id="experience" class="experience">
         <div class="intro reveal">
@@ -253,13 +256,13 @@
               <strong>Choose your ride</strong>
               <div class="options">
                 <button data-ride="bike" aria-pressed="false">
-                  <img src="assets/city-bike.webp" alt="" />Bike
+                  <img loading="lazy" decoding="async" src="assets/city-bike.webp" alt="" />Bike
                 </button>
                 <button data-ride="auto" aria-pressed="false">
-                  <img src="assets/city-auto.webp" alt="" />Auto
+                  <img loading="lazy" decoding="async" src="assets/city-auto.webp" alt="" />Auto
                 </button>
                 <button data-ride="taxi" aria-pressed="true">
-                  <img src="assets/yellow-taxi.webp" alt="" />Taxi
+                  <img loading="lazy" decoding="async" src="assets/yellow-taxi.webp" alt="" />Taxi
                 </button>
               </div>
               <a href="#ride-explorer">Explore Taxi ↗</a>
@@ -268,6 +271,7 @@
           <small>App concept · Preview only</small>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-dusk" style="--from:#f6f5ed;--to:#101b1a"></div>
 
       <section id="routes" aria-label="Interactive route sketch">
         <div class="route-intro reveal">
@@ -294,6 +298,7 @@
           <small>Illustrative map</small>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-street" style="--from:#101b1a;--to:#060c13"></div>
 
       <section id="ride-explorer" class="rides" aria-label="On the road">
         <div class="gallery" aria-live="polite">
@@ -327,19 +332,20 @@
         </div>
         <div class="ride-tabs" aria-label="Ride options" role="group">
           <button data-ride="bike" aria-pressed="false">
-            <img src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
+            <img loading="lazy" decoding="async" src="assets/city-bike.webp" alt="" />Bike <small>08:42 AM</small>
           </button>
           <button data-ride="auto" aria-pressed="false">
-            <img src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
+            <img loading="lazy" decoding="async" src="assets/auto-interior.webp" alt="" />Auto <small>01:15 PM</small>
           </button>
           <button data-ride="taxi" aria-pressed="true">
-            <img src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
+            <img loading="lazy" decoding="async" src="assets/taxi-motion.webp" alt="" />Taxi <small>06:20 PM</small>
           </button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-rain" style="--from:#060c13;--to:#152c3c"></div>
 
       <section class="cinema" id="monsoon" aria-label="Interactive monsoon window">
-        <img class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
+        <img loading="lazy" decoding="async" class="rain-photo" src="assets/rain-auto.webp" alt="An auto crossing a rain-soaked street" />
         <canvas id="glass" aria-hidden="true"></canvas>
         <div class="glass-title">
           <p class="label">04 &nbsp; / &nbsp; Monsoon window</p>
@@ -353,6 +359,7 @@
           <button class="cinema-btn" id="clear-view">Clear glass</button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-mist" style="--from:#080e1c;--to:#f5ecda"></div>
       <section id="postcards" aria-label="Swipe through four city stories">
         <div class="post-top">
           <p class="label">05 &nbsp; / &nbsp; City stories</p>
@@ -360,19 +367,19 @@
         </div>
         <div class="prints">
           <figure>
-            <img draggable="false" src="assets/auto-interior.webp" alt="Looking out from the back of an auto" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/auto-interior.webp" alt="Looking out from the back of an auto" />
             <figcaption>06:15 AM &nbsp; / &nbsp; The first ride</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/green-auto.webp" alt="An auto waiting by the trees" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/green-auto.webp" alt="An auto waiting by the trees" />
             <figcaption>12:30 PM &nbsp; / &nbsp; The lunch break</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/rain-auto.webp" alt="An auto in the monsoon" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/rain-auto.webp" alt="An auto in the monsoon" />
             <figcaption>04:45 PM &nbsp; / &nbsp; Monsoon season</figcaption>
           </figure>
           <figure>
-            <img draggable="false" src="assets/yellow-taxi.webp" alt="A yellow cab in the evening sun" />
+            <img loading="lazy" decoding="async" draggable="false" src="assets/yellow-taxi.webp" alt="A yellow cab in the evening sun" />
             <figcaption>06:20 PM &nbsp; / &nbsp; The ride home</figcaption>
           </figure>
         </div>
@@ -387,6 +394,7 @@
           <span class="post-line"></span>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-film" style="--from:#f5ecda;--to:#354137"></div>
 
       <section id="story" class="film">
         <video
@@ -404,6 +412,7 @@
           <a class="button button-cream" href="safety.html">Our approach to safety <span>↗</span></a>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-pickup" style="--from:#090f0c;--to:#060c13"></div>
       <section id="partners" aria-label="Drive with TREVGO">
         <canvas id="pickup" aria-hidden="true"></canvas>
         <div class="dispatch">
@@ -416,6 +425,7 @@
         <div class="pickup-info"><span>Cinema &nbsp; / &nbsp; Gate 2</span><strong id="distance">680 m</strong></div>
         <span class="pickup-status" role="status">Pickup preview</span>
       </section>
+      <div aria-hidden="true" class="blend blend-night" style="--from:#060c13;--to:#080e2b"></div>
       <section class="cinema" id="lanterns" aria-label="Interactive lantern lake">
         <canvas id="lake" aria-hidden="true"></canvas>
         <div class="lake-title">
@@ -428,11 +438,13 @@
           <button class="cinema-btn" id="celebrate">Fireworks</button>
         </div>
       </section>
+      <div aria-hidden="true" class="blend blend-stars" style="--from:#090e20;--to:#070e0b"></div>
       <section id="signal" aria-label="Interactive TREVGO particle artwork">
         <p class="label">08 &nbsp; / &nbsp; Touch the letters</p>
         <canvas id="particles" aria-hidden="true"></canvas>
         <button id="scatter">Scatter the lights</button>
       </section>
+      <div aria-hidden="true" class="blend blend-end" style="--from:#070e0b;--to:#0b100e"></div>
     </main>
     <footer class="site-footer">
       <div class="footer-main">
@@ -456,8 +468,7 @@
         <div class="footer-note">
           <span>Made for the way your day moves.</span>
           <p>
-            We’re getting TREVGO ready for launch. The rides on this site show what we’re working towards; bookings
-            aren’t open yet.
+            Explore the rides we’re planning. Bookings will open when TREVGO launches in your city.
           </p>
           <small>© <span id="currentYear">2026</span> TREVGO. All rights reserved.</small>
         </div>
